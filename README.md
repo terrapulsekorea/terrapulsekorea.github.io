@@ -1,0 +1,108 @@
+# TerraPulse Pick · 실속 큐레이션
+
+토스쇼핑 쉐어링크와 쿠팡 파트너스 제휴 링크를 모아 보여 주는 정적 큐레이션 페이지입니다.
+GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML/CSS/JS/JSON 만으로 동작합니다.
+
+- 라이브: https://terrapulsekorea.github.io/
+
+## 구조
+
+```
+.
+├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
+│                            #  · 최상단 제휴(광고) 고지 배너
+│                            #  · 플랫폼 필터(전체 / 토스 쉐어링크 / 쿠팡 파트너스)
+│                            #  · 카드 템플릿(<template id="card-template">)
+├── assets/
+│   ├── style.css            # 스타일시트 (라이트 테마, 반응형)
+│   └── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 필터
+├── data/
+│   └── affiliates.json      # 큐레이션 데이터 (샘플 2건 포함)
+├── scripts/
+│   └── check-affiliates.mjs # 제휴 고지·링크 속성·만료 검증 스크립트
+└── README.md
+```
+
+## 검증
+
+Node.js 18+ 가 필요합니다(외부 패키지 없음).
+
+```bash
+node scripts/check-affiliates.mjs
+```
+
+검사 항목:
+
+1. **제휴 고지** — `index.html` 최상단 배너와 `data/affiliates.json` 의 `meta.disclosure` 에 확정적 고지 문구가 그대로 있는지.
+   `"받을 수 있음"`, `"받을 수도 있음"`, `"지급받을 수 있음"`, `"제공받을 수 있음"` 같은 불확실한 표현은 오류로 처리합니다.
+2. **제휴 링크 속성** — 모든 제휴 앵커(`<a data-affiliate …>`)와 제휴 도메인 링크에 `target="_blank" rel="sponsored nofollow noopener"` 가 붙어 있는지.
+3. **만료** — `expiresAt` 이 지난 항목은 오류, 7일 이내 만료 예정 항목은 경고
+   (`CHECK_EXPIRY_DAYS=14 node scripts/check-affiliates.mjs` 로 경고 기준일 변경 가능).
+
+종료 코드는 오류가 있으면 `1`, 경고만 있으면 `0` 입니다. 배포 전에 한 번 돌리는 것을 권장합니다.
+
+## 데이터 추가하기
+
+`data/affiliates.json` 의 `items` 배열에 항목을 추가합니다.
+
+```json
+{
+  "id": "coupang-2026-12-001",
+  "title": "상품명",
+  "platform": "coupang",
+  "category": "주방·리빙",
+  "summary": "왜 골랐는지, 아쉬운 점은 무엇인지 2~3문장.",
+  "price": 12900,
+  "currency": "KRW",
+  "priceNote": "2026-12-15 기준",
+  "image": "https://.../image.jpg",
+  "url": "https://link.coupang.com/a/XXXXXX",
+  "ctaLabel": "최저가 확인하기",
+  "expiresAt": "2027-01-31",
+  "isSample": false,
+  "tags": ["주방", "로켓배송"]
+}
+```
+
+| 필드 | 필수 | 설명 |
+| --- | --- | --- |
+| `id` | ✔ | 고유 식별자 (중복 불가) |
+| `title` | ✔ | 카드 제목 |
+| `platform` | ✔ | `toss` 또는 `coupang` |
+| `category` | | 카드 상단 카테고리 라벨 |
+| `summary` | | 추천 이유 / 단점 (최대 4줄 표시) |
+| `price` | | 숫자 또는 문자열. `null` 이면 "가격은 링크에서 확인" 으로 표시 |
+| `image` | | 이미지 URL. 없으면 플랫폼 이니셜 플레이스홀더 |
+| `url` | | 제휴 링크 주소. `null` 이면 버튼이 "제휴 링크 준비 중" 으로 비활성 |
+| `expiresAt` | | 딜 종료일 `YYYY-MM-DD`. 지나면 검증 스크립트가 오류를 냅니다 |
+| `isSample` | | `true` 이면 카드에 "샘플" 배지가 붙고, 링크·가격을 넣을 수 없습니다 |
+
+- 현재 저장된 2건은 화면 확인용 **샘플** 입니다(토스 1건, 쿠팡 1건). 실제 제휴 링크가 확정되면
+  `url`·`price`·`expiresAt` 을 채우고 `isSample` 을 `false` 로 바꾸면 카드가 바로 활성화됩니다.
+- 샘플 상태에서는 링크가 실제로 열리지 않으므로, 확인되지 않은 가격이나 할인율이 노출되지 않습니다.
+
+## 로컬 미리보기
+
+`fetch` 로 JSON 을 읽기 때문에 `index.html` 을 파일로 직접 열면 목록이 비어 보입니다. 간단한 서버로 여세요.
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 배포
+
+```bash
+git add -A
+git commit -m "큐레이션 페이지 추가"
+git push origin main
+```
+
+GitHub Pages 가 `main` 루트를 서빙합니다. 첫 배포나 설정 변경 후 반영까지 보통 15~45초 걸립니다.
+
+## 운영 원칙
+
+- 제휴 고지 문구는 삭제하거나 약화하지 않습니다(수수료를 "받을 수 있다"는 식의 표현 금지).
+- 제휴 링크에는 항상 `rel="sponsored nofollow noopener"` 를 유지합니다.
+- 가격·재고는 판매처 기준이며, 종료된 딜은 목록에서 내립니다.
+- 광고비를 받고 순위를 올리는 방식의 노출은 하지 않습니다.

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "siteName": "TerraPulse Pick",
+    "tagline": "실속 큐레이션",
+    "updatedAt": "2026-12-15",
+    "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+    "note": "아래 2건은 화면 확인용 샘플입니다. 실제 제휴 링크가 확정되면 url, price, expiresAt 을 채우고 isSample 을 false 로 바꾸세요."
+  },
+  "items": [
+    {
+      "id": "sample-toss-001",
+      "title": "샘플 카드 · 토스쇼핑 쉐어링크",
+      "platform": "toss",
+      "category": "생활용품",
+      "summary": "실제 상품이 아닌 예시 카드입니다. 토스쇼핑 쉐어링크 제휴 링크를 등록하면 이 자리에 상품명과 혜택, 가격이 표시됩니다.",
+      "price": null,
+      "currency": "KRW",
+      "priceNote": "가격은 링크 등록 후 표기",
+      "image": null,
+      "url": null,
+      "ctaLabel": "최저가 확인하기",
+      "expiresAt": null,
+      "isSample": true,
+      "tags": ["샘플", "토스"]
+    },
+    {
+      "id": "sample-coupang-001",
+      "title": "샘플 카드 · 쿠팡 파트너스",
+      "platform": "coupang",
+      "category": "주방·리빙",
+      "summary": "실제 상품이 아닌 예시 카드입니다. 쿠팡 파트너스 제휴 링크를 등록하면 이 자리에 상품명과 로켓배송 여부, 가격이 표시됩니다.",
+      "price": null,
+      "currency": "KRW",
+      "priceNote": "가격은 링크 등록 후 표기",
+      "image": null,
+      "url": null,
+      "ctaLabel": "최저가 확인하기",
+      "expiresAt": "2027-03-31",
+      "isSample": true,
+      "tags": ["샘플", "쿠팡"]
+    }
+  ]
+}

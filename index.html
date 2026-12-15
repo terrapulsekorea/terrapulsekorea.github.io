@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TerraPulse Pick · 실속 큐레이션</title>
+<meta name="description" content="토스쇼핑 쉐어링크와 쿠팡 파트너스에서 직접 비교해 고른 실속 아이템을 모은 큐레이션 페이지입니다. 제휴(광고) 고지를 상단에 명시합니다." />
+<meta name="theme-color" content="#14261f" />
+<meta property="og:title" content="TerraPulse Pick · 실속 큐레이션" />
+<meta property="og:description" content="직접 비교해 고른 실속 아이템만 모았습니다. 가격과 재고는 제휴 링크에서 확인하세요." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2314261f'/><path d='M9 11.5h14M16 11.5V23' stroke='%23f0dcb0' stroke-width='3' stroke-linecap='round'/></svg>" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top" aria-label="TerraPulse Pick 홈">
+      <span class="brand__mark" aria-hidden="true">TP</span>
+      <span class="brand__text">
+        <strong>TerraPulse Pick</strong>
+        <span>실속 큐레이션</span>
+      </span>
+    </a>
+    <nav class="header__nav" aria-label="주요 메뉴">
+      <a href="#items">큐레이션</a>
+      <a href="#about">소개</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 제휴(광고) 고지 — 최상단 고정 고지 -->
+<section class="disclosure" id="ftc-disclosure" aria-label="제휴(광고) 고지">
+  <div class="wrap disclosure__inner">
+    <span class="disclosure__icon" aria-hidden="true">!</span>
+    <div class="disclosure__body">
+      <p class="disclosure__label">제휴(광고) 고지</p>
+      <p class="disclosure__text">이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </div>
+</section>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="hero__eyebrow">TERRAPULSE PICK</p>
+    <h1 class="hero__title">실속 큐레이션</h1>
+    <p class="hero__lead">직접 비교해 고른 생활 아이템만 모았습니다. 표시된 가격과 재고는 판매처 사정에 따라 달라질 수 있으니, 구매 전 제휴 링크에서 최종 조건을 확인해 주세요.</p>
+    <div class="hero__meta">
+      <span class="hero__meta-item">업데이트 <time id="updated-at" datetime="">—</time></span>
+      <span class="hero__meta-dot" aria-hidden="true"></span>
+      <span class="hero__meta-item" id="total-count">—</span>
+    </div>
+  </section>
+
+  <section class="filters wrap" aria-labelledby="filters-title">
+    <h2 class="visually-hidden" id="filters-title">플랫폼 필터</h2>
+    <div class="chips" role="group" aria-label="플랫폼별 보기">
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">
+        전체 <span class="chip__count" data-count="all">0</span>
+      </button>
+      <button type="button" class="chip" data-filter="toss" aria-pressed="false">
+        토스 쉐어링크 <span class="chip__count" data-count="toss">0</span>
+      </button>
+      <button type="button" class="chip" data-filter="coupang" aria-pressed="false">
+        쿠팡 파트너스 <span class="chip__count" data-count="coupang">0</span>
+      </button>
+    </div>
+    <p class="filters__note">모든 링크는 새 창에서 열리며 제휴 링크로 표시됩니다.</p>
+  </section>
+
+  <section id="items" class="wrap" aria-labelledby="items-title">
+    <h2 class="visually-hidden" id="items-title">큐레이션 목록</h2>
+    <div id="card-grid" class="grid"></div>
+    <p id="result-status" class="visually-hidden" aria-live="polite"></p>
+    <p id="empty-state" class="empty" hidden>조건에 맞는 아이템이 없습니다.</p>
+    <div id="load-error" class="notice" hidden>
+      <strong>목록을 불러오지 못했습니다.</strong>
+      <p>네트워크 상태를 확인한 뒤 새로고침해 주세요. 로컬에서 미리 볼 때는 <code>python3 -m http.server</code> 같은 간단한 서버로 열어야 목록이 표시됩니다.</p>
+    </div>
+    <p class="starter-note" id="starter-note" hidden></p>
+  </section>
+
+  <section id="about" class="wrap about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">이렇게 고릅니다</h2>
+    <div class="about__grid">
+      <article class="about__card">
+        <h3>직접 비교</h3>
+        <p>같은 카테고리의 후보를 최소 3개 이상 놓고 가격, 배송비, 후기를 함께 봅니다.</p>
+      </article>
+      <article class="about__card">
+        <h3>총액 기준</h3>
+        <p>할인가만 보지 않고 배송비와 최소 구매 조건을 더한 실제 결제 금액을 기준으로 정리합니다.</p>
+      </article>
+      <article class="about__card">
+        <h3>오래 쓰는 물건</h3>
+        <p>한 번 사서 오래 쓰는 물건을 우선합니다. 유행보다 소재와 마감을 봅니다.</p>
+      </article>
+    </div>
+
+    <h2 class="section-title" id="policy-title">제휴 고지와 운영 원칙</h2>
+    <ul class="policy">
+      <li>이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</li>
+      <li>제휴 수수료는 구매자에게 추가 비용으로 청구되지 않으며, 표시 가격은 판매처의 판매 가격을 그대로 전달합니다.</li>
+      <li>후보에서 제외한 제품이나 단점은 숨기지 않고 카드 설명에 함께 적습니다.</li>
+      <li>가격과 재고는 수시로 바뀌므로, 카드의 링크에서 최종 조건을 확인해 주세요. 판매 종료된 항목은 목록에서 내립니다.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">TP</span>
+      <div>
+        <strong>TerraPulse Pick</strong>
+        <p>실속 큐레이션</p>
+      </div>
+    </div>
+    <p class="footer__disclosure">이 페이지는 제휴 마케팅 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+    <p class="footer__copy">© <span id="footer-year">2026</span> TerraPulse Pick. 가격·재고 정보는 판매처 기준입니다.</p>
+  </div>
+</footer>
+
+<!-- 카드 템플릿: 제휴 링크는 항상 target="_blank" rel="sponsored nofollow noopener" 로 렌더링됩니다 -->
+<template id="card-template">
+  <article class="card">
+    <div class="card__media">
+      <img class="card__image" alt="" loading="lazy" decoding="async" hidden />
+      <span class="card__ph" aria-hidden="true"></span>
+      <span class="card__badge" data-badge></span>
+      <span class="card__sample" data-sample hidden>샘플</span>
+    </div>
+    <div class="card__body">
+      <p class="card__category" data-category></p>
+      <h3 class="card__title" data-title></h3>
+      <p class="card__summary" data-summary></p>
+      <p class="card__price">
+        <span class="card__price-value" data-price hidden></span>
+        <span class="card__price-note" data-pricenote></span>
+      </p>
+      <div class="card__foot">
+        <a class="card__cta" data-affiliate href="#" target="_blank" rel="sponsored nofollow noopener">
+          <span data-cta-label>최저가 확인하기</span>
+          <svg class="card__cta-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <span class="card__expiry" data-expiry hidden></span>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
