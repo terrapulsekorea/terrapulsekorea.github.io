@@ -764,7 +764,7 @@ dd {
 .modal__media {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: var(--panel);
+  background: #fff;
   display: grid;
   place-items: center;
   overflow: hidden;
