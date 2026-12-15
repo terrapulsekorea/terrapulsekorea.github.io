@@ -352,9 +352,19 @@ dd {
   color: var(--ink-2);
 }
 
-.theme-tab span {
-  margin-right: 3px;
-  font-size: 12px;
+.theme-tab__count {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-tab.is-active .theme-tab__count {
+  color: var(--ink-3);
+}
+
+.theme-tab__short {
+  display: none;
 }
 
 .theme-tab__no {
@@ -1548,25 +1558,28 @@ main[data-view="others"] [data-view-section]:not([data-view-section="others"]) {
   }
 
   .theme-tab {
-    padding-inline: 8px;
-    font-size: 11.5px;
-  }
-
-  .theme-tab span {
-    margin-right: 2px;
+    padding-inline: 6px;
     font-size: 11px;
   }
 
+  .theme-tab__long {
+    display: none;
+  }
+
+  .theme-tab__short {
+    display: inline;
+  }
+
   .theme-tab__no {
-    width: 15px;
-    height: 15px;
-    margin-right: 4px;
-    font-size: 9.5px;
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    font-size: 9px;
   }
 
   .theme-tab.is-active::after {
-    left: 8px;
-    right: 8px;
+    left: 6px;
+    right: 6px;
   }
 
   .find__inner {
