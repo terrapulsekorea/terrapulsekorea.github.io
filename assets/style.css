@@ -1102,6 +1102,7 @@ dd {
 
 main[data-view="kids-christmas"] [data-view-section]:not([data-view-section="kids-christmas"]),
 main[data-view="ai-glasses"] [data-view-section]:not([data-view-section="ai-glasses"]),
+main[data-view="ali-picks"] [data-view-section]:not([data-view-section="ali-picks"]),
 main[data-view="others"] [data-view-section]:not([data-view-section="others"]) {
   display: none;
 }
