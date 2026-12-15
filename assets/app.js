@@ -25,11 +25,13 @@
     all: "",
     "kids-christmas": "#curation-kids-christmas",
     "ai-glasses": "#curation-ai-glasses",
+    "ali-picks": "#curation-ali-picks",
     others: "#curation-everyday"
   };
   var HASH_VIEW = {
     "#curation-kids-christmas": "kids-christmas",
     "#curation-ai-glasses": "ai-glasses",
+    "#curation-ali-picks": "ali-picks",
     "#curation-everyday": "others"
   };
 
@@ -120,6 +122,15 @@
     return "₩" + Math.round(value).toLocaleString("ko-KR");
   }
 
+  /* 정가(취소선) — 통화에 맞춰 표기 (알리익스프레스는 USD) */
+  function formatListPrice(item) {
+    if (item.currency === "USD") {
+      if (typeof item.listPrice !== "number" || !isFinite(item.listPrice)) return "";
+      return "$" + item.listPrice.toFixed(2);
+    }
+    return formatWon(item.listPrice);
+  }
+
   function isAffiliateUrl(url) {
     return typeof url === "string" && /^https?:\/\//i.test(url.trim());
   }
@@ -184,8 +195,9 @@
     }
 
     var was = node.querySelector("[data-was]");
-    if (typeof item.listPrice === "number" && item.listPrice > 0) {
-      was.textContent = formatWon(item.listPrice);
+    var wasText = formatListPrice(item);
+    if (wasText) {
+      was.textContent = wasText;
       setHidden(was, false);
     }
 
@@ -237,8 +249,9 @@
     }
 
     var was = panel.querySelector("[data-modal-was]");
-    if (typeof item.listPrice === "number" && item.listPrice > 0) {
-      was.textContent = formatWon(item.listPrice);
+    var wasText = formatListPrice(item);
+    if (wasText) {
+      was.textContent = wasText;
       was.removeAttribute("hidden");
     }
 

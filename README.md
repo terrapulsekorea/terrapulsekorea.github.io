@@ -11,8 +11,8 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 .
 ├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
 │                            #  · 최상단 제휴(광고) 고지 배너
-│                            #  · 상단 고정 테마 탭(전체 / 크리스마스 아이 선물 / AI 안경 / 그 외 실속 픽)
-│                            #  · 테마 쇼케이스 섹션 #curation-kids-christmas · #curation-ai-glasses · #curation-everyday
+│                            #  · 상단 고정 테마 탭(전체 / 크리스마스 아이 선물 / AI 안경 / 알리 가성비 픽 / 그 외 실속 픽)
+│                            #  · 테마 쇼케이스 섹션 #curation-kids-christmas · #curation-ai-glasses · #curation-ali-picks · #curation-everyday
 │                            #  · '그 외 실속 픽'의 플랫폼·카테고리 두 축 필터
 │                            #  · 카드 템플릿(<template id="card-template">) · 상세 모달 템플릿(<template id="modal-template">)
 ├── assets/
@@ -20,7 +20,7 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 │   ├── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 테마 전환 + 상세 모달
 │   └── img/                 # 브랜드 이미지 (프로필 로고·파비콘·OG 이미지)
 ├── data/
-│   └── affiliates.json      # 큐레이션 데이터 (카테고리 4개 + 상품 13건)
+│   └── affiliates.json      # 큐레이션 데이터 (카테고리 5개 + 상품 16건)
 ├── scripts/
 │   └── check-affiliates.mjs # 제휴 고지·링크 속성·카테고리·만료 검증 스크립트
 └── README.md
@@ -32,6 +32,7 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 - 카드를 누르면 상세 모달이 열리고, 큰 이미지 · 추천 대상 · 핵심 포인트 3개 · 구매 전 확인 · 제휴 고지 · 구매 CTA가 나옵니다.
 - 카드에 넣는 추가 필드(모두 선택): `label`, `pick`, `badge`, `badgeKind`, `listPrice`, `discountRate`, `points`, `target`, `delivery`, `caution`.
   `badge` 가 없으면 플랫폼 약칭을 쓰고, `listPrice`·`discountRate` 가 없으면 할인 표기를 생략합니다.
+  `currency` 가 `USD` 인 항목(알리익스프레스)은 가격·정가 모두 `$` 로 표기합니다.
 - 제휴 링크는 상세 모달의 CTA로만 나가며, 항상 `target="_blank" rel="sponsored nofollow noopener"` 입니다.
 
 ## 카테고리
@@ -106,8 +107,9 @@ node scripts/check-affiliates.mjs
 | `isSample` | | `true` 이면 카드에 "샘플" 배지가 붙고, 링크·가격을 넣을 수 없습니다 |
 
 - 현재 저장된 항목은 토스쇼핑 쉐어링크 실제 링크 3건(펩시 제로슈거 라임향 60개 · 선착순 특가 · 뷰티 특가),
-  알리익스프레스 어필리에이트 실제 상품 2건(R09 스마트 링 USD 20.71 · 타입C 무선 판 핀 마이크 USD 2.97),
-  쿠팡 파트너스 실제 상품 1건(Apple 2025 에어팟 프로 3 USB-C 284,910원)입니다. 샘플 카드는 없습니다.
+  알리익스프레스 어필리에이트 실제 상품 5건(R09 스마트 링 USD 20.71 · 타입C 무선 핀 마이크 USD 2.97 · 6-in-1 차량용 충전 어댑터 USD 1.09 · Bomurphy 정밀 니퍼 USD 1.09 · 벨크로 케이블 정리 테이프 USD 1.09),
+  쿠팡 파트너스 실제 상품 8건입니다. 샘플 카드는 없습니다.
+- 알리 상품은 포털의 `Ad Center` 에서 평점 4.6 이상·누적 판매 5,000 이상(또는 베스트)인 것만 고르고, `rating`·`sold` 에 그 값을 그대로 적습니다.
 - 알리익스프레스 항목은 `currency` 를 `USD` 로 두고 확인된 USD 판매가를 적으며, `priceNote` 에 환율·배송 옵션에 따라 원화 결제액이 달라진다는 안내를 넣습니다. 허위 최저가·허위 쿠폰 표기는 넣지 않습니다.
 - 샘플 상태에서는 링크가 실제로 열리지 않으므로, 확인되지 않은 가격이나 할인율이 노출되지 않습니다.
 - 토스쇼핑은 데스크톱 웹에서 가격을 숨기므로(QR 안내만 표시), 토스 항목의 `price` 는 `null` 로 두고
