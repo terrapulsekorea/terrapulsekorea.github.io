@@ -1108,6 +1108,28 @@ main[data-view="others"] [data-view-section]:not([data-view-section="others"]) {
 
 /* ---------- 반응형 ---------- */
 
+@media (max-width: 559px) {
+  /* 좁은 화면에서 네 개 탭이 한 줄에 들어오도록 압축 */
+  .theme-tabs__inner {
+    padding-inline: 12px;
+  }
+
+  .theme-tab {
+    padding-inline: 9px;
+    font-size: 11.5px;
+  }
+
+  .theme-tab span {
+    margin-right: 2px;
+    font-size: 11px;
+  }
+
+  .theme-tab.is-active::after {
+    left: 9px;
+    right: 9px;
+  }
+}
+
 @media (min-width: 560px) {
   .wrap {
     padding-inline: 24px;
