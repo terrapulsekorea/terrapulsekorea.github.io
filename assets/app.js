@@ -15,7 +15,7 @@
   var CARD_DISCLOSURES = {
     toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
     aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
-    coupang: "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다."
+    coupang: "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   };
 
   var grid = document.getElementById("card-grid");

@@ -48,7 +48,7 @@ const VALID_PLATFORMS = ["toss", "aliexpress", "coupang"];
 const PLATFORM_DISCLOSURES = {
   toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
   aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
-  coupang: "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.",
+  coupang: "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 };
 /** 스타터 카테고리 — index.html 필터와 meta.categories 에 모두 있어야 함 */
 const REQUIRED_CATEGORIES = ["생필품 특가", "디지털·가전"];
