@@ -1,19 +1,31 @@
 {
   "meta": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "siteName": "TerraPulse Pick",
     "tagline": "실속 큐레이션",
     "updatedAt": "2026-12-15",
     "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
-    "note": "아래 2건은 화면 확인용 샘플입니다. 실제 제휴 링크가 확정되면 url, price, expiresAt 을 채우고 isSample 을 false 로 바꾸세요."
+    "categories": [
+      {
+        "id": "daily-deals",
+        "label": "생필품 특가",
+        "note": "세제·휴지·주방소모품처럼 주기적으로 사는 물건"
+      },
+      {
+        "id": "digital-appliances",
+        "label": "디지털·가전",
+        "note": "충전기·이어폰·소형 가전처럼 한 번 사서 오래 쓰는 물건"
+      }
+    ],
+    "note": "아래 2건은 화면 확인용 샘플입니다. 실제 제휴 링크가 확정되면 url, price, expiresAt 을 채우고 isSample 을 false 로 바꾸세요. 카테고리는 meta.categories 의 id 값을 씁니다."
   },
   "items": [
     {
-      "id": "sample-toss-001",
-      "title": "샘플 카드 · 토스쇼핑 쉐어링크",
+      "id": "sample-daily-deals-001",
+      "title": "샘플 카드 · 생필품 특가",
       "platform": "toss",
-      "category": "생활용품",
-      "summary": "실제 상품이 아닌 예시 카드입니다. 토스쇼핑 쉐어링크 제휴 링크를 등록하면 이 자리에 상품명과 혜택, 가격이 표시됩니다.",
+      "category": "daily-deals",
+      "summary": "실제 상품이 아닌 예시 카드입니다. 생필품 특가 항목에 토스쇼핑 쉐어링크 제휴 링크를 등록하면 이 자리에 상품명과 혜택, 가격이 표시됩니다.",
       "price": null,
       "currency": "KRW",
       "priceNote": "가격은 링크 등록 후 표기",
@@ -22,14 +34,14 @@
       "ctaLabel": "최저가 확인하기",
       "expiresAt": null,
       "isSample": true,
-      "tags": ["샘플", "토스"]
+      "tags": ["샘플", "생필품 특가"]
     },
     {
-      "id": "sample-coupang-001",
-      "title": "샘플 카드 · 쿠팡 파트너스",
+      "id": "sample-digital-001",
+      "title": "샘플 카드 · 디지털·가전",
       "platform": "coupang",
-      "category": "주방·리빙",
-      "summary": "실제 상품이 아닌 예시 카드입니다. 쿠팡 파트너스 제휴 링크를 등록하면 이 자리에 상품명과 로켓배송 여부, 가격이 표시됩니다.",
+      "category": "digital-appliances",
+      "summary": "실제 상품이 아닌 예시 카드입니다. 디지털·가전 항목에 쿠팡 파트너스 제휴 링크를 등록하면 이 자리에 상품명과 로켓배송 여부, 가격이 표시됩니다.",
       "price": null,
       "currency": "KRW",
       "priceNote": "가격은 링크 등록 후 표기",
@@ -38,7 +50,7 @@
       "ctaLabel": "최저가 확인하기",
       "expiresAt": "2027-03-31",
       "isSample": true,
-      "tags": ["샘플", "쿠팡"]
+      "tags": ["샘플", "디지털·가전"]
     }
   ]
 }

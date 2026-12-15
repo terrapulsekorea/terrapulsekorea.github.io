@@ -12,16 +12,29 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 ├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
 │                            #  · 최상단 제휴(광고) 고지 배너
 │                            #  · 플랫폼 필터(전체 / 토스 쉐어링크 / 쿠팡 파트너스)
+│                            #  · 카테고리 필터(전체 / 생필품 특가 / 디지털·가전)
 │                            #  · 카드 템플릿(<template id="card-template">)
 ├── assets/
 │   ├── style.css            # 스타일시트 (라이트 테마, 반응형)
-│   └── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 필터
+│   └── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 두 축 필터
 ├── data/
-│   └── affiliates.json      # 큐레이션 데이터 (샘플 2건 포함)
+│   └── affiliates.json      # 큐레이션 데이터 (카테고리 정의 + 샘플 2건)
 ├── scripts/
-│   └── check-affiliates.mjs # 제휴 고지·링크 속성·만료 검증 스크립트
+│   └── check-affiliates.mjs # 제휴 고지·링크 속성·카테고리·만료 검증 스크립트
 └── README.md
 ```
+
+## 카테고리
+
+시작 카테고리는 두 개이며, `meta.categories` 에서 정의하고 `index.html` 의 카테고리 필터와 1:1 로 맞춥니다.
+
+| id | 라벨 | 범위 |
+| --- | --- | --- |
+| `daily-deals` | 생필품 특가 | 세제·휴지·주방소모품 등 주기적으로 사는 물건 |
+| `digital-appliances` | 디지털·가전 | 충전기·이어폰·소형 가전 등 한 번 사서 오래 쓰는 물건 |
+
+카테고리를 늘리려면 세 곳을 함께 고칩니다: `data/affiliates.json` 의 `meta.categories`, `index.html` 의 카테고리 필터 버튼(`data-filter-category="<id>"`), 그리고 `scripts/check-affiliates.mjs` 의 `REQUIRED_CATEGORIES`(고정할 카테고리만).
+항목의 `category` 에는 라벨이 아니라 **id** 를 넣습니다.
 
 ## 검증
 
@@ -38,6 +51,8 @@ node scripts/check-affiliates.mjs
 2. **제휴 링크 속성** — 모든 제휴 앵커(`<a data-affiliate …>`)와 제휴 도메인 링크에 `target="_blank" rel="sponsored nofollow noopener"` 가 붙어 있는지.
 3. **만료** — `expiresAt` 이 지난 항목은 오류, 7일 이내 만료 예정 항목은 경고
    (`CHECK_EXPIRY_DAYS=14 node scripts/check-affiliates.mjs` 로 경고 기준일 변경 가능).
+4. **카테고리** — `meta.categories` 에 생필품 특가 / 디지털·가전이 있는지, `index.html` 의 카테고리 필터 버튼이 데이터와 맞는지,
+   항목의 `category` 가 정의된 id 인지, 비어 있는 카테고리가 있는지.
 
 종료 코드는 오류가 있으면 `1`, 경고만 있으면 `0` 입니다. 배포 전에 한 번 돌리는 것을 권장합니다.
 
@@ -50,7 +65,7 @@ node scripts/check-affiliates.mjs
   "id": "coupang-2026-12-001",
   "title": "상품명",
   "platform": "coupang",
-  "category": "주방·리빙",
+  "category": "digital-appliances",
   "summary": "왜 골랐는지, 아쉬운 점은 무엇인지 2~3문장.",
   "price": 12900,
   "currency": "KRW",
@@ -69,7 +84,7 @@ node scripts/check-affiliates.mjs
 | `id` | ✔ | 고유 식별자 (중복 불가) |
 | `title` | ✔ | 카드 제목 |
 | `platform` | ✔ | `toss` 또는 `coupang` |
-| `category` | | 카드 상단 카테고리 라벨 |
+| `category` | ✔ | `meta.categories` 의 id (`daily-deals`, `digital-appliances` …) |
 | `summary` | | 추천 이유 / 단점 (최대 4줄 표시) |
 | `price` | | 숫자 또는 문자열. `null` 이면 "가격은 링크에서 확인" 으로 표시 |
 | `image` | | 이미지 URL. 없으면 플랫폼 이니셜 플레이스홀더 |
@@ -77,7 +92,7 @@ node scripts/check-affiliates.mjs
 | `expiresAt` | | 딜 종료일 `YYYY-MM-DD`. 지나면 검증 스크립트가 오류를 냅니다 |
 | `isSample` | | `true` 이면 카드에 "샘플" 배지가 붙고, 링크·가격을 넣을 수 없습니다 |
 
-- 현재 저장된 2건은 화면 확인용 **샘플** 입니다(토스 1건, 쿠팡 1건). 실제 제휴 링크가 확정되면
+- 현재 저장된 2건은 화면 확인용 **샘플** 입니다(생필품 특가 1건 · 디지털·가전 1건). 실제 제휴 링크가 확정되면
   `url`·`price`·`expiresAt` 을 채우고 `isSample` 을 `false` 로 바꾸면 카드가 바로 활성화됩니다.
 - 샘플 상태에서는 링크가 실제로 열리지 않으므로, 확인되지 않은 가격이나 할인율이 노출되지 않습니다.
 

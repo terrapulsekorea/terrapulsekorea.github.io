@@ -6,6 +6,7 @@
  *  1) 최상단 제휴(광고) 고지가 확정적 문구로 들어가 있는지 ("받을 수 있음" 같은 불확실 표현 금지)
  *  2) 제휴 링크가 target="_blank" rel="sponsored nofollow noopener" 로 렌더링되는지
  *  3) data/affiliates.json 의 만료(expired) / 만료 임박(expiring) 항목
+ *  4) 스타터 카테고리(생필품 특가 / 디지털·가전)가 데이터와 index.html 필터에 모두 있는지
  *
  * 사용법: node scripts/check-affiliates.mjs
  * 종료 코드: 오류가 있으면 1, 경고만 있으면 0
@@ -36,6 +37,8 @@ const UNCERTAIN_PATTERNS = [
 const REQUIRED_REL_TOKENS = ["sponsored", "nofollow", "noopener"];
 const AFFILIATE_DOMAINS = ["toss.shopping", "toss.im", "coupang.com", "coupang.net"];
 const VALID_PLATFORMS = ["toss", "coupang"];
+/** 스타터 카테고리 — index.html 필터와 meta.categories 에 모두 있어야 함 */
+const REQUIRED_CATEGORIES = ["생필품 특가", "디지털·가전"];
 const EXPIRY_WARN_DAYS = Number(process.env.CHECK_EXPIRY_DAYS || 7);
 
 const results = [];
@@ -240,6 +243,57 @@ if (!data?.meta?.updatedAt) {
   warn("데이터", "meta.updatedAt 이 없습니다. 마지막 갱신일을 적어 두세요.");
 }
 
+/* 스타터 카테고리 (플랫폼 필터와 별개 축) */
+const categories = Array.isArray(data?.meta?.categories) ? data.meta.categories : [];
+const categoryIds = [];
+if (!categories.length) {
+  error("카테고리", "meta.categories 가 없습니다. 스타터 카테고리(생필품 특가 / 디지털·가전)를 정의하세요.");
+} else {
+  const seenCategoryIds = new Set();
+  categories.forEach((category, i) => {
+    if (!category || typeof category !== "object") {
+      error("카테고리", `meta.categories[${i}] 가 객체가 아닙니다.`);
+      return;
+    }
+    if (!category.id || typeof category.id !== "string") {
+      error("카테고리", `meta.categories[${i}] 에 id 가 없습니다.`);
+      return;
+    }
+    if (seenCategoryIds.has(category.id)) {
+      error("카테고리", `카테고리 id 가 중복되었습니다: ${category.id}`);
+    }
+    seenCategoryIds.add(category.id);
+    categoryIds.push(category.id);
+    if (!category.label || typeof category.label !== "string") {
+      error("카테고리", `meta.categories[${i}] (${category.id}) 에 label 이 없습니다.`);
+    }
+  });
+
+  for (const label of REQUIRED_CATEGORIES) {
+    if (!categories.some((c) => c && c.label === label)) {
+      error("카테고리", `스타터 카테고리 "${label}" 가 meta.categories 에 없습니다.`);
+    }
+  }
+
+  /* index.html 의 카테고리 필터 버튼과 라벨이 meta 와 맞는지 */
+  if (!/data-filter-category="all"/.test(html)) {
+    error("카테고리", 'index.html 에 카테고리 "전체" 필터 버튼(data-filter-category="all")이 없습니다.');
+  }
+  for (const category of categories) {
+    if (!category?.id) continue;
+    if (!html.includes(`data-filter-category="${category.id}"`)) {
+      error("카테고리", `index.html 에 카테고리 필터 버튼이 없습니다: ${category.id} (${category.label})`);
+    }
+  }
+  const chipsUsePlatformAxis = /data-filter-platform="all"/.test(html);
+  if (!chipsUsePlatformAxis) {
+    error("플랫폼 필터", 'index.html 에 플랫폼 "전체" 필터 버튼(data-filter-platform="all")이 없습니다.');
+  }
+  if (!chipsUsePlatformAxis || categories.every((c) => c?.id && html.includes(`data-filter-category="${c.id}"`))) {
+    pass("카테고리", `플랫폼·카테고리 두 축의 필터가 index.html 과 데이터에서 일치합니다 (카테고리 ${categoryIds.length}개).`);
+  }
+}
+
 const items = Array.isArray(data?.items) ? data.items : [];
 if (!items.length) {
   error("데이터", "items 배열이 비어 있습니다. 최소 1개 이상이어야 페이지가 렌더링됩니다.");
@@ -268,6 +322,11 @@ items.forEach((item, i) => {
   if (!item.title || typeof item.title !== "string") error(where, "title 이 없습니다.");
   if (!VALID_PLATFORMS.includes(item.platform)) {
     error(where, `platform 은 ${VALID_PLATFORMS.join(" / ")} 중 하나여야 합니다. (현재: ${String(item.platform)})`);
+  }
+  if (!item.category || typeof item.category !== "string") {
+    error(where, "category 가 없습니다. meta.categories 의 id 를 넣으세요.");
+  } else if (categoryIds.length && !categoryIds.includes(item.category)) {
+    error(where, `알 수 없는 category 입니다: ${item.category} (가능: ${categoryIds.join(", ")})`);
   }
   if (typeof item.summary !== "string" || !item.summary.trim()) {
     warn(where, "summary 가 비어 있습니다.");
@@ -313,6 +372,15 @@ if (items.length) {
     "만료 확인",
     `만료 ${expiredCount}건, 만료 임박(${EXPIRY_WARN_DAYS}일 이내) ${expiringCount}건.`
   );
+
+  /* 각 카테고리에 항목이 있는지 (필터 버튼이 비어 보이지 않도록) */
+  for (const category of categories) {
+    if (!category?.id) continue;
+    const count = items.filter((item) => item && item.category === category.id).length;
+    if (count === 0) {
+      warn("카테고리", `"${category.label}" (${category.id}) 카테고리에 항목이 없습니다.`);
+    }
+  }
 }
 
 report();

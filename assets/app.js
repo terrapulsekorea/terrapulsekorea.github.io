@@ -1,5 +1,5 @@
 /* TerraPulse Pick — 큐레이션 페이지 렌더링
-   data/affiliates.json 을 읽어 카드 그리드를 그리고 플랫폼 필터를 붙입니다. */
+   data/affiliates.json 을 읽어 카드 그리드를 그리고, 플랫폼·카테고리 두 축의 필터를 붙입니다. */
 
 (function () {
   "use strict";
@@ -9,7 +9,6 @@
     toss: { label: "토스 쉐어링크", short: "토스" },
     coupang: { label: "쿠팡 파트너스", short: "쿠팡" }
   };
-  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
   var grid = document.getElementById("card-grid");
   var template = document.getElementById("card-template");
@@ -20,12 +19,36 @@
   var totalCount = document.getElementById("total-count");
   var updatedAt = document.getElementById("updated-at");
   var footerYear = document.getElementById("footer-year");
-  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
 
-  var state = { items: [], filter: "all" };
+  var platformChips = Array.prototype.slice.call(
+    document.querySelectorAll("[data-filter-platform]")
+  );
+  var categoryChips = Array.prototype.slice.call(
+    document.querySelectorAll("[data-filter-category]")
+  );
+
+  var state = {
+    items: [],
+    categories: [],
+    platform: "all",
+    category: "all"
+  };
 
   function platformLabel(platform) {
     return PLATFORMS[platform] ? PLATFORMS[platform].label : platform || "제휴";
+  }
+
+  function categoryEntry(id) {
+    for (var i = 0; i < state.categories.length; i += 1) {
+      if (state.categories[i].id === id) return state.categories[i];
+    }
+    return null;
+  }
+
+  function categoryLabel(id) {
+    var entry = categoryEntry(id);
+    if (entry) return entry.label;
+    return id || "카테고리";
   }
 
   function formatDate(value) {
@@ -47,16 +70,15 @@
   }
 
   function isAffiliateUrl(url) {
-    if (typeof url !== "string") return false;
-    return /^https?:\/\//i.test(url.trim());
+    return typeof url === "string" && /^https?:\/\//i.test(url.trim());
   }
 
   function buildCard(item) {
     var node = template.content.firstElementChild.cloneNode(true);
     var platform = item.platform || "other";
-    var label = platformLabel(platform);
 
     node.setAttribute("data-platform", platform);
+    node.setAttribute("data-category-id", item.category || "");
 
     var image = node.querySelector(".card__image");
     if (typeof item.image === "string" && item.image.trim()) {
@@ -65,10 +87,15 @@
       image.hidden = false;
       node.querySelector(".card__ph").hidden = true;
     } else {
-      node.querySelector(".card__ph").textContent = PLATFORMS[platform] ? PLATFORMS[platform].short : "PICK";
+      node.querySelector(".card__ph").textContent = PLATFORMS[platform]
+        ? PLATFORMS[platform].short
+        : categoryLabel(item.category).slice(0, 2);
     }
 
-    node.querySelector("[data-badge]").textContent = label;
+    node.querySelector("[data-badge]").textContent = platformLabel(platform);
+    node.querySelector("[data-category]").textContent = categoryLabel(item.category);
+    node.querySelector("[data-title]").textContent = item.title || "제목 없음";
+    node.querySelector("[data-summary]").textContent = item.summary || "";
 
     var sampleTag = node.querySelector("[data-sample]");
     if (item.isSample) {
@@ -76,10 +103,6 @@
     } else {
       sampleTag.remove();
     }
-
-    node.querySelector("[data-category]").textContent = item.category || label;
-    node.querySelector("[data-title]").textContent = item.title || "제목 없음";
-    node.querySelector("[data-summary]").textContent = item.summary || "";
 
     var priceValue = node.querySelector("[data-price]");
     var priceText = formatPrice(item);
@@ -97,7 +120,10 @@
     if (isAffiliateUrl(item.url)) {
       cta.href = item.url.trim();
       ctaLabel.textContent = item.ctaLabel || "최저가 확인하기";
-      cta.setAttribute("aria-label", (item.title || "상품") + " — " + label + "에서 보기 (새 창)");
+      cta.setAttribute(
+        "aria-label",
+        (item.title || "상품") + " — " + platformLabel(platform) + "에서 보기 (새 창)"
+      );
     } else {
       /* 실제 제휴 링크가 없으면 링크로 렌더링하지 않습니다. */
       var inert = document.createElement("span");
@@ -117,10 +143,24 @@
     return node;
   }
 
+  function matches(item, key, value) {
+    if (value === "all") return true;
+    if (key === "platform") return item.platform === value;
+    return item.category === value;
+  }
+
   function visibleItems() {
-    if (state.filter === "all") return state.items;
     return state.items.filter(function (item) {
-      return item.platform === state.filter;
+      return matches(item, "platform", state.platform) && matches(item, "category", state.category);
+    });
+  }
+
+  function scopeFor(key) {
+    /* 다른 축의 현재 선택을 반영한 개수 */
+    return state.items.filter(function (item) {
+      return key === "platform"
+        ? matches(item, "category", state.category)
+        : matches(item, "platform", state.platform);
     });
   }
 
@@ -135,56 +175,87 @@
     grid.appendChild(fragment);
 
     emptyState.hidden = items.length > 0;
-    statusLine.textContent = items.length + "개 항목을 표시합니다.";
 
-    var sampleCount = state.items.filter(function (item) {
+    var parts = [];
+    if (state.category !== "all") parts.push(categoryLabel(state.category));
+    if (state.platform !== "all") parts.push(platformLabel(state.platform));
+    parts.push(items.length + "개");
+    statusLine.textContent = parts.join(" · ") + " 항목을 표시합니다.";
+
+    var sampleCount = items.filter(function (item) {
       return item.isSample;
     }).length;
     if (sampleCount > 0) {
       starterNote.hidden = false;
       starterNote.textContent =
-        "현재 목록에는 실제 판매 링크 대신 샘플 카드 " +
+        "현재 보이는 카드 " +
         sampleCount +
-        "건이 표시됩니다. 확정된 토스쇼핑 쉐어링크 · 쿠팡 파트너스 링크를 data/affiliates.json 에 등록하면 카드가 바로 활성화됩니다.";
+        "건은 실제 판매 링크 대신 샘플 데이터입니다. 확정된 토스쇼핑 쉐어링크 · 쿠팡 파트너스 링크를 data/affiliates.json 에 등록하면 카드가 바로 활성화됩니다.";
     } else {
       starterNote.hidden = true;
     }
   }
 
   function renderCounts() {
-    chips.forEach(function (chip) {
-      var key = chip.getAttribute("data-filter");
+    var platformScope = scopeFor("platform");
+    platformChips.forEach(function (chip) {
+      var value = chip.getAttribute("data-filter-platform");
       var count =
-        key === "all"
-          ? state.items.length
-          : state.items.filter(function (item) {
-              return item.platform === key;
+        value === "all"
+          ? platformScope.length
+          : platformScope.filter(function (item) {
+              return item.platform === value;
             }).length;
-      var badge = chip.querySelector('[data-count="' + key + '"]');
+      var badge = chip.querySelector('[data-count-platform="' + value + '"]');
       if (badge) badge.textContent = String(count);
+      if (value !== "all") chip.disabled = count === 0 && state.platform !== value;
+    });
 
-      /* 해당 플랫폼 항목이 없으면 필터를 비활성화합니다. */
-      if (key !== "all") {
-        chip.disabled = count === 0 && state.filter !== key;
-      }
+    var categoryScope = scopeFor("category");
+    categoryChips.forEach(function (chip) {
+      var value = chip.getAttribute("data-filter-category");
+      var count =
+        value === "all"
+          ? categoryScope.length
+          : categoryScope.filter(function (item) {
+              return item.category === value;
+            }).length;
+      var badge = chip.querySelector('[data-count-category="' + value + '"]');
+      if (badge) badge.textContent = String(count);
+      if (value !== "all") chip.disabled = count === 0 && state.category !== value;
     });
 
     totalCount.textContent = "큐레이션 " + state.items.length + "개";
   }
 
-  function setFilter(next) {
-    state.filter = next;
+  function setActive(chips, attribute, value) {
     chips.forEach(function (chip) {
-      var active = chip.getAttribute("data-filter") === next;
+      var active = chip.getAttribute(attribute) === value;
       chip.classList.toggle("is-active", active);
       chip.setAttribute("aria-pressed", active ? "true" : "false");
     });
+  }
+
+  function setFilter(key, value) {
+    state[key] = value;
+    setActive(platformChips, "data-filter-platform", state.platform);
+    setActive(categoryChips, "data-filter-category", state.category);
     renderCounts();
     render();
   }
 
+  function bindChips(chips, key) {
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        if (chip.disabled) return;
+        setFilter(key, chip.getAttribute("data-filter-" + key));
+      });
+    });
+  }
+
   function renderMeta(meta) {
-    if (meta && meta.updatedAt) {
+    state.categories = Array.isArray(meta.categories) ? meta.categories : [];
+    if (meta.updatedAt) {
       updatedAt.textContent = formatDate(meta.updatedAt);
       updatedAt.setAttribute("datetime", meta.updatedAt);
     }
@@ -199,12 +270,8 @@
     if (window.console) console.error("[TerraPulse Pick] 데이터 로드 실패:", error);
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      if (chip.disabled) return;
-      setFilter(chip.getAttribute("data-filter"));
-    });
-  });
+  bindChips(platformChips, "platform");
+  bindChips(categoryChips, "category");
 
   fetch(DATA_URL, { cache: "no-store" })
     .then(function (res) {
