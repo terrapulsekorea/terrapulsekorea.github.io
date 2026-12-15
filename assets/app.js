@@ -149,9 +149,7 @@
       setHidden(image, false);
       setHidden(placeholder, true);
     } else {
-      placeholder.textContent = PLATFORMS[platform]
-        ? PLATFORMS[platform].short + " 기획전"
-        : categoryLabel(item.category);
+      placeholder.textContent = item.pick || categoryLabel(item.category);
     }
 
     var badge = node.querySelector("[data-badge]");
@@ -259,9 +257,7 @@
       image.alt = item.title ? item.title + " 상품 이미지" : "";
       image.removeAttribute("hidden");
     } else {
-      ph.textContent = PLATFORMS[item.platform]
-        ? PLATFORMS[item.platform].short + " 기획전"
-        : categoryLabel(item.category);
+      ph.textContent = item.pick || categoryLabel(item.category);
       ph.removeAttribute("hidden");
     }
 
