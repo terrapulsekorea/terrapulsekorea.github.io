@@ -52,6 +52,11 @@ img {
   display: block;
 }
 
+/* hidden 속성이 항상 이기도록 (img 등 display 지정 요소 포함) */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
 }
