@@ -788,3 +788,137 @@ p {
     transform: none;
   }
 }
+
+/* ---------- 테마 큐레이션 (크리스마스 아이 선물 · AI 안경) ---------- */
+
+.curation {
+  padding-block: 36px 6px;
+  scroll-margin-top: 78px;
+}
+
+.curation + .curation {
+  padding-top: 28px;
+}
+
+.curation__head {
+  max-width: 68ch;
+}
+
+.curation__eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--coupang);
+  margin-bottom: 8px;
+}
+
+.curation__title {
+  font-size: clamp(22px, 5.6vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.3;
+}
+
+.curation__title span {
+  margin-right: 4px;
+}
+
+.curation__lead {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.curation__tips {
+  margin: 16px 0 22px;
+  padding: 16px 18px 16px 32px;
+  display: grid;
+  gap: 8px;
+  background: var(--sand);
+  border: 1px solid var(--sand-line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.72;
+  color: #5b4a24;
+}
+
+.curation__tips li::marker {
+  color: var(--sand-ink);
+}
+
+.curation__grid {
+  margin-top: 4px;
+}
+
+.curation__disclosure {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #fdf6f4;
+  border: 1px solid #f0dcd6;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #8a4b41;
+}
+
+.items__head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.items__head .section-title {
+  margin-bottom: 0;
+}
+
+.items__note {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 큐레이션 카드의 추가 정보 */
+.card__points {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.card__points li::marker {
+  color: var(--accent);
+}
+
+.card__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.card__facts dt {
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.card__facts dd {
+  margin: 0;
+}
+
+.card__caution {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fdf6f4;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #8a4b41;
+}

@@ -34,6 +34,17 @@
   var categoryChips = Array.prototype.slice.call(
     document.querySelectorAll("[data-filter-category]")
   );
+  var curationGrids = Array.prototype.slice.call(
+    document.querySelectorAll("[data-curation-grid]")
+  );
+  /* 상단 큐레이션 섹션이 따로 그리는 카테고리는 아래 목록에서 빼서 중복을 만들지 않습니다. */
+  var curationCategories = curationGrids.map(function (grid) {
+    return grid.getAttribute("data-curation-grid");
+  });
+
+  function isCurationCategory(id) {
+    return curationCategories.indexOf(id) !== -1;
+  }
 
   var state = {
     items: [],
@@ -128,6 +139,45 @@
       sampleTag.remove();
     }
 
+    /* 핵심 포인트 · 추천 대상/배송 · 주의점 — 확인된 항목만 그립니다 */
+    var pointsList = node.querySelector("[data-points]");
+    if (Array.isArray(item.points) && item.points.length) {
+      item.points.forEach(function (point) {
+        var li = document.createElement("li");
+        li.textContent = String(point);
+        pointsList.appendChild(li);
+      });
+      pointsList.hidden = false;
+    } else {
+      pointsList.remove();
+    }
+
+    var facts = node.querySelector("[data-facts]");
+    var factRows = [];
+    if (item.target) factRows.push(["추천 대상", item.target]);
+    if (item.delivery) factRows.push(["배송", item.delivery]);
+    if (factRows.length) {
+      factRows.forEach(function (row) {
+        var dt = document.createElement("dt");
+        dt.textContent = row[0];
+        var dd = document.createElement("dd");
+        dd.textContent = row[1];
+        facts.appendChild(dt);
+        facts.appendChild(dd);
+      });
+      facts.hidden = false;
+    } else {
+      facts.remove();
+    }
+
+    var caution = node.querySelector("[data-caution]");
+    if (item.caution && String(item.caution).trim()) {
+      caution.textContent = "주의 · " + String(item.caution).trim();
+      caution.hidden = false;
+    } else {
+      caution.remove();
+    }
+
     var priceValue = node.querySelector("[data-price]");
     var priceText = formatPrice(item);
     if (priceText) {
@@ -178,18 +228,36 @@
     return item.category === value;
   }
 
-  function visibleItems() {
+  function mainItems() {
     return state.items.filter(function (item) {
+      return !isCurationCategory(item.category);
+    });
+  }
+
+  function visibleItems() {
+    return mainItems().filter(function (item) {
       return matches(item, "platform", state.platform) && matches(item, "category", state.category);
     });
   }
 
   function scopeFor(key) {
     /* 다른 축의 현재 선택을 반영한 개수 */
-    return state.items.filter(function (item) {
+    return mainItems().filter(function (item) {
       return key === "platform"
         ? matches(item, "category", state.category)
         : matches(item, "platform", state.platform);
+    });
+  }
+
+  function renderCuration() {
+    curationGrids.forEach(function (grid) {
+      var key = grid.getAttribute("data-curation-grid");
+      var fragment = document.createDocumentFragment();
+      grid.textContent = "";
+      state.items.forEach(function (item) {
+        if (item.category === key) fragment.appendChild(buildCard(item));
+      });
+      grid.appendChild(fragment);
     });
   }
 
@@ -246,9 +314,13 @@
       var count =
         value === "all"
           ? categoryScope.length
-          : categoryScope.filter(function (item) {
-              return item.category === value;
-            }).length;
+          : isCurationCategory(value)
+            ? state.items.filter(function (item) {
+                return item.category === value;
+              }).length
+            : categoryScope.filter(function (item) {
+                return item.category === value;
+              }).length;
       var badge = chip.querySelector('[data-count-category="' + value + '"]');
       if (badge) badge.textContent = String(count);
       if (value !== "all") chip.disabled = count === 0 && state.category !== value;
@@ -277,6 +349,18 @@
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         if (chip.disabled) return;
+        /* 큐레이션 카테고리 칩은 필터 대신 해당 섹션으로 이동합니다. */
+        var jump = chip.getAttribute("data-jump");
+        if (jump) {
+          var target = document.getElementById(jump);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", "#" + jump);
+            }
+          }
+          return;
+        }
         setFilter(key, chip.getAttribute("data-filter-" + key));
       });
     });
@@ -310,6 +394,7 @@
     .then(function (data) {
       state.items = Array.isArray(data.items) ? data.items : [];
       renderMeta(data.meta || {});
+      renderCuration();
       renderCounts();
       render();
     })
