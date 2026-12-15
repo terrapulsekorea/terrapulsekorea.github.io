@@ -732,17 +732,17 @@ dd {
 }
 
 .modal__close {
-  position: absolute;
-  top: 6px;
-  right: 6px;
+  position: sticky;
+  top: 8px;
   z-index: 3;
   display: grid;
   place-items: center;
   width: 38px;
   height: 38px;
+  margin: 8px 8px -38px auto;
   padding: 0;
   border: 1px solid var(--line);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.94);
   color: var(--ink);
   cursor: pointer;
 }
