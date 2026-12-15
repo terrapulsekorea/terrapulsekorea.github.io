@@ -275,13 +275,16 @@
 
     /* 카드 안 CTA — 판매처와 가격이 그대로 보이는 링크 */
     var cardCta = node.querySelector("[data-cta-card]");
-    var cardCtaLabel = node.querySelector("[data-cta-card-label]");
     if (isAffiliateUrl(item.url)) {
+      var cta = ctaText(item);
+      var head = platformShort(item.platform) + "에서";
+      var body = /^(토스|알리|쿠팡)에서\s*/.test(cta) ? cta.replace(/^(토스|알리|쿠팡)에서\s*/, "") : cta;
       cardCta.href = item.url.trim();
-      cardCtaLabel.textContent = ctaText(item);
+      node.querySelector("[data-cta-card-head]").textContent = head;
+      node.querySelector("[data-cta-card-label]").textContent = body || "보기";
       cardCta.setAttribute(
         "aria-label",
-        no + "번 " + (item.title || "상품") + " — " + ctaText(item) + " (새 창)"
+        no + "번 " + (item.title || "상품") + " — " + cta + " (새 창)"
       );
     } else {
       cardCta.remove();
