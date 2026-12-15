@@ -1,6 +1,6 @@
 # 일상픽 랩 · 실속 큐레이션
 
-토스쇼핑 쉐어링크와 쿠팡 파트너스 제휴 링크를 모아 보여 주는 정적 큐레이션 페이지입니다.
+토스쇼핑 쉐어링크 · 알리익스프레스 어필리에이트 · 쿠팡 파트너스 제휴 링크를 모아 보여 주는 정적 큐레이션 페이지입니다.
 GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML/CSS/JS/JSON 만으로 동작합니다.
 
 - 라이브: https://terrapulsekorea.github.io/
@@ -11,7 +11,7 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 .
 ├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
 │                            #  · 최상단 제휴(광고) 고지 배너
-│                            #  · 플랫폼 필터(전체 / 토스 쉐어링크 / 쿠팡 파트너스)
+│                            #  · 플랫폼 필터(전체 / 토스 쉐어링크 / 알리익스프레스 / 쿠팡 파트너스)
 │                            #  · 카테고리 필터(전체 / 생필품 특가 / 디지털·가전)
 │                            #  · 카드 템플릿(<template id="card-template">)
 ├── assets/
@@ -19,7 +19,7 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 │   ├── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 두 축 필터
 │   └── img/                 # 브랜드 이미지 (프로필 로고·파비콘·OG 이미지)
 ├── data/
-│   └── affiliates.json      # 큐레이션 데이터 (카테고리 정의 + 토스 쉐어링크 3건 · 샘플 1건)
+│   └── affiliates.json      # 큐레이션 데이터 (카테고리 정의 + 토스 쉐어링크 3건 · 알리익스프레스 2건)
 ├── scripts/
 │   └── check-affiliates.mjs # 제휴 고지·링크 속성·카테고리·만료 검증 스크립트
 └── README.md
@@ -49,10 +49,11 @@ node scripts/check-affiliates.mjs
 
 1. **제휴 고지** — `index.html` 최상단 배너와 `data/affiliates.json` 의 `meta.disclosure` 에 확정적 고지 문구가 그대로 있는지.
    `"받을 수 있음"`, `"받을 수도 있음"`, `"지급받을 수 있음"`, `"제공받을 수 있음"` 같은 불확실한 표현은 오류로 처리합니다.
-2. **제휴 링크 속성** — 모든 제휴 앵커(`<a data-affiliate …>`)와 제휴 도메인 링크에 `target="_blank" rel="sponsored nofollow noopener"` 가 붙어 있는지.
-3. **만료** — `expiresAt` 이 지난 항목은 오류, 7일 이내 만료 예정 항목은 경고
+2. **카드 고지문** — 항목마다 `disclosure` 가 `[광고]` 로 시작하고 플랫폼 표준 문구와 같은지, 알리익스프레스 항목은 `USD` 가격과 환율 안내가 있는지.
+3. **제휴 링크 속성** — 모든 제휴 앵커(`<a data-affiliate …>`)와 제휴 도메인 링크에 `target="_blank" rel="sponsored nofollow noopener"` 가 붙어 있는지.
+4. **만료** — `expiresAt` 이 지난 항목은 오류, 7일 이내 만료 예정 항목은 경고
    (`CHECK_EXPIRY_DAYS=14 node scripts/check-affiliates.mjs` 로 경고 기준일 변경 가능).
-4. **카테고리** — `meta.categories` 에 생필품 특가 / 디지털·가전이 있는지, `index.html` 의 카테고리 필터 버튼이 데이터와 맞는지,
+5. **카테고리** — `meta.categories` 에 생필품 특가 / 디지털·가전이 있는지, `index.html` 의 카테고리 필터 버튼이 데이터와 맞는지,
    항목의 `category` 가 정의된 id 인지, 비어 있는 카테고리가 있는지.
 
 종료 코드는 오류가 있으면 `1`, 경고만 있으면 `0` 입니다. 배포 전에 한 번 돌리는 것을 권장합니다.
@@ -84,18 +85,20 @@ node scripts/check-affiliates.mjs
 | --- | --- | --- |
 | `id` | ✔ | 고유 식별자 (중복 불가) |
 | `title` | ✔ | 카드 제목 |
-| `platform` | ✔ | `toss` 또는 `coupang` |
+| `platform` | ✔ | `toss`, `aliexpress`, `coupang` |
 | `category` | ✔ | `meta.categories` 의 id (`daily-deals`, `digital-appliances` …) |
 | `summary` | | 추천 이유 / 단점 (최대 4줄 표시) |
 | `price` | | 숫자 또는 문자열. `null` 이면 "가격은 링크에서 확인" 으로 표시 |
 | `image` | | 이미지 URL. 없으면 플랫폼 이니셜 플레이스홀더 |
 | `url` | | 제휴 링크 주소. `null` 이면 버튼이 "제휴 링크 준비 중" 으로 비활성 |
+| `disclosure` | ✔ | 카드 하단에 그대로 노출되는 제휴(광고) 고지문. `[광고] …활동으로 일정액의 수수료를 제공받습니다.` |
 | `expiresAt` | | 딜 종료일 `YYYY-MM-DD`. 지나면 검증 스크립트가 오류를 냅니다 |
+| `rating` · `sold` | | 평점·누적 판매처럼 확인된 값만 카드에 표시 |
 | `isSample` | | `true` 이면 카드에 "샘플" 배지가 붙고, 링크·가격을 넣을 수 없습니다 |
 
 - 현재 저장된 항목은 토스쇼핑 쉐어링크 실제 링크 3건(펩시 제로슈거 라임향 60개 · 선착순 특가 · 뷰티 특가)과
-  디지털·가전 화면 확인용 **샘플** 1건입니다. 쿠팡 파트너스 링크가 확정되면
-  그 샘플의 `url`·`price`·`expiresAt` 을 채우고 `isSample` 을 `false` 로 바꾸면 카드가 바로 활성화됩니다.
+  알리익스프레스 어필리에이트 실제 상품 2건(R09 스마트 링 USD 20.71 · 타입C 무선 판 핀 마이크 USD 2.97)입니다. 샘플 카드는 없습니다.
+- 알리익스프레스 항목은 `currency` 를 `USD` 로 두고 확인된 USD 판매가를 적으며, `priceNote` 에 환율·배송 옵션에 따라 원화 결제액이 달라진다는 안내를 넣습니다. 허위 최저가·허위 쿠폰 표기는 넣지 않습니다.
 - 샘플 상태에서는 링크가 실제로 열리지 않으므로, 확인되지 않은 가격이나 할인율이 노출되지 않습니다.
 - 토스쇼핑은 데스크톱 웹에서 가격을 숨기므로(QR 안내만 표시), 토스 항목의 `price` 는 `null` 로 두고
   `priceNote` 에 "앱·모바일에서 확인" 이라고 적습니다.

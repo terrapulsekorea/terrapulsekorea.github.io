@@ -392,6 +392,10 @@ p {
   background: linear-gradient(140deg, #f4ede9 0%, #ecdcd5 60%, #e6d3ca 100%);
 }
 
+.card[data-platform="aliexpress"] .card__media {
+  background: linear-gradient(140deg, #fbf1e8 0%, #f6e2d3 60%, #f0d5c1 100%);
+}
+
 .card__image {
   width: 100%;
   height: 100%;
@@ -426,6 +430,10 @@ p {
 
 .card[data-platform="coupang"] .card__badge {
   color: var(--coupang);
+}
+
+.card[data-platform="aliexpress"] .card__badge {
+  color: #b1511f;
 }
 
 .card__sample {
@@ -475,6 +483,17 @@ p {
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.card__proof {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.card[data-platform="aliexpress"] .card__proof {
+  color: #a34a1b;
 }
 
 .card__price {
@@ -549,6 +568,15 @@ p {
   font-size: 11.5px;
   color: var(--muted);
   text-align: center;
+}
+
+.card__disclosure {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
 }
 
 .empty,

@@ -7,7 +7,15 @@
   var DATA_URL = "data/affiliates.json";
   var PLATFORMS = {
     toss: { label: "토스 쉐어링크", short: "토스" },
+    aliexpress: { label: "알리익스프레스 어필리에이트", short: "알리" },
     coupang: { label: "쿠팡 파트너스", short: "쿠팡" }
+  };
+
+  /* 카드마다 붙는 제휴(광고) 고지 — 공정위 추천·보증 심사지침상 경제적 대가관계 표시 */
+  var CARD_DISCLOSURES = {
+    toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
+    aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+    coupang: "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다."
   };
 
   var grid = document.getElementById("card-grid");
@@ -60,8 +68,8 @@
 
   function formatPrice(item) {
     if (typeof item.price === "number" && isFinite(item.price)) {
-      var symbol = item.currency === "USD" ? "$" : "₩";
-      return symbol + Math.round(item.price).toLocaleString("ko-KR");
+      if (item.currency === "USD") return "$" + item.price.toFixed(2);
+      return "₩" + Math.round(item.price).toLocaleString("ko-KR");
     }
     if (typeof item.price === "string" && item.price.trim()) {
       return item.price.trim();
@@ -96,6 +104,22 @@
     node.querySelector("[data-category]").textContent = categoryLabel(item.category);
     node.querySelector("[data-title]").textContent = item.title || "제목 없음";
     node.querySelector("[data-summary]").textContent = item.summary || "";
+
+    /* 평점·누적 판매 — 확인된 값만 그대로 적습니다 */
+    var proof = node.querySelector("[data-proof]");
+    var proofParts = [];
+    if (typeof item.rating === "number" && isFinite(item.rating)) {
+      proofParts.push("평점 " + item.rating.toFixed(1));
+    }
+    if (typeof item.sold === "string" && item.sold.trim()) {
+      proofParts.push(item.sold.trim());
+    }
+    if (proofParts.length) {
+      proof.textContent = proofParts.join("  ·  ");
+      proof.hidden = false;
+    } else {
+      proof.remove();
+    }
 
     var sampleTag = node.querySelector("[data-sample]");
     if (item.isSample) {
@@ -139,6 +163,11 @@
     } else {
       expiry.remove();
     }
+
+    /* 카드 하단 제휴(광고) 고지 — 모든 카드에 항상 표시 */
+    var disclosure = node.querySelector("[data-disclosure]");
+    disclosure.textContent =
+      (item.disclosure && String(item.disclosure).trim()) || CARD_DISCLOSURES[platform] || "";
 
     return node;
   }
@@ -190,7 +219,7 @@
       starterNote.textContent =
         "현재 보이는 카드 " +
         sampleCount +
-        "건은 실제 판매 링크 대신 샘플 데이터입니다. 확정된 토스쇼핑 쉐어링크 · 쿠팡 파트너스 링크를 data/affiliates.json 에 등록하면 카드가 바로 활성화됩니다.";
+        "건은 실제 판매 링크 대신 샘플 데이터입니다. 확정된 토스쇼핑 쉐어링크 · 알리익스프레스 어필리에이트 · 쿠팡 파트너스 링크를 data/affiliates.json 에 등록하면 카드가 바로 활성화됩니다.";
     } else {
       starterNote.hidden = true;
     }

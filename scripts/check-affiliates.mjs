@@ -22,7 +22,7 @@ const DATA_PATH = path.join(ROOT, "data", "affiliates.json");
 
 /** 금융위원회·공정위 가이드에 맞춘 확정적 제휴 고지 문구 */
 const REQUIRED_DISCLOSURE =
-  "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.";
+  "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.";
 
 /** 불확실한 표현 — 고지 문구로는 사용할 수 없음 */
 const UNCERTAIN_PATTERNS = [
@@ -35,8 +35,21 @@ const UNCERTAIN_PATTERNS = [
 ];
 
 const REQUIRED_REL_TOKENS = ["sponsored", "nofollow", "noopener"];
-const AFFILIATE_DOMAINS = ["toss.shopping", "toss.im", "coupang.com", "coupang.net"];
-const VALID_PLATFORMS = ["toss", "coupang"];
+const AFFILIATE_DOMAINS = [
+  "toss.shopping",
+  "toss.im",
+  "coupang.com",
+  "coupang.net",
+  "s.click.aliexpress.com",
+  "aliexpress.com",
+];
+const VALID_PLATFORMS = ["toss", "aliexpress", "coupang"];
+/** 플랫폼별 카드 하단 고지 문구 — 상품 카드에 항상 노출되어야 함 */
+const PLATFORM_DISCLOSURES = {
+  toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
+  aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+  coupang: "[광고] 쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.",
+};
 /** 스타터 카테고리 — index.html 필터와 meta.categories 에 모두 있어야 함 */
 const REQUIRED_CATEGORIES = ["생필품 특가", "디지털·가전"];
 const EXPIRY_WARN_DAYS = Number(process.env.CHECK_EXPIRY_DAYS || 7);
@@ -330,6 +343,30 @@ items.forEach((item, i) => {
   }
   if (typeof item.summary !== "string" || !item.summary.trim()) {
     warn(where, "summary 가 비어 있습니다.");
+  }
+
+  /* 카드마다 붙는 제휴(광고) 고지 */
+  const expectedDisclosure = PLATFORM_DISCLOSURES[item.platform];
+  const itemDisclosure = normalize(item.disclosure || "");
+  if (!itemDisclosure) {
+    error(where, "카드 하단 제휴(광고) 고지문(disclosure)이 없습니다.");
+  } else if (!/^\[광고\]/.test(itemDisclosure)) {
+    error(where, '카드 고지문은 "[광고]" 로 시작해야 합니다.');
+  } else if (expectedDisclosure && itemDisclosure !== normalize(expectedDisclosure)) {
+    warn(where, `카드 고지문이 ${item.platform} 표준 문구와 다릅니다: "${itemDisclosure}"`);
+  }
+
+  /* 알리익스프레스는 USD 판매가 + 환율 안내 (허위 최저가·쿠폰 표기 금지) */
+  if (item.platform === "aliexpress") {
+    if (item.currency !== "USD") {
+      error(where, "알리익스프레스 상품은 currency 를 USD 로 적고 USD 판매가를 표시하세요.");
+    }
+    if (typeof item.price !== "number" || !isFinite(item.price) || item.price <= 0) {
+      error(where, "알리익스프레스 상품은 확인된 USD 판매가(price)를 숫자로 적어야 합니다.");
+    }
+    if (typeof item.priceNote !== "string" || !/환율/.test(item.priceNote)) {
+      warn(where, "priceNote 에 환율 변동 안내가 필요합니다.");
+    }
   }
 
   if (item.url !== null && item.url !== undefined) {

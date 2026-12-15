@@ -4,7 +4,7 @@
     "siteName": "일상픽 랩",
     "tagline": "실속 큐레이션",
     "updatedAt": "2026-12-15",
-    "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크 또는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+    "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
     "categories": [
       {
         "id": "daily-deals",
@@ -17,7 +17,7 @@
         "note": "충전기·이어폰·소형 가전처럼 한 번 사서 오래 쓰는 물건"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 실제 링크 3건을 등록했습니다. 마지막 디지털·가전 1건은 화면 확인용 샘플이니, 쿠팡 파트너스나 토스쇼핑 링크가 확정되면 url·price·expiresAt 을 채우고 isSample 을 false 로 바꾸세요. 카테고리는 meta.categories 의 id 값을 씁니다."
+    "note": "토스쇼핑 쉐어링크 3건과 알리익스프레스 어필리에이트 2건을 등록했습니다. 샘플 카드는 모두 실제 상품으로 교체했습니다. 알리익스프레스 상품의 가격은 USD 표기 판매가이며, 환율·배송 옵션에 따라 원화 결제 금액이 달라집니다. 카테고리는 meta.categories 의 id 값을 씁니다."
   },
   "items": [
     {
@@ -32,6 +32,7 @@
       "image": "assets/img/pepsi-zero-sugar-lime-210ml-60.jpg",
       "url": "https://toss.shopping/_m/F6IiWUUi",
       "ctaLabel": "토스쇼핑에서 보기",
+      "disclosure": "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
       "expiresAt": "2027-03-31",
       "isSample": false,
       "tags": ["펩시", "제로슈거", "콜라", "롯데칠성음료", "최저가보상"]
@@ -48,6 +49,7 @@
       "image": null,
       "url": "https://toss.shopping/_m/TYVo4SR3",
       "ctaLabel": "오늘의 특가 보기",
+      "disclosure": "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
       "expiresAt": "2026-12-31",
       "isSample": false,
       "tags": ["기획전", "선착순 특가", "매일 0시", "60일 최저가"]
@@ -64,25 +66,48 @@
       "image": null,
       "url": "https://toss.shopping/_m/Rfj4H8Fw",
       "ctaLabel": "뷰티 특가 보기",
+      "disclosure": "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
       "expiresAt": "2026-12-31",
       "isSample": false,
       "tags": ["뷰티", "기획전", "매일 특가"]
     },
     {
-      "id": "sample-digital-001",
-      "title": "샘플 카드 · 디지털·가전",
-      "platform": "coupang",
+      "id": "aliexpress-r09-smart-ring",
+      "title": "R09 스마트 링 · 충전 케이스 포함 (5ATM 방수 · 심박·혈중산소 모니터링)",
+      "platform": "aliexpress",
       "category": "digital-appliances",
-      "summary": "실제 상품이 아닌 예시 카드입니다. 디지털·가전 항목에 쿠팡 파트너스 제휴 링크를 등록하면 이 자리에 상품명과 로켓배송 여부, 가격이 표시됩니다.",
-      "price": null,
-      "currency": "KRW",
-      "priceNote": "가격은 링크 등록 후 표기",
-      "image": null,
-      "url": null,
-      "ctaLabel": "최저가 확인하기",
-      "expiresAt": "2027-03-31",
-      "isSample": true,
-      "tags": ["샘플", "디지털·가전"]
+      "summary": "금색 링 1개와 충전 케이스가 함께 오는 세트입니다. 5ATM 방수에 심박·혈중산소·수면·피부온도를 앱으로 확인하는 구성이고, 한 번 충전으로 5~7일 정도 씁니다. 사이즈는 7~13호 중에서 골라야 하니 주문 전에 손가락 둘레를 재 두세요. 측정값은 의료용 진단이 아닌 생활 참고용 데이터입니다.",
+      "price": 20.71,
+      "currency": "USD",
+      "priceNote": "USD 20.71 판매가 · 환율과 배송 옵션에 따라 원화 결제 금액이 달라집니다 (가격은 수시 변동)",
+      "image": "assets/img/aliexpress-r09-smart-ring.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c4LquQTf",
+      "ctaLabel": "알리익스프레스에서 보기",
+      "rating": 4.7,
+      "sold": "누적 판매 5,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": ["스마트링", "웨어러블", "수면측정", "5ATM", "알리익스프레스"]
+    },
+    {
+      "id": "aliexpress-type-c-wireless-mic",
+      "title": "타입C 무선 핀 마이크 (스마트폰·PC 플러그앤플레이)",
+      "platform": "aliexpress",
+      "category": "digital-appliances",
+      "summary": "무선 마이크와 타입C 수신기가 한 세트인 핀 마이크입니다. 수신기를 기기에 꽂으면 별도 앱 없이 바로 연결되고, 바람막이(윈드머프)와 스펀지 커버가 함께 옵니다. 라이트닝 포트를 쓰는 아이폰 7~14는 지원하지 않으니 타입C 기기(안드로이드·아이폰 15 이후·USB-C 노트북)인지 먼저 확인하세요. 일부 안드로이드 기기는 OTG를 켜야 인식됩니다.",
+      "price": 2.97,
+      "currency": "USD",
+      "priceNote": "USD 2.97 판매가 · 환율과 배송 옵션에 따라 원화 결제 금액이 달라집니다 (가격은 수시 변동)",
+      "image": "assets/img/aliexpress-type-c-wireless-mic.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c3hnyDc5",
+      "ctaLabel": "알리익스프레스에서 보기",
+      "rating": 4.6,
+      "sold": "누적 판매 10,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": ["핀마이크", "무선마이크", "타입C", "브이로그", "알리익스프레스"]
     }
   ]
 }
