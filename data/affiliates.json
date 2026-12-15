@@ -17,24 +17,56 @@
         "note": "충전기·이어폰·소형 가전처럼 한 번 사서 오래 쓰는 물건"
       }
     ],
-    "note": "아래 2건은 화면 확인용 샘플입니다. 실제 제휴 링크가 확정되면 url, price, expiresAt 을 채우고 isSample 을 false 로 바꾸세요. 카테고리는 meta.categories 의 id 값을 씁니다."
+    "note": "토스쇼핑 쉐어링크 실제 링크 3건을 등록했습니다. 마지막 디지털·가전 1건은 화면 확인용 샘플이니, 쿠팡 파트너스나 토스쇼핑 링크가 확정되면 url·price·expiresAt 을 채우고 isSample 을 false 로 바꾸세요. 카테고리는 meta.categories 의 id 값을 씁니다."
   },
   "items": [
     {
-      "id": "sample-daily-deals-001",
-      "title": "샘플 카드 · 생필품 특가",
+      "id": "toss-pepsi-zero-sugar-lime-210ml-60",
+      "title": "펩시 제로슈거 라임향, 210ml, 60개",
       "platform": "toss",
       "category": "daily-deals",
-      "summary": "실제 상품이 아닌 예시 카드입니다. 생필품 특가 항목에 토스쇼핑 쉐어링크 제휴 링크를 등록하면 이 자리에 상품명과 혜택, 가격이 표시됩니다.",
+      "summary": "롯데칠성음료 공식 판매자가 파는 210ml 소용량 60캔 묶음입니다. 한 번에 다 마시기 좋은 크기이고, 리뷰 210개에 평점 4.9입니다. 토스쇼핑 최저가보상 대상 상품이라, 더 싼 곳이 있으면 차액을 보상해 줍니다.",
       "price": null,
       "currency": "KRW",
-      "priceNote": "가격은 링크 등록 후 표기",
+      "priceNote": "가격은 토스쇼핑 앱·모바일에서 확인 (데스크톱 웹은 QR 안내만 표시)",
+      "image": "assets/img/pepsi-zero-sugar-lime-210ml-60.jpg",
+      "url": "https://toss.shopping/_m/F6IiWUUi",
+      "ctaLabel": "토스쇼핑에서 보기",
+      "expiresAt": "2027-03-31",
+      "isSample": false,
+      "tags": ["펩시", "제로슈거", "콜라", "롯데칠성음료", "최저가보상"]
+    },
+    {
+      "id": "toss-deals-today",
+      "title": "토스쇼핑 선착순 특가",
+      "platform": "toss",
+      "category": "daily-deals",
+      "summary": "매일 0시에 열리는 '60일 내 최저가' 선착순 특가 코너입니다. 품목과 수량이 매일 바뀌기 때문에, 카드에서 상품명이 아니라 그날 열린 특가 목록으로 연결됩니다. 들어가서 그날 품목과 가격을 확인하세요.",
+      "price": null,
+      "currency": "KRW",
+      "priceNote": "품목·가격이 매일 0시에 바뀝니다 (앱에서 확인)",
       "image": null,
-      "url": null,
-      "ctaLabel": "최저가 확인하기",
-      "expiresAt": null,
-      "isSample": true,
-      "tags": ["샘플", "생필품 특가"]
+      "url": "https://toss.shopping/_m/TYVo4SR3",
+      "ctaLabel": "오늘의 특가 보기",
+      "expiresAt": "2026-12-31",
+      "isSample": false,
+      "tags": ["기획전", "선착순 특가", "매일 0시", "60일 최저가"]
+    },
+    {
+      "id": "toss-beauty-deals",
+      "title": "토스쇼핑 뷰티 특가",
+      "platform": "toss",
+      "category": "daily-deals",
+      "summary": "매일 새로운 뷰티 특가가 열리는 토스쇼핑 뷰티 코너입니다. 품목과 가격이 날마다 바뀌니 링크에서 그날 조건을 확인하세요. 아직 뷰티 전용 카테고리가 없어 생필품 특가 목록에 함께 두었습니다.",
+      "price": null,
+      "currency": "KRW",
+      "priceNote": "품목·가격이 매일 바뀝니다 (앱에서 확인)",
+      "image": null,
+      "url": "https://toss.shopping/_m/Rfj4H8Fw",
+      "ctaLabel": "뷰티 특가 보기",
+      "expiresAt": "2026-12-31",
+      "isSample": false,
+      "tags": ["뷰티", "기획전", "매일 특가"]
     },
     {
       "id": "sample-digital-001",
