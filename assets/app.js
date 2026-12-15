@@ -1,4 +1,4 @@
-/* TerraPulse Pick — 큐레이션 페이지 렌더링
+/* 일상픽 랩 — 큐레이션 페이지 렌더링
    data/affiliates.json 을 읽어 카드 그리드를 그리고, 플랫폼·카테고리 두 축의 필터를 붙입니다. */
 
 (function () {
@@ -267,7 +267,7 @@
     emptyState.hidden = true;
     grid.textContent = "";
     totalCount.textContent = "목록을 불러오지 못했습니다";
-    if (window.console) console.error("[TerraPulse Pick] 데이터 로드 실패:", error);
+    if (window.console) console.error("[일상픽 랩] 데이터 로드 실패:", error);
   }
 
   bindChips(platformChips, "platform");

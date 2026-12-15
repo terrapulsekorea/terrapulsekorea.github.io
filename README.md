@@ -1,4 +1,4 @@
-# TerraPulse Pick · 실속 큐레이션
+# 일상픽 랩 · 실속 큐레이션
 
 토스쇼핑 쉐어링크와 쿠팡 파트너스 제휴 링크를 모아 보여 주는 정적 큐레이션 페이지입니다.
 GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML/CSS/JS/JSON 만으로 동작합니다.
@@ -16,7 +16,8 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 │                            #  · 카드 템플릿(<template id="card-template">)
 ├── assets/
 │   ├── style.css            # 스타일시트 (라이트 테마, 반응형)
-│   └── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 두 축 필터
+│   ├── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 두 축 필터
+│   └── img/                 # 브랜드 이미지 (프로필 로고·파비콘·OG 이미지)
 ├── data/
 │   └── affiliates.json      # 큐레이션 데이터 (카테고리 정의 + 토스 쉐어링크 3건 · 샘플 1건)
 ├── scripts/
