@@ -7,6 +7,9 @@
  *  2) 제휴 링크가 target="_blank" rel="sponsored nofollow noopener" 로 렌더링되는지
  *  3) data/affiliates.json 의 만료(expired) / 만료 임박(expiring) 항목
  *  4) 스타터 카테고리(생필품 특가 / 디지털·가전)가 데이터와 index.html 필터에 모두 있는지
+ *  5) 짧은 번호 체계(#1~#4 섹션 · 1-1~ 상품번호)와 번호/이름 검색창이 페이지에 있는지
+ *  6) 제휴 고지가 상단 1회 + 푸터에만 있고, 섹션에는 확인 기준일만 적혔는지
+ *  7) 카드·모달 CTA 문구에 판매처와 가격이 들어 있는지
  *
  * 사용법: node scripts/check-affiliates.mjs
  * 종료 코드: 오류가 있으면 1, 경고만 있으면 0
@@ -53,6 +56,15 @@ const PLATFORM_DISCLOSURES = {
 /** 스타터 카테고리 — index.html 필터와 meta.categories 에 모두 있어야 함 */
 const REQUIRED_CATEGORIES = ["생필품 특가", "디지털·가전"];
 const EXPIRY_WARN_DAYS = Number(process.env.CHECK_EXPIRY_DAYS || 7);
+/** 짧은 번호 체계 — 섹션 4개(#1~#4)와 상품번호 1-1~ */
+const REQUIRED_SECTIONS = ["1", "2", "3", "4"];
+const LEGACY_SECTION_ANCHORS = [
+  "curation-kids-christmas",
+  "curation-ai-glasses",
+  "curation-ali-picks",
+  "curation-everyday",
+];
+const PLATFORM_SHORT = { toss: "토스", aliexpress: "알리", coupang: "쿠팡" };
 
 const results = [];
 const error = (scope, message) => results.push({ level: "error", scope, message });
@@ -105,6 +117,15 @@ function hostOf(url) {
 }
 
 const isAffiliateHost = (host) => AFFILIATE_DOMAINS.some((d) => host === d || host.endsWith("." + d));
+
+const countOf = (text, needle) => (needle ? text.split(needle).length - 1 : 0);
+
+/** CTA 문구에 들어가야 하는 가격 표기 */
+function ctaPriceText(item) {
+  if (typeof item.price !== "number" || !Number.isFinite(item.price)) return "";
+  if (item.currency === "USD") return `US$${item.price.toFixed(2)}`;
+  return `${Math.round(item.price).toLocaleString("ko-KR")}원`;
+}
 
 /* ------------------------------------------------------------------ */
 /* 1) 파일 존재                                                        */
@@ -418,6 +439,172 @@ if (items.length) {
       warn("카테고리", `"${category.label}" (${category.id}) 카테고리에 항목이 없습니다.`);
     }
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* 6) 짧은 번호 체계(#1~#4 · 1-1~) · 번호/이름 검색창                   */
+/* ------------------------------------------------------------------ */
+
+let anchorErrors = 0;
+for (const n of REQUIRED_SECTIONS) {
+  if (!new RegExp(`id="${n}"`).test(html)) {
+    anchorErrors += 1;
+    error("번호 체계", `섹션 앵커 id="${n}" 가 index.html 에 없습니다.`);
+  }
+}
+for (const legacy of LEGACY_SECTION_ANCHORS) {
+  if (!html.includes(`id="${legacy}"`)) {
+    anchorErrors += 1;
+    error("번호 체계", `예전 앵커 id="${legacy}" 가 사라졌습니다. 기존 링크가 깨집니다.`);
+  }
+}
+if (anchorErrors === 0) {
+  pass("번호 체계", "섹션 앵커 #1~#4 와 예전 앵커(호환)가 모두 있습니다.");
+}
+
+const SECTION_CATEGORIES = {
+  1: ["kids-christmas"],
+  2: ["ai-glasses"],
+  3: ["ali-picks"],
+  4: ["daily-deals", "digital-appliances"],
+};
+const sectionSeq = { 1: [], 2: [], 3: [], 4: [] };
+const seenNos = new Set();
+let numberErrors = 0;
+
+items.forEach((item, i) => {
+  const where = `items[${i}]${item?.id ? ` (${item.id})` : ""}`;
+  const no = item?.no;
+  if (typeof no !== "string" || !/^[1-4]-\d+$/.test(no)) {
+    numberErrors += 1;
+    error(where, `no(상품번호)가 "1-1" 형식이 아닙니다: ${String(no)}`);
+    return;
+  }
+  if (seenNos.has(no)) {
+    numberErrors += 1;
+    error(where, `상품번호가 중복되었습니다: ${no}`);
+  }
+  seenNos.add(no);
+
+  const section = Number(no.split("-")[0]);
+  const seq = Number(no.split("-")[1]);
+  sectionSeq[section].push(seq);
+
+  const allowed = SECTION_CATEGORIES[section] || [];
+  if (!allowed.includes(item.category)) {
+    numberErrors += 1;
+    error(where, `#${section} 섹션에 ${item.category} 카테고리를 넣을 수 없습니다.`);
+  }
+  if (item.section !== String(section)) {
+    numberErrors += 1;
+    error(where, `section 값(${String(item.section)})이 번호(${no})와 다릅니다.`);
+  }
+});
+
+for (const n of REQUIRED_SECTIONS.map(Number)) {
+  const seqs = sectionSeq[n].slice().sort((a, b) => a - b);
+  if (!seqs.length) {
+    numberErrors += 1;
+    error("번호 체계", `#${n} 섹션에 상품이 없습니다.`);
+    continue;
+  }
+  const expected = Array.from({ length: seqs.length }, (_, i) => i + 1);
+  if (seqs.join(",") !== expected.join(",")) {
+    numberErrors += 1;
+    error("번호 체계", `#${n} 섹션 번호가 1부터 연속이 아닙니다: ${seqs.join(", ")}`);
+  }
+}
+
+if (numberErrors === 0) {
+  pass("번호 체계", `상품번호 ${seenNos.size}개가 #1~#4 섹션에 1부터 연속으로 붙어 있습니다.`);
+}
+
+const appSource = existsSync(appJsPath) ? readFileSync(appJsPath, "utf8") : "";
+if (html.includes('id="find"') && /type="search"/.test(html) && /번호/.test(html)) {
+  pass("번호 검색", "상단에 번호·상품명 검색창(id=\"find\")이 있습니다.");
+} else {
+  error("번호 검색", '상단 번호·상품명 검색창(id="find", type="search")을 찾지 못했습니다.');
+}
+if (/findMatches/.test(appSource) && /byNo/.test(appSource) && /SECTION_VIEW/.test(appSource)) {
+  pass("번호 검색", "assets/app.js 가 번호·이름으로 상품을 찾아 해당 카드로 이동합니다.");
+} else {
+  error("번호 검색", "assets/app.js 에 번호 검색/딥링크 처리(findMatches, byNo, SECTION_VIEW)가 없습니다.");
+}
+
+/* ------------------------------------------------------------------ */
+/* 7) 제휴 고지 반복 축약                                              */
+/* ------------------------------------------------------------------ */
+
+const fullDisclosureCount = countOf(htmlText, REQUIRED_DISCLOSURE);
+if (fullDisclosureCount === 2) {
+  pass("고지 위치", "확정적 고지 전문은 최상단 배너와 푸터 두 곳에만 있습니다.");
+} else {
+  error(
+    "고지 위치",
+    `확정적 고지 전문이 ${fullDisclosureCount}곳에 있습니다. 최상단 배너 + 푸터 두 곳으로 줄이세요.`
+  );
+}
+
+const showcaseNotes = [...html.matchAll(/<p class="showcase__note">([\s\S]*?)<\/p>/g)].map((m) =>
+  normalize(stripTags(m[1]))
+);
+if (!showcaseNotes.length) {
+  error("고지 위치", "섹션 하단 확인 기준일 안내(p.showcase__note)를 찾지 못했습니다.");
+} else {
+  let noteErrors = 0;
+  showcaseNotes.forEach((text, i) => {
+    if (!text.includes("확인 기준")) {
+      noteErrors += 1;
+      error("고지 위치", `showcase__note[${i}] 에 확인 기준일이 없습니다: "${text.slice(0, 60)}"`);
+    }
+    if (text.includes("쿠팡 파트너스 활동의 일환")) {
+      noteErrors += 1;
+      error("고지 위치", `섹션마다 제휴 고지 전문이 반복됩니다 (showcase__note[${i}]).`);
+    }
+  });
+  if (noteErrors === 0) {
+    pass("고지 위치", `섹션 ${showcaseNotes.length}곳은 '확인 기준' 한 줄만 적혀 있습니다.`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 8) CTA 문구 — 판매처 + 가격                                         */
+/* ------------------------------------------------------------------ */
+
+let ctaErrors = 0;
+let ctaChecked = 0;
+items.forEach((item, i) => {
+  const where = `items[${i}]${item?.no ? ` (${item.no})` : ""}`;
+  const label = normalize(item?.ctaLabel || "");
+  if (!label) {
+    ctaErrors += 1;
+    error(where, "ctaLabel 이 없습니다. 판매처와 가격이 보이는 문구를 넣으세요.");
+    return;
+  }
+  ctaChecked += 1;
+  const short = PLATFORM_SHORT[item.platform];
+  if (short && !label.includes(`${short}에서`)) {
+    ctaErrors += 1;
+    error(where, `CTA 문구에 판매처(${short})가 없습니다: "${label}"`);
+  }
+  const priceText = ctaPriceText(item);
+  if (priceText && !label.includes(priceText)) {
+    ctaErrors += 1;
+    error(where, `CTA 문구에 가격(${priceText})이 없습니다: "${label}"`);
+  }
+  if (!priceText && /(US\$|원에 보기)/.test(label)) {
+    ctaErrors += 1;
+    error(where, `가격 미확인 상품에 CTA 가격이 적혀 있습니다: "${label}"`);
+  }
+});
+if (ctaErrors === 0) {
+  pass("CTA", `${ctaChecked}개 CTA 에 판매처와 가격이 함께 적혀 있습니다.`);
+}
+
+if (/data-cta-card/.test(html) && (html.match(/data-affiliate/g) || []).length >= 2) {
+  pass("CTA", "카드 안 CTA와 상세 모달 CTA가 각각 제휴 링크로 연결됩니다.");
+} else {
+  error("CTA", "카드 CTA(data-cta-card) 또는 모달 CTA(data-affiliate)를 찾지 못했습니다.");
 }
 
 report();

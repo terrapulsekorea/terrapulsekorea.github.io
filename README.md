@@ -10,9 +10,10 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 ```
 .
 ├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
-│                            #  · 최상단 제휴(광고) 고지 배너
-│                            #  · 상단 고정 테마 탭(전체 / 크리스마스 아이 선물 / AI 안경 / 알리 가성비 픽 / 그 외 실속 픽)
-│                            #  · 테마 쇼케이스 섹션 #curation-kids-christmas · #curation-ai-glasses · #curation-ali-picks · #curation-everyday
+│                            #  · 최상단 제휴(광고) 고지 배너 1회 + 푸터 1회
+│                            #  · 상단 고정 번호·상품명 검색창 (예: 1-2, 01, 에어팟)
+│                            #  · 테마 탭(전체 / #1 아이 선물 / #2 AI 안경 / #3 알리 / #4 실속)
+│                            #  · 테마 섹션 #1~#4 (예전 앵커 #curation-* 도 호환)
 │                            #  · '그 외 실속 픽'의 플랫폼·카테고리 두 축 필터
 │                            #  · 카드 템플릿(<template id="card-template">) · 상세 모달 템플릿(<template id="modal-template">)
 ├── assets/
@@ -28,12 +29,28 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 
 ## 화면 구성
 
-- 그리드 카드에는 **배지(로켓 내일 / 로켓직구 / 로켓 새벽 / 토스 / 알리) · 브랜드·카테고리 라벨 · 상품명(2줄) · 할인율과 가격 · 에디터 한 줄**만 노출합니다. 긴 설명은 넣지 않습니다.
-- 카드를 누르면 상세 모달이 열리고, 큰 이미지 · 추천 대상 · 핵심 포인트 3개 · 구매 전 확인 · 제휴 고지 · 구매 CTA가 나옵니다.
-- 카드에 넣는 추가 필드(모두 선택): `label`, `pick`, `badge`, `badgeKind`, `listPrice`, `discountRate`, `points`, `target`, `delivery`, `caution`.
+- 그리드 카드에는 **번호 배지(1-1) · 배지(로켓 내일 / 로켓직구 / 토스 / 알리) · 브랜드·카테고리 라벨 · 상품명(2줄) · 할인율과 가격 · 에디터 한 줄 · CTA 버튼**이 노출됩니다.
+- 카드 아래 CTA는 `쿠팡에서 56,680원에 보기` / `알리에서 US$20.71에 보기` / `토스에서 보기`처럼 **판매처와 가격**을 그대로 보여 주고, 누르면 제휴 링크로 바로 이동합니다. 카드 몸통을 누르면 상세 모달이 열립니다.
+- 상세 모달에는 큰 이미지 · 상품번호 · 추천 대상 · 핵심 포인트 3개 · 구매 전 확인 · 가격 CTA가 나옵니다.
+- 카드에 넣는 추가 필드(모두 선택): `no`, `section`, `label`, `pick`, `badge`, `badgeKind`, `listPrice`, `discountRate`, `points`, `target`, `delivery`, `caution`.
   `badge` 가 없으면 플랫폼 약칭을 쓰고, `listPrice`·`discountRate` 가 없으면 할인 표기를 생략합니다.
   `currency` 가 `USD` 인 항목(알리익스프레스)은 가격·정가 모두 `$` 로 표기합니다.
-- 제휴 링크는 상세 모달의 CTA로만 나가며, 항상 `target="_blank" rel="sponsored nofollow noopener"` 입니다.
+- 제휴 링크는 카드 CTA와 상세 모달 CTA 두 곳에서 나가며, 항상 `target="_blank" rel="sponsored nofollow noopener"` 입니다.
+
+## 번호 체계 (2026-12-15 개편)
+
+X·스레드 답글에서는 링크 대신 **번호**로 안내합니다. ("사이트에서 2-1번 검색")
+
+| 섹션 | 앵커 | 상품번호 | 내용 |
+| --- | --- | --- | --- |
+| #1 | `#1` (`#curation-kids-christmas` 호환) | 1-1~1-4 | 크리스마스 아이 선물(나이 순) |
+| #2 | `#2` (`#curation-ai-glasses` 호환) | 2-1~2-3 | AI 안경(가격 순) |
+| #3 | `#3` (`#curation-ali-picks` 호환) | 3-1~3-5 | 알리 가성비 픽(가격 순) |
+| #4 | `#4` (`#curation-everyday` 호환) | 4-1~4-4 | 그 외 실속 픽 |
+
+- `#1-2`처럼 상품번호 해시로 들어가면 해당 테마로 전환하고 그 카드의 상세 모달을 바로 엽니다.
+- 검색창은 `1-2`(상품), `2`(테마), `01`(테마 1), `에어팟`·`레고`(이름·태그)를 모두 받습니다. 번호는 `item.no`, 테마는 `item.section`(`"1"`~`"4"`)으로 저장합니다.
+- 번호를 추가·변경하면 `scripts/check-affiliates.mjs` 가 섹션별 연속성과 중복을 검사합니다.
 
 ## 카테고리
 
@@ -65,6 +82,10 @@ node scripts/check-affiliates.mjs
    (`CHECK_EXPIRY_DAYS=14 node scripts/check-affiliates.mjs` 로 경고 기준일 변경 가능).
 5. **카테고리** — `meta.categories` 에 생필품 특가 / 디지털·가전이 있는지, `index.html` 의 카테고리 필터 버튼이 데이터와 맞는지,
    항목의 `category` 가 정의된 id 인지, 비어 있는 카테고리가 있는지.
+6. **번호 체계** — 항목마다 `no`(`1-1` 형식)·`section` 이 맞는지, 섹션별 번호가 1부터 연속인지, 섹션 앵커 `#1`~`#4` 와 예전 앵커가 남아 있는지.
+7. **번호 검색** — `index.html` 의 검색창(`id="find"`)과 `assets/app.js` 의 번호 검색·딥링크 처리가 있는지.
+8. **고지 위치** — 확정적 고지 전문이 정확히 2곳(상단 배너·푸터)인지, 섹션 `showcase__note` 에는 확인 기준일만 있는지.
+9. **CTA** — 모든 항목의 `ctaLabel` 에 판매처와 가격이 들어 있는지, 카드·모달 CTA 가 제휴 링크인지.
 
 종료 코드는 오류가 있으면 `1`, 경고만 있으면 `0` 입니다. 배포 전에 한 번 돌리는 것을 권장합니다.
 
@@ -75,6 +96,8 @@ node scripts/check-affiliates.mjs
 ```json
 {
   "id": "coupang-2026-12-001",
+  "no": "4-5",
+  "section": "4",
   "title": "상품명",
   "platform": "coupang",
   "category": "digital-appliances",
@@ -84,7 +107,7 @@ node scripts/check-affiliates.mjs
   "priceNote": "2026-12-15 기준",
   "image": "https://.../image.jpg",
   "url": "https://link.coupang.com/a/XXXXXX",
-  "ctaLabel": "최저가 확인하기",
+  "ctaLabel": "쿠팡에서 12,900원에 보기",
   "expiresAt": "2027-01-31",
   "isSample": false,
   "tags": ["주방", "로켓배송"]
@@ -94,9 +117,12 @@ node scripts/check-affiliates.mjs
 | 필드 | 필수 | 설명 |
 | --- | --- | --- |
 | `id` | ✔ | 고유 식별자 (중복 불가) |
+| `no` | ✔ | 상품번호 `섹션-순번` (예: `2-1`). 섹션 안에서 1부터 연속 |
+| `section` | ✔ | 테마 번호 `"1"`~`"4"` (no 의 앞자리와 같아야 함) |
 | `title` | ✔ | 카드 제목 |
 | `platform` | ✔ | `toss`, `aliexpress`, `coupang` |
 | `category` | ✔ | `meta.categories` 의 id (`daily-deals`, `digital-appliances` …) |
+| `ctaLabel` | ✔ | 판매처+가격이 보이는 CTA 문구 (`쿠팡에서 56,680원에 보기`) |
 | `summary` | | 추천 이유 / 단점 (최대 4줄 표시) |
 | `price` | | 숫자 또는 문자열. `null` 이면 "가격은 링크에서 확인" 으로 표시 |
 | `image` | | 이미지 URL. 없으면 플랫폼 이니셜 플레이스홀더 |
@@ -143,13 +169,16 @@ GitHub Pages 가 `main` 루트를 서빙합니다. 첫 배포나 설정 변경 �
 
 ## 테마 큐레이션 (2026-12-15)
 
-두 개의 테마 섹션은 `data/affiliates.json` 의 `category` 값으로 묶여 렌더링됩니다. 해당 카테고리는 아래 목록(`#items`)에서 제외해 중복을 만들지 않고, 카테고리 칩은 목록 필터 대신 섹션으로 이동합니다.
+네 개의 테마 섹션은 `data/affiliates.json` 의 `category` 값으로 묶여 렌더링됩니다. 해당 카테고리는 아래 목록(`#items`)에서 제외해 중복을 만들지 않습니다.
 
 | 카테고리 id | 섹션 앵커 | 상품 |
 | --- | --- | --- |
-| `kids-christmas` | `#curation-kids-christmas` | 캐치티니핑 마이스마트폰 23,690원 · 레고 듀플로 10914 56,680원 · 도블 포켓몬 19,640원 · 레고 마인크래프트 21274 22,400원 |
-| `ai-glasses` | `#curation-ai-glasses` | 레이밴 메타 젠2 스카일러 636,870원 · 로키드 AI 스타일 글래스 569,050원 · 엑스리얼 원 프로 L 848,000원 |
+| `kids-christmas` | `#1` / `#curation-kids-christmas` | 1-1 레고 듀플로 10914 56,680원 · 1-2 캐치티니핑 마이스마트폰 23,690원 · 1-3 도블 포켓몬 19,640원 · 1-4 레고 마인크래프트 21274 22,400원 |
+| `ai-glasses` | `#2` / `#curation-ai-glasses` | 2-1 로키드 AI 글래스 스타일 569,050원 · 2-2 레이밴 메타 젠2 스카일러 636,870원 · 2-3 엑스리얼 원 프로 L 848,000원 |
+| `ali-picks` | `#3` / `#curation-ali-picks` | 3-1 벨크로 케이블 타이 · 3-2 정밀 니퍼 · 3-3 6-in-1 차량 충전기(각 US$1.09) · 3-4 타입C 핀 마이크 US$2.97 · 3-5 R09 스마트 링 US$20.71 |
+| `daily-deals` · `digital-appliances` | `#4` / `#curation-everyday` | 4-1 펩시 제로슈거 60캔 · 4-2 선착순 특가 · 4-3 뷰티 특가(토스) · 4-4 에어팟 프로 3 284,910원 |
 
+- 로키드 항목은 **디스플레이가 없는 'AI 글래스 스타일'(38.5g)** 입니다. 자막이 렌즈에 뜨는 49g '로키드 글래스'와 다른 제품이라 문구를 구분해 적었습니다(2026-12-15 공식 사양 확인).
 - 링크는 모두 쿠팡 파트너스에서 생성한 단축 URL(`https://link.coupang.com/a/...`)입니다.
 - 배송 표기는 링크 생성 화면의 배송 배지(로켓 내일 / 로켓직구)를 기준으로 적었습니다.
 - 정적 자산은 `assets/style.css?v=...` 처럼 버전 쿼리를 붙여 캐시를 무효화합니다. 수정 시 버전을 올리세요.

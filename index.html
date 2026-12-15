@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>일상픽 랩 · 크리스마스 아이 선물 &amp; AI 안경 &amp; 알리 가성비 픽</title>
-<meta name="description" content="아이 선물 4종, AI 안경 3종, 알리 가성비 픽 5종, 그 외 실속 4종. 판매가와 배송 배지를 확인해 고른 16개를 사진과 한 줄 추천으로 모았습니다. 쿠팡 파트너스 · 토스쇼핑 · 알리익스프레스 제휴 링크이며 상단에 광고 고지를 표시합니다." />
+<title>일상픽 랩 · 번호로 찾는 큐레이션 16 — 아이 선물 · AI 안경 · 알리 가성비</title>
+<meta name="description" content="테마 4개, 상품 16개를 1-1~4-4 번호로 정리했습니다. 번호나 상품명(에어팟, 레고)으로 찾고, 카드에서 판매처와 가격을 바로 확인하세요. 쿠팡 파트너스 · 토스쇼핑 쉐어링크 · 알리익스프레스 어필리에이트 링크입니다." />
 <meta name="theme-color" content="#ffffff" />
-<meta property="og:title" content="일상픽 랩 · 크리스마스 아이 선물 &amp; AI 안경 &amp; 알리 가성비 픽" />
+<meta property="og:title" content="일상픽 랩 · 번호로 찾는 큐레이션 16" />
 <meta property="og:site_name" content="일상픽 랩" />
 <meta property="og:image" content="https://terrapulsekorea.github.io/assets/img/ilsangpick-lab-profile.png" />
 <meta property="og:image:width" content="1024" />
 <meta property="og:image:height" content="1024" />
 <meta name="twitter:card" content="summary" />
-<meta property="og:description" content="크리스마스 아이 선물 4종(1½~7세), AI 안경 3종(레이밴 메타·로키드·엑스리얼), 알리 가성비 픽 5종(스마트링·핀마이크·차량 충전기·니퍼·케이블 타이)을 용도별로 묶은 큐레이션. 가격과 재고는 제휴 링크에서 확인하세요." />
+<meta property="og:description" content="입문은 1달러대 알리 잡화, 가성비는 2만 원대 아이 선물, 끝판왕은 80만 원대 AI 안경. 상품 번호(1-1)나 이름으로 바로 찾습니다." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261215j" />
+<link rel="stylesheet" href="assets/style.css?v=20261215v2" />
 </head>
 <body>
 
@@ -32,22 +32,37 @@
     </nav>
   </div>
 
-  <div class="theme-tabs">
-    <div class="theme-tabs__inner wrap" role="group" aria-label="테마 전환">
-      <button type="button" class="theme-tab is-active" data-theme="all" data-filter-category="all" aria-pressed="true">전체</button>
-      <button type="button" class="theme-tab" data-theme="kids-christmas" data-filter-category="kids-christmas" aria-pressed="false"><span aria-hidden="true">🎄</span> 크리스마스 아이 선물</button>
-      <button type="button" class="theme-tab" data-theme="ai-glasses" data-filter-category="ai-glasses" aria-pressed="false"><span aria-hidden="true">🕶️</span> AI 안경</button>
-      <button type="button" class="theme-tab" data-theme="ali-picks" data-filter-category="ali-picks" aria-pressed="false"><span aria-hidden="true">📦</span> 알리 가성비 픽</button>
-      <button type="button" class="theme-tab" data-theme="others" aria-pressed="false"><span aria-hidden="true">🛒</span> 그 외 실속 픽</button>
+  <!-- 번호·상품명 검색 — X/스레드에서 "[1-2]번" 안내를 받은 사람이 바로 찾는 자리 -->
+  <div class="find">
+    <div class="wrap find__inner">
+      <form class="find__form" role="search" id="find-form" action="#">
+        <svg class="find__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12.6 12.6 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        <label class="visually-hidden" for="find">상품 번호나 이름으로 찾기</label>
+        <input id="find" name="q" type="search" placeholder="번호나 상품명 — 예: 1-2, 01, 에어팟, 레고" autocomplete="off" enterkeyhint="search" spellcheck="false" aria-describedby="find-status" />
+        <button type="submit" class="find__submit">찾기</button>
+      </form>
+      <p class="find__status" id="find-status" aria-live="polite" hidden></p>
     </div>
+    <div class="find__hits" id="find-hits" hidden></div>
   </div>
 </header>
 
-<!-- 제휴(광고) 고지 — 본문 앞 상단 고정 노출 -->
+<nav class="theme-tabs" aria-label="테마 전환">
+  <div class="theme-tabs__inner wrap" role="group">
+    <button type="button" class="theme-tab is-active" data-theme="all" data-filter-category="all" aria-pressed="true">전체 <span aria-hidden="true">16</span></button>
+    <button type="button" class="theme-tab" data-theme="kids-christmas" data-filter-category="kids-christmas" aria-pressed="false"><b class="theme-tab__no">1</b> 크리스마스 아이 선물</button>
+    <button type="button" class="theme-tab" data-theme="ai-glasses" data-filter-category="ai-glasses" aria-pressed="false"><b class="theme-tab__no">2</b> AI 안경</button>
+    <button type="button" class="theme-tab" data-theme="ali-picks" data-filter-category="ali-picks" aria-pressed="false"><b class="theme-tab__no">3</b> 알리 가성비 픽</button>
+    <button type="button" class="theme-tab" data-theme="others" aria-pressed="false"><b class="theme-tab__no">4</b> 그 외 실속 픽</button>
+  </div>
+</nav>
+
+<!-- 제휴(광고) 고지 — 페이지 최상단 1회. 섹션 안에서는 기준일만 적습니다. -->
 <section class="ftc" id="ftc-disclosure" aria-label="제휴(광고) 고지">
   <div class="ftc__inner wrap">
     <span class="ftc__tag">AD</span>
-    <p class="ftc__text"><strong>제휴(광고) 고지</strong> — 이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="ftc__text"><span class="ftc__strong">제휴(광고)</span> — 이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <a class="ftc__top" href="#top">위로</a>
   </div>
 </section>
 
@@ -55,64 +70,111 @@
 
   <section class="hero" data-view-section="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="hero__eyebrow">CURATION LAB · 2026.12</p>
-      <h1 class="hero__title" id="hero-title">생활에 남는 것만<br />골라 담았습니다</h1>
-      <p class="hero__lead">아이 선물 4종, AI 안경 3종, 알리 가성비 픽 5종, 그 외 실속 4종. 판매가와 배송 배지를 확인한 <span id="hero-count">16</span>개만 실었고, 긴 설명은 카드를 눌렀을 때만 펼쳐집니다.</p>
+      <p class="hero__eyebrow">CURATION LAB · 2026.12.15 · 16 PICKS</p>
+      <h1 class="hero__title" id="hero-title">1달러로 시작하고,<br />2만 원대로 고르고,<br />85만 원에서 끝냅니다</h1>
+      <p class="hero__lead">16개를 <b>입문 · 가성비 · 끝판왕</b> 세 단으로 나눠 두었습니다. X·스레드에서 받은 번호를 위 검색창에 넣으면(<b>1-2</b>, <b>3-5</b>) 그 카드로 바로 내려가고, 카드 아래 버튼에서 판매처와 가격을 같이 확인할 수 있습니다.</p>
+
+      <ol class="ladder">
+        <li>
+          <a href="#3" data-goto-section="3">
+            <span class="ladder__step">입문 · 1~3달러</span>
+            <strong>3-1 ~ 3-4</strong>
+            <span class="ladder__desc">알리 잡화 US$1.09부터</span>
+          </a>
+        </li>
+        <li>
+          <a href="#1" data-goto-section="1">
+            <span class="ladder__step">가성비 · 2만 원대</span>
+            <strong>1-2 ~ 1-4</strong>
+            <span class="ladder__desc">아이 선물 19,640~23,690원</span>
+          </a>
+        </li>
+        <li>
+          <a href="#2" data-goto-section="2">
+            <span class="ladder__step">끝판왕 · 80만 원대</span>
+            <strong>2-3</strong>
+            <span class="ladder__desc">엑스리얼 원 프로 848,000원</span>
+          </a>
+        </li>
+      </ol>
+
       <ul class="hero__stats">
         <li><strong id="total-count">16</strong><span>상품</span></li>
-        <li><strong>5</strong><span>테마</span></li>
-        <li><strong id="updated-at" datetime="">2026. 12. 15.</strong><span>업데이트</span></li>
+        <li><strong>4</strong><span>테마</span></li>
+        <li><strong id="updated-at" datetime="">2026. 12. 15.</strong><span>가격 확인</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="showcase" id="curation-kids-christmas" data-view-section="kids-christmas" aria-labelledby="title-kids">
+  <span class="anchor-alias" id="curation-kids-christmas" aria-hidden="true"></span>
+  <section class="showcase" id="1" data-view-section="kids-christmas" aria-labelledby="title-kids">
     <div class="wrap">
       <header class="showcase__head">
-        <p class="showcase__index">CURATION 01 · KIDS</p>
-        <h2 class="showcase__title" id="title-kids">크리스마스 아이 선물</h2>
-        <p class="showcase__lead">1½세부터 7세까지, 나이와 노는 방식으로 나눈 네 가지. 2026년 12월 15일 쿠팡 판매가와 배송 배지를 기준으로 골랐습니다.</p>
+        <p class="showcase__index"><span class="showcase__no">#1</span>KIDS · 크리스마스 아이 선물</p>
+        <h2 class="showcase__title" id="title-kids">처음은 듀플로에서 끝내고,<br />제대로 하는 집은 네 개를 한 번에</h2>
+        <p class="showcase__lead">나이 순서대로 사면 겹치지 않습니다. 1½세 듀플로(1-1)로 시작해 3세 티니핑(1-2)을 더하고, 6세 도블(1-3)과 7세 마인크래프트(1-4)까지가 이 네 칸입니다.</p>
       </header>
+
+      <ol class="steps" aria-label="나이별 선택 단계">
+        <li><a href="#1-1"><b>1-1</b><span>첫 조립 · 1½세 듀플로 85피스</span><em>56,680원</em></a></li>
+        <li><a href="#1-2"><b>1-2</b><span>역할놀이 · 3세 전후 티니핑 스마트폰</span><em>23,690원</em></a></li>
+        <li><a href="#1-3"><b>1-3</b><span>온 가족 · 만 6세 도블 포켓몬</span><em>19,640원</em></a></li>
+        <li><a href="#1-4"><b>1-4</b><span>취향 저격 · 만 7세 마인크래프트</span><em>22,400원</em></a></li>
+      </ol>
 
       <ul class="tips" aria-label="구매 전 체크">
         <li><span class="tips__n">01</span><span>1½세 듀플로 → 3세 전후 티니핑 → 6세 도블 → 7세 마인크래프트 순서로 고르면 나이대가 겹치지 않습니다.</span></li>
         <li><span class="tips__n">02</span><span>네 상품 모두 배지가 '로켓 내일'입니다. 연말 물량을 감안해 12월 22일 이전 주문을 권합니다.</span></li>
-        <li><span class="tips__n">03</span><span>가격은 확인 시점 기준입니다. 카드를 눌러 상세를 보고, 링크에서 최종 가격과 재고를 확인하세요.</span></li>
+        <li><span class="tips__n">03</span><span>가격은 확인 시점 기준입니다. 카드 아래 버튼에 판매처와 가격이 같이 적혀 있으니, 링크에서 최종 가격과 재고를 확인하세요.</span></li>
       </ul>
 
       <div class="grid" data-grid="kids-christmas"></div>
 
-      <p class="showcase__note">[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 카드의 가격·배송 정보는 확인 시점 기준이며, 최종 조건은 쿠팡 상품 페이지에서 확인해 주세요.</p>
+      <p class="showcase__note">가격·배송은 2026.12.15 확인 기준입니다. 최종 조건은 판매처 페이지에서 확인하세요.</p>
     </div>
   </section>
 
-  <section class="showcase" id="curation-ai-glasses" data-view-section="ai-glasses" aria-labelledby="title-glasses">
+  <span class="anchor-alias" id="curation-ai-glasses" aria-hidden="true"></span>
+  <section class="showcase" id="2" data-view-section="ai-glasses" aria-labelledby="title-glasses">
     <div class="wrap">
       <header class="showcase__head">
-        <p class="showcase__index">CURATION 02 · AI GLASSES</p>
-        <h2 class="showcase__title" id="title-glasses">AI 안경</h2>
-        <p class="showcase__lead">화면 없이 기록하는 안경(레이밴 메타), 스타일형 AI 글래스(로키드), 눈앞에 대화면을 띄우는 XR 안경(엑스리얼). 쓰임새가 다른 세 가지를 12월 도착 기준으로 모았습니다.</p>
+        <p class="showcase__index"><span class="showcase__no">#2</span>AI GLASSES</p>
+        <h2 class="showcase__title" id="title-glasses">촬영·통역만 원하면 2-1,<br />화면까지 원하면 2-3</h2>
+        <p class="showcase__lead">세 제품 모두 도수 렌즈가 기본 구성이 아닙니다. 값이 낮은 순서대로 2-1 로키드 스타일(569,050원) → 2-2 레이밴 메타(636,870원) → 2-3 엑스리얼(848,000원)이고, 뒤로 갈수록 화면과 몰입이 붙습니다.</p>
       </header>
 
+      <ol class="steps" aria-label="용도별 선택 단계">
+        <li><a href="#2-1"><b>2-1</b><span>가성비 · 화면 없는 로키드 스타일</span><em>569,050원</em></a></li>
+        <li><a href="#2-2"><b>2-2</b><span>균형 · 화면 없이 AI까지 레이밴 메타</span><em>636,870원</em></a></li>
+        <li><a href="#2-3"><b>2-3</b><span>끝판왕 · 눈앞에 대화면 엑스리얼</span><em>848,000원</em></a></li>
+      </ol>
+
       <ul class="tips" aria-label="구매 전 체크">
-        <li><span class="tips__n">01</span><span>도수 렌즈는 세 제품 모두 기본 구성이 아닙니다. 레이밴 메타는 안경원, 로키드·엑스리얼은 전용 클립·인서트를 따로 준비하세요.</span></li>
+        <li><span class="tips__n">01</span><span>도수 렌즈는 세 제품 모두 기본 구성이 아닙니다. 레이밴 메타는 안경원, 로키드 스타일은 프레임 맞춤, 엑스리얼은 전용 인서트로 준비하세요.</span></li>
         <li><span class="tips__n">02</span><span>개봉하거나 렌즈를 장착한 뒤에는 단순 변심 반품이 어려울 수 있습니다. 사이즈와 색상을 먼저 정하세요.</span></li>
         <li><span class="tips__n">03</span><span>레이밴 메타는 '로켓직구' 해외구매입니다. 크리스마스 전에 받으려면 12월 18일 이전 주문을 권합니다.</span></li>
       </ul>
 
       <div class="grid" data-grid="ai-glasses"></div>
 
-      <p class="showcase__note">[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 카드의 가격·배송 정보는 확인 시점 기준이며, 최종 조건은 쿠팡 상품 페이지에서 확인해 주세요.</p>
+      <p class="showcase__note">가격·배송은 2026.12.15 확인 기준입니다. 최종 조건은 판매처 페이지에서 확인하세요.</p>
     </div>
   </section>
 
-  <section class="showcase" id="curation-ali-picks" data-view-section="ali-picks" aria-labelledby="title-ali">
+  <span class="anchor-alias" id="curation-ali-picks" aria-hidden="true"></span>
+  <section class="showcase" id="3" data-view-section="ali-picks" aria-labelledby="title-ali">
     <div class="wrap">
       <header class="showcase__head">
-        <p class="showcase__index">CURATION 03 · ALI PICKS</p>
-        <h2 class="showcase__title" id="title-ali">알리 가성비 픽</h2>
-        <p class="showcase__lead">알리익스프레스에서 평점 4.6 이상, 누적 판매 5,000 이상인 것만 골라 잡화 다섯 가지를 모았습니다. 1달러 안팎 소품부터 20달러대 스마트 링까지, 값이 싼 대신 옵션과 배송 조건을 꼭 확인해야 하는 품목입니다.</p>
+        <p class="showcase__index"><span class="showcase__no">#3</span>ALI PICKS</p>
+        <h2 class="showcase__title" id="title-ali">1달러로 시작해<br />20달러 스마트 링에서 끝</h2>
+        <p class="showcase__lead">평점 4.6 이상, 누적 판매 5,000 이상인 것만 골랐습니다. 3-1~3-3은 모두 US$1.09 잡화, 3-4는 US$2.97 마이크, 3-5가 US$20.71 스마트 링입니다.</p>
       </header>
+
+      <ol class="steps" aria-label="가격대별 선택 단계">
+        <li><a href="#3-1"><b>3-1~3-3</b><span>입문 · 케이블 정리 · 니퍼 · 차량 충전기</span><em>US$1.09</em></a></li>
+        <li><a href="#3-4"><b>3-4</b><span>한 단계 위 · 타입C 무선 핀 마이크</span><em>US$2.97</em></a></li>
+        <li><a href="#3-5"><b>3-5</b><span>끝 · 5ATM 스마트 링</span><em>US$20.71</em></a></li>
+      </ol>
 
       <ul class="tips" aria-label="구매 전 체크">
         <li><span class="tips__n">01</span><span>가격은 USD 판매가입니다. 결제 직전 원화 금액과 배송비를 함께 확인하세요. 표시가와 실제 결제액은 환율·배송 옵션에 따라 달라집니다.</span></li>
@@ -122,17 +184,23 @@
 
       <div class="grid" data-grid="ali-picks"></div>
 
-      <p class="showcase__note">[광고] 이 섹션의 알리익스프레스 링크는 어필리에이트 활동의 일환으로, 구매가 이루어지면 이에 따른 일정액의 수수료를 제공받습니다. 가격·평점·판매량은 2026년 12월 15일 포털 기준이고, 원화 결제액은 환율과 배송 옵션에 따라 달라집니다.</p>
+      <p class="showcase__note">가격·평점·판매량은 2026.12.15 확인 기준입니다. 원화 결제액은 환율과 배송 옵션에 따라 달라지고, 최종 조건은 판매처 페이지에서 확인하세요.</p>
     </div>
   </section>
 
-  <section class="showcase" id="curation-everyday" data-view-section="others" aria-labelledby="title-everyday">
+  <span class="anchor-alias" id="curation-everyday" aria-hidden="true"></span>
+  <section class="showcase" id="4" data-view-section="others" aria-labelledby="title-everyday">
     <div class="wrap">
       <header class="showcase__head">
-        <p class="showcase__index">CURATION 04 · EVERYDAY</p>
-        <h2 class="showcase__title" id="title-everyday">그 외 실속 픽</h2>
-        <p class="showcase__lead">생필품부터 디지털까지, 위 세 큐레이션에 담지 않은 4종. 플랫폼과 카테고리로 걸러서 보세요.</p>
+        <p class="showcase__index"><span class="showcase__no">#4</span>EVERYDAY</p>
+        <h2 class="showcase__title" id="title-everyday">생필품은 토스에서 갈아타고,<br />오래 쓰는 건 쿠팡에서</h2>
+        <p class="showcase__lead">4-1~4-3은 매일 조건이 바뀌는 토스쇼핑 코너라 가격을 적지 않았습니다. 4-4 에어팟 프로 3(284,910원)만 가격이 고정된 상품입니다.</p>
       </header>
+
+      <ol class="steps" aria-label="용도별 선택 단계">
+        <li><a href="#4-1"><b>4-1~4-3</b><span>생필품 · 펩시 60캔 · 선착순 특가 · 뷰티 특가</span><em>토스에서</em></a></li>
+        <li><a href="#4-4"><b>4-4</b><span>끝판왕 · 에어팟 프로 3 USB-C</span><em>284,910원</em></a></li>
+      </ol>
 
       <ul class="tips" aria-label="구매 전 체크">
         <li><span class="tips__n">01</span><span>토스쇼핑 기획전은 품목과 가격이 매일 0시에 바뀝니다. 링크에서 그날 조건을 확인하세요.</span></li>
@@ -168,7 +236,7 @@
         <p>네트워크 상태를 확인한 뒤 새로고침해 주세요. 로컬에서 미리 볼 때는 <code>python3 -m http.server</code> 같은 간단한 서버로 열어야 목록이 표시됩니다.</p>
       </div>
 
-      <p class="showcase__note">[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 토스쇼핑 쉐어링크·알리익스프레스 어필리에이트 상품은 각 카드의 고지 문구를 따릅니다. 가격과 재고는 판매처 사정에 따라 달라집니다.</p>
+      <p class="showcase__note">가격·배송은 2026.12.15 확인 기준입니다. 최종 조건은 판매처 페이지에서 확인하세요.</p>
     </div>
   </section>
 
@@ -190,14 +258,14 @@
           <p>할인가만 보지 않고 배송비와 최소 구매 조건을 더한 실제 결제 금액을 기준으로 정리합니다.</p>
         </article>
         <article class="about__card">
-          <h3>오래 쓰는 물건</h3>
-          <p>한 번 사서 오래 쓰는 물건을 우선합니다. 유행보다 소재와 마감을 봅니다.</p>
+          <h3>번호로 안내</h3>
+          <p>상품마다 <b>1-1</b>식 번호를 붙입니다. 품절·가격 변동 때 글을 고치는 대신 이 페이지의 해당 번호만 바꿉니다.</p>
         </article>
       </div>
 
-      <h3 class="about__subtitle" id="policy-title">제휴 고지와 운영 원칙</h3>
+      <h3 class="about__subtitle" id="policy-title">운영 원칙</h3>
       <ul class="policy">
-        <li>이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</li>
+        <li>대가성 고지는 페이지 최상단과 하단에 한 번씩만 적고, 상품 카드에는 확인 기준일만 표시합니다.</li>
         <li>제휴 수수료는 구매자에게 추가 비용으로 청구되지 않으며, 표시 가격은 판매처의 판매 가격을 그대로 전달합니다.</li>
         <li>알리익스프레스 상품은 USD 판매가를 그대로 적고, 원화 결제 금액은 환율·배송 옵션에 따라 달라진다는 점을 함께 밝힙니다. 쿠폰·최저가를 실제보다 낮게 적지 않습니다.</li>
         <li>후보에서 제외한 제품이나 단점은 숨기지 않고 카드 상세에 함께 적습니다.</li>
@@ -214,21 +282,28 @@
       <span class="brand__mark" aria-hidden="true">일</span>
       <div>
         <strong>일상픽 랩</strong>
-        <p>실속 큐레이션</p>
+        <p>실속 큐레이션 · 번호로 찾는 16</p>
       </div>
     </div>
-    <p class="footer__disclosure">이 페이지는 토스쇼핑 쉐어링크 · 쿠팡 파트너스 · 알리익스프레스 어필리에이트 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+    <nav class="footer__nav" aria-label="테마 바로가기">
+      <a href="#1">#1 아이 선물</a>
+      <a href="#2">#2 AI 안경</a>
+      <a href="#3">#3 알리</a>
+      <a href="#4">#4 실속</a>
+    </nav>
+    <p class="footer__disclosure">이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p class="footer__copy">© <span id="footer-year">2026</span> 일상픽 랩. 가격·재고 정보는 판매처 기준입니다.</p>
   </div>
 </footer>
 
-<!-- 카드 템플릿: 카드 전체가 상세 모달을 열고, 제휴 링크는 모달의 CTA 로만 나갑니다.
+<!-- 카드 템플릿: 카드 몸통을 누르면 상세 모달, 카드 안의 CTA는 판매처로 바로 이동합니다.
      제휴 링크는 항상 target="_blank" rel="sponsored nofollow noopener" 입니다. -->
 <template id="card-template">
   <article class="card">
     <div class="card__media">
       <img class="card__image" alt="" loading="lazy" decoding="async" hidden />
       <span class="card__ph" aria-hidden="true"></span>
+      <span class="card__no" data-no></span>
       <span class="card__badge" data-badge hidden></span>
       <span class="card__flag" data-sample hidden>샘플</span>
     </div>
@@ -242,6 +317,10 @@
       </p>
       <p class="card__pick" data-pick hidden></p>
       <p class="card__rating" data-proof hidden></p>
+      <a class="card__cta" data-affiliate data-cta-card href="#" target="_blank" rel="sponsored nofollow noopener">
+        <span data-cta-card-label>구매 링크 열기</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a>
     </div>
   </article>
 </template>
@@ -258,6 +337,7 @@
         <div class="modal__media">
           <img class="modal__image" alt="" data-modal-image hidden />
           <span class="modal__ph" data-modal-ph hidden></span>
+          <span class="modal__no" data-modal-no></span>
         </div>
         <div class="modal__body">
           <p class="modal__label" data-modal-label></p>
@@ -276,13 +356,12 @@
             <ol class="modal__point-list" data-modal-point-list></ol>
           </div>
           <p class="modal__caution" data-modal-caution hidden></p>
-          <p class="modal__disclosure" data-modal-disclosure></p>
           <div class="modal__cta">
             <a class="btn btn--primary" data-affiliate data-cta href="#" target="_blank" rel="sponsored nofollow noopener">
               <span data-cta-label>구매 링크 열기</span>
               <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn--ghost" data-affiliate data-link2 href="#" target="_blank" rel="sponsored nofollow noopener">구매 링크 열기</a>
+            <p class="modal__cta-note">제휴(광고) 링크 · 가격은 2026.12.15 확인 기준</p>
           </div>
         </div>
       </div>
@@ -294,6 +373,6 @@
   <div class="wrap notice"><strong>상품 목록을 보려면 자바스크립트를 켜 주세요.</strong><p>목록은 data/affiliates.json 에서 불러옵니다.</p></div>
 </noscript>
 
-<script src="assets/app.js?v=20261215i" defer></script>
+<script src="assets/app.js?v=20261215v2" defer></script>
 </body>
 </html>

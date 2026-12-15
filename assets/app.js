@@ -1,34 +1,53 @@
-/* 일상픽 랩 — 무신사 큐레이션 스타일 쇼케이스
+/* 일상픽 랩 — 번호로 찾는 큐레이션
    data/affiliates.json 을 읽어 테마별 그리드를 그리고,
-   카드 클릭 시 상세 모달(드로어)을 엽니다. */
+   짧은 번호(#1~#4 · 1-1~4-4) 검색과 상세 모달(드로어)을 붙입니다. */
 
 (function () {
   "use strict";
 
   var DATA_URL = "data/affiliates.json";
 
-  /* 플랫폼 표기 — 배지가 없는 항목의 기본값 */
+  /* 플랫폼 표기 — 배지·CTA 문구의 기본값 */
   var PLATFORMS = {
     toss: { label: "토스쇼핑 쉐어링크", short: "토스" },
     aliexpress: { label: "알리익스프레스 어필리에이트", short: "알리" },
     coupang: { label: "쿠팡 파트너스", short: "쿠팡" }
   };
 
-  /* 카드·모달에 붙는 제휴(광고) 고지 — 공정위 추천·보증 심사지침상 경제적 대가관계 표시 */
-  var CARD_DISCLOSURES = {
-    toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
-    aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
-    coupang: "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  /* 테마 번호 ↔ 뷰 */
+  var SECTION_VIEW = {
+    "1": "kids-christmas",
+    "2": "ai-glasses",
+    "3": "ali-picks",
+    "4": "others"
   };
-
+  var VIEW_SECTION = {
+    "kids-christmas": "1",
+    "ai-glasses": "2",
+    "ali-picks": "3",
+    others: "4"
+  };
   var VIEW_HASH = {
     all: "",
-    "kids-christmas": "#curation-kids-christmas",
-    "ai-glasses": "#curation-ai-glasses",
-    "ali-picks": "#curation-ali-picks",
-    others: "#curation-everyday"
+    "kids-christmas": "#1",
+    "ai-glasses": "#2",
+    "ali-picks": "#3",
+    others: "#4"
   };
+  /* 예전 앵커(#curation-*)도 같은 자리로 보냅니다 */
   var HASH_VIEW = {
+    "1": "kids-christmas",
+    "2": "ai-glasses",
+    "3": "ali-picks",
+    "4": "others",
+    "#1": "kids-christmas",
+    "#2": "ai-glasses",
+    "#3": "ali-picks",
+    "#4": "others",
+    "curation-kids-christmas": "kids-christmas",
+    "curation-ai-glasses": "ai-glasses",
+    "curation-ali-picks": "ali-picks",
+    "curation-everyday": "others",
     "#curation-kids-christmas": "kids-christmas",
     "#curation-ai-glasses": "ai-glasses",
     "#curation-ali-picks": "ali-picks",
@@ -43,9 +62,13 @@
   var errorBox = document.getElementById("load-error");
   var statusLine = document.getElementById("result-status");
   var totalCount = document.getElementById("total-count");
-  var heroCount = document.getElementById("hero-count");
   var updatedAt = document.getElementById("updated-at");
   var footerYear = document.getElementById("footer-year");
+
+  var findForm = document.getElementById("find-form");
+  var findInput = document.getElementById("find");
+  var findStatus = document.getElementById("find-status");
+  var findHits = document.getElementById("find-hits");
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-theme]"));
   var platformChips = Array.prototype.slice.call(
@@ -65,6 +88,7 @@
 
   var state = {
     items: [],
+    byNo: {},
     categories: [],
     platform: "all",
     category: "all",
@@ -81,6 +105,10 @@
 
   function platformLabel(platform) {
     return PLATFORMS[platform] ? PLATFORMS[platform].label : platform || "제휴";
+  }
+
+  function platformShort(platform) {
+    return PLATFORMS[platform] ? PLATFORMS[platform].short : "제휴";
   }
 
   function categoryEntry(id) {
@@ -117,6 +145,20 @@
     return "";
   }
 
+  /* CTA 문구용 가격 — 알리는 US$ 표기 */
+  function ctaPrice(item) {
+    if (typeof item.price !== "number" || !isFinite(item.price)) return "";
+    if (item.currency === "USD") return "US$" + item.price.toFixed(2);
+    return Math.round(item.price).toLocaleString("ko-KR") + "원";
+  }
+
+  /* "쿠팡에서 56,680원에 보기" / "알리에서 US$20.71에 보기" / "토스에서 보기" */
+  function ctaText(item) {
+    if (item.ctaLabel && String(item.ctaLabel).trim()) return String(item.ctaLabel).trim();
+    var price = ctaPrice(item);
+    return platformShort(item.platform) + (price ? "에서 " + price + "에 보기" : "에서 보기");
+  }
+
   function formatWon(value) {
     if (typeof value !== "number" || !isFinite(value)) return "";
     return "₩" + Math.round(value).toLocaleString("ko-KR");
@@ -141,16 +183,23 @@
     else node.removeAttribute("hidden");
   }
 
+  function scrollToNode(node) {
+    if (!node) return;
+    node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
   /* ---------- 카드 ---------- */
 
   function buildCard(item) {
     var node = cardTemplate.content.firstElementChild.cloneNode(true);
     var platform = item.platform || "other";
     var priceText = formatPrice(item);
+    var no = item.no || "";
 
     node.setAttribute("data-platform", platform);
     node.setAttribute("data-category-id", item.category || "");
     node.setAttribute("data-id", item.id || "");
+    if (no) node.id = no;
 
     var image = node.querySelector(".card__image");
     var placeholder = node.querySelector(".card__ph");
@@ -162,6 +211,8 @@
     } else {
       placeholder.textContent = item.pick || categoryLabel(item.category);
     }
+
+    node.querySelector("[data-no]").textContent = no;
 
     var badge = node.querySelector("[data-badge]");
     var badgeText = item.badge || (PLATFORMS[platform] ? PLATFORMS[platform].short : "");
@@ -177,7 +228,7 @@
     title.textContent = item.title || "제목 없음";
     node.querySelector("[data-open]").setAttribute(
       "aria-label",
-      (item.title || "상품") + " 상세 보기"
+      no + "번 " + (item.title || "상품") + " 상세 보기"
     );
 
     var priceNode = node.querySelector("[data-price]");
@@ -222,6 +273,20 @@
 
     if (item.isSample) setHidden(node.querySelector("[data-sample]"), false);
 
+    /* 카드 안 CTA — 판매처와 가격이 그대로 보이는 링크 */
+    var cardCta = node.querySelector("[data-cta-card]");
+    var cardCtaLabel = node.querySelector("[data-cta-card-label]");
+    if (isAffiliateUrl(item.url)) {
+      cardCta.href = item.url.trim();
+      cardCtaLabel.textContent = ctaText(item);
+      cardCta.setAttribute(
+        "aria-label",
+        no + "번 " + (item.title || "상품") + " — " + ctaText(item) + " (새 창)"
+      );
+    } else {
+      cardCta.remove();
+    }
+
     node.querySelector("[data-open]").addEventListener("click", function () {
       openModal(item, node);
     });
@@ -234,9 +299,11 @@
   function fillModal(panel, item) {
     var priceText = formatPrice(item);
 
+    panel.querySelector("[data-modal-no]").textContent = item.no || "";
     panel.querySelector("[data-modal-label]").textContent =
       item.label || categoryLabel(item.category);
-    panel.querySelector("[data-modal-title]").textContent = item.title || "상품";
+    panel.querySelector("[data-modal-title]").textContent =
+      (item.no ? item.no + " · " : "") + (item.title || "상품");
 
     var now = panel.querySelector("[data-modal-now]");
     now.textContent = priceText || "가격은 링크에서";
@@ -311,29 +378,23 @@
       caution.removeAttribute("hidden");
     }
 
-    panel.querySelector("[data-modal-disclosure]").textContent =
-      (item.disclosure && String(item.disclosure).trim()) ||
-      CARD_DISCLOSURES[item.platform] ||
-      "";
-
     var primary = panel.querySelector("[data-affiliate]");
-    var secondary = panel.querySelector("[data-link2]");
     if (isAffiliateUrl(item.url)) {
-      var href = item.url.trim();
-      primary.href = href;
-      secondary.href = href;
-      panel.querySelector("[data-cta-label]").textContent = item.ctaLabel || "구매 링크 열기";
+      primary.href = item.url.trim();
+      panel.querySelector("[data-cta-label]").textContent = ctaText(item);
       primary.setAttribute(
         "aria-label",
-        (item.title || "상품") + " — " + platformLabel(item.platform) + "에서 보기 (새 창)"
+        (item.no ? item.no + "번 " : "") +
+          (item.title || "상품") +
+          " — " +
+          ctaText(item) +
+          " (새 창)"
       );
-      secondary.setAttribute("aria-label", (item.title || "상품") + " — 구매 링크 열기 (새 창)");
     } else {
       var inert = document.createElement("span");
       inert.className = "btn btn--primary is-disabled";
       inert.textContent = "제휴 링크 준비 중";
       primary.replaceWith(inert);
-      secondary.remove();
     }
   }
 
@@ -371,6 +432,13 @@
     }
   }
 
+  /* 주소창 해시만 조용히 바꿉니다 (공유하면 그 카드로 열림) */
+  function setHashSilently(hash) {
+    if (!window.history || !window.history.replaceState) return;
+    var url = window.location.pathname + window.location.search + (hash || "");
+    window.history.replaceState(null, "", url);
+  }
+
   function openModal(item, trigger) {
     if (!item || !modalTemplate) return;
     closeModal(true);
@@ -389,6 +457,8 @@
     document.body.appendChild(modalEl);
     document.documentElement.classList.add("is-modal-open");
     document.addEventListener("keydown", onKeydown);
+
+    if (item.no) setHashSilently("#" + item.no);
 
     var panel = modalEl.querySelector(".modal__panel");
     window.requestAnimationFrame(function () {
@@ -420,6 +490,8 @@
       }
     }
     modalTrigger = null;
+
+    setHashSilently(VIEW_HASH[state.view] || "");
   }
 
   /* ---------- 테마 뷰 ---------- */
@@ -440,14 +512,7 @@
       tab.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    if (options.updateHash !== false) {
-      var hash = VIEW_HASH[view];
-      var url = window.location.pathname + window.location.search + hash;
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", url);
-      }
-    }
-
+    if (options.updateHash !== false) setHashSilently(VIEW_HASH[view] || "");
     if (options.scroll !== false) scrollTop();
   }
 
@@ -462,16 +527,241 @@
       link.addEventListener("click", function (event) {
         if (state.view === "all") return;
         event.preventDefault();
-        setView("all", { scroll: false });
+        setView("all", { scroll: false, updateHash: false });
         var about = document.getElementById("about");
-        if (about) about.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        if (about) scrollToNode(about);
+      });
+    });
+  }
+
+  /* ---------- 해시(딥링크) ---------- */
+
+  function normalizeHash(raw) {
+    return String(raw || "").replace(/^#/, "").trim();
+  }
+
+  function handleHash() {
+    var raw = normalizeHash(window.location.hash);
+    if (!raw) {
+      setView("all", { updateHash: false, scroll: false });
+      return;
+    }
+
+    /* 상품 번호 딥링크: #1-2 */
+    if (/^[1-4]-\d+$/.test(raw)) {
+      var item = state.byNo[raw];
+      if (item) {
+        jumpToItem(item, true);
+        return;
+      }
+    }
+
+    if (HASH_VIEW[raw]) {
+      var view = HASH_VIEW[raw];
+      setView(view, { updateHash: false, scroll: false });
+      var sectionNo = VIEW_SECTION[view];
+      var node = sectionNo ? document.getElementById(sectionNo) : null;
+      if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
+      return;
+    }
+
+    if (raw === "about" || raw === "ftc-disclosure") {
+      setView("all", { updateHash: false, scroll: false });
+      var target = document.getElementById(raw);
+      if (target) window.setTimeout(function () { scrollToNode(target); }, 30);
+      return;
+    }
+
+    setView("all", { updateHash: false, scroll: false });
+  }
+
+  /* ---------- 번호·이름 검색 ---------- */
+
+  function itemHaystack(item) {
+    var parts = [
+      item.no,
+      item.title,
+      item.label,
+      item.pick,
+      item.summary,
+      platformShort(item.platform),
+      platformLabel(item.platform),
+      categoryLabel(item.category)
+    ];
+    if (Array.isArray(item.tags)) parts = parts.concat(item.tags);
+    return parts.join(" ").toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function normalizeQuery(value) {
+    var q = String(value || "").trim().toLowerCase();
+    q = q.replace(/^#/, "");
+    q = q.replace(/^0+(?=\d)/, "");
+    return q;
+  }
+
+  function findMatches(value) {
+    var query = normalizeQuery(value);
+    if (!query) return { type: "empty", items: [], query: "" };
+
+    /* 번호 질의: 1~4 테마, 1-2 상품 */
+    if (/^[1-4]$/.test(query)) {
+      return {
+        type: "section",
+        section: query,
+        items: state.items.filter(function (item) { return item.section === query; }),
+        query: query
+      };
+    }
+    if (/^[1-4]-\d+$/.test(query)) {
+      var exact = state.byNo[query];
+      return {
+        type: "item",
+        section: query.charAt(0),
+        items: exact ? [exact] : [],
+        query: query
+      };
+    }
+
+    /* 이름 질의 — 모든 토큰이 들어 있어야 합니다 */
+    var tokens = query.split(/\s+/).filter(Boolean);
+    var hits = state.items.filter(function (item) {
+      var hay = itemHaystack(item);
+      return tokens.every(function (token) { return hay.indexOf(token) !== -1; });
+    });
+    return { type: "keyword", items: hits, query: query };
+  }
+
+  function renderFind(result) {
+    findHits.textContent = "";
+
+    if (result.type === "empty") {
+      setHidden(findHits, true);
+      setHidden(findStatus, true);
+      findStatus.textContent = "";
+      return;
+    }
+
+    setHidden(findStatus, false);
+
+    if (!result.items.length) {
+      findStatus.textContent = "‘" + result.query + "’에 맞는 번호나 상품이 없습니다. 예) 1-2, 01, 에어팟, 레고";
+      setHidden(findHits, true);
+      return;
+    }
+
+    if (result.type === "section") {
+      findStatus.textContent =
+        "테마 " + result.section + " · 상품 " + result.items.length + "개 (" +
+        result.items[0].no + "~" + result.items[result.items.length - 1].no + ")";
+    } else if (result.items.length === 1) {
+      findStatus.textContent = result.items[0].no + " · " + result.items[0].title;
+    } else {
+      findStatus.textContent =
+        result.items.length + "개 찾음 — " +
+        result.items.slice(0, 6).map(function (item) { return item.no; }).join(", ");
+    }
+
+    var list = result.type === "section" ? result.items : result.items.slice(0, 6);
+    list.forEach(function (item) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "find__hit";
+      button.innerHTML = "";
+
+      var no = document.createElement("b");
+      no.textContent = item.no;
+      var title = document.createElement("span");
+      title.textContent = item.title;
+      var price = document.createElement("em");
+      price.textContent = ctaPrice(item) || platformShort(item.platform);
+
+      button.appendChild(no);
+      button.appendChild(title);
+      button.appendChild(price);
+      button.addEventListener("click", function () {
+        jumpToItem(item, true);
+      });
+      findHits.appendChild(button);
+    });
+
+    setHidden(findHits, false);
+  }
+
+  function jumpToItem(item, openDetail) {
+    if (!item) return;
+    var view = SECTION_VIEW[item.section] || "all";
+    setView(view, { updateHash: false, scroll: false });
+    setHidden(findHits, true);
+
+    var node = document.getElementById(item.no);
+    if (!node) return;
+
+    scrollToNode(node);
+    node.classList.add("is-hit");
+    window.setTimeout(function () { node.classList.remove("is-hit"); }, 2400);
+
+    if (openDetail) {
+      window.setTimeout(function () { openModal(item, node); }, reduceMotion ? 0 : 320);
+    }
+  }
+
+  function jumpToSection(section) {
+    var view = SECTION_VIEW[section];
+    if (!view) return;
+    setView(view, { updateHash: false, scroll: false });
+    var node = document.getElementById(section);
+    if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
+    setHashSilently("#" + section);
+  }
+
+  function bindFind() {
+    if (!findForm || !findInput) return;
+
+    findForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var result = findMatches(findInput.value);
+      if (!result.items.length) {
+        renderFind(result);
+        return;
+      }
+      if (result.type === "section") {
+        jumpToSection(result.section);
+        setHidden(findHits, true);
+        return;
+      }
+      jumpToItem(result.items[0], true);
+    });
+
+    findInput.addEventListener("input", function () {
+      renderFind(findMatches(findInput.value));
+    });
+
+    findInput.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      findInput.value = "";
+      renderFind(findMatches(""));
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!findHits || findHits.hidden) return;
+      if (findHits.contains(event.target) || findForm.contains(event.target)) return;
+      setHidden(findHits, true);
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-goto-section]")).forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        jumpToSection(link.getAttribute("data-goto-section"));
       });
     });
 
-    window.addEventListener("hashchange", function () {
-      var view = HASH_VIEW[window.location.hash];
-      if (view) setView(view, { updateHash: false });
-      else if (!window.location.hash) setView("all", { updateHash: false, scroll: false });
+    Array.prototype.slice.call(document.querySelectorAll('.footer__nav a[href^="#"]')).forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var value = normalizeHash(link.getAttribute("href"));
+        if (!SECTION_VIEW[value]) return;
+        event.preventDefault();
+        jumpToSection(value);
+      });
     });
   }
 
@@ -616,9 +906,8 @@
 
   bindTabs();
   bindChips();
-
-  var initialView = HASH_VIEW[window.location.hash] || "all";
-  setView(initialView, { updateHash: false, scroll: false });
+  bindFind();
+  setView("all", { updateHash: false, scroll: false });
 
   fetch(DATA_URL, { cache: "no-store" })
     .then(function (res) {
@@ -627,15 +916,21 @@
     })
     .then(function (data) {
       state.items = Array.isArray(data.items) ? data.items : [];
+      state.byNo = {};
+      state.items.forEach(function (item) {
+        if (item && item.no) state.byNo[item.no] = item;
+      });
 
       renderMeta(data.meta || {});
       renderCuration();
       renderCounts();
       renderOthers();
+      handleHash();
 
       var count = String(state.items.length);
       if (totalCount) totalCount.textContent = count;
-      if (heroCount) heroCount.textContent = count;
     })
     .catch(showError);
+
+  window.addEventListener("hashchange", handleHash);
 })();
