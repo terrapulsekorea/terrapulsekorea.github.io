@@ -11,13 +11,13 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 .
 ├── index.html               # 큐레이션 페이지 (모바일 우선, 데스크톱 반응형)
 │                            #  · 최상단 제휴(광고) 고지 배너
-│                            #  · 플랫폼 필터(전체 / 토스 쉐어링크 / 알리익스프레스 / 쿠팡 파트너스)
-│                            #  · 카테고리 필터(전체 / 생필품 특가 / 디지털·가전 / 크리스마스 아이 선물 / AI 안경)
-│                            #  · 테마 큐레이션 섹션 #curation-kids-christmas · #curation-ai-glasses
-│                            #  · 카드 템플릿(<template id="card-template">)
+│                            #  · 상단 고정 테마 탭(전체 / 크리스마스 아이 선물 / AI 안경 / 그 외 실속 픽)
+│                            #  · 테마 쇼케이스 섹션 #curation-kids-christmas · #curation-ai-glasses · #curation-everyday
+│                            #  · '그 외 실속 픽'의 플랫폼·카테고리 두 축 필터
+│                            #  · 카드 템플릿(<template id="card-template">) · 상세 모달 템플릿(<template id="modal-template">)
 ├── assets/
-│   ├── style.css            # 스타일시트 (라이트 테마, 반응형)
-│   ├── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 두 축 필터
+│   ├── style.css            # 무채색 미니멀 · 1px 직각 보더 그리드(모바일 2열 / 640px 3열 / 1024px 4열)
+│   ├── app.js               # data/affiliates.json 을 읽어 카드 렌더링 + 테마 전환 + 상세 모달
 │   └── img/                 # 브랜드 이미지 (프로필 로고·파비콘·OG 이미지)
 ├── data/
 │   └── affiliates.json      # 큐레이션 데이터 (카테고리 4개 + 상품 13건)
@@ -25,6 +25,14 @@ GitHub Pages(`main` 브랜치 루트)로 배포되며, 빌드 과정 없이 HTML
 │   └── check-affiliates.mjs # 제휴 고지·링크 속성·카테고리·만료 검증 스크립트
 └── README.md
 ```
+
+## 화면 구성
+
+- 그리드 카드에는 **배지(로켓 내일 / 로켓직구 / 로켓 새벽 / 토스 / 알리) · 브랜드·카테고리 라벨 · 상품명(2줄) · 할인율과 가격 · 에디터 한 줄**만 노출합니다. 긴 설명은 넣지 않습니다.
+- 카드를 누르면 상세 모달이 열리고, 큰 이미지 · 추천 대상 · 핵심 포인트 3개 · 구매 전 확인 · 제휴 고지 · 구매 CTA가 나옵니다.
+- 카드에 넣는 추가 필드(모두 선택): `label`, `pick`, `badge`, `badgeKind`, `listPrice`, `discountRate`, `points`, `target`, `delivery`, `caution`.
+  `badge` 가 없으면 플랫폼 약칭을 쓰고, `listPrice`·`discountRate` 가 없으면 할인 표기를 생략합니다.
+- 제휴 링크는 상세 모달의 CTA로만 나가며, 항상 `target="_blank" rel="sponsored nofollow noopener"` 입니다.
 
 ## 카테고리
 
