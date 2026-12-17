@@ -466,7 +466,7 @@ const SECTION_CATEGORIES = {
   1: ["kids-christmas"],
   2: ["ai-glasses"],
   3: ["ali-picks"],
-  4: ["daily-deals", "digital-appliances"],
+  4: ["daily-deals", "digital-appliances", "christmas-decor"],
 };
 const sectionSeq = { 1: [], 2: [], 3: [], 4: [] };
 const seenNos = new Set();
