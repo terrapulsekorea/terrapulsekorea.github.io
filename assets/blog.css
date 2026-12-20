@@ -1105,6 +1105,10 @@ dd {
     row-gap: 8px;
   }
 
+  .footer__disclosure {
+    grid-column: 1 / -1;
+  }
+
   .footer__copy {
     grid-column: 1 / -1;
     padding-top: 6px;
