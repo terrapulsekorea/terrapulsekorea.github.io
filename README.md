@@ -160,6 +160,28 @@ git push origin main
 
 GitHub Pages 가 `main` 루트를 서빙합니다. 첫 배포나 설정 변경 후 반영까지 보통 15~45초 걸립니다.
 
+## 블로그 · 애드센스 준비 (2026-12-20)
+
+애드센스 신청을 위한 정보성 콘텐츠 영역입니다. 메인 큐레이션(`index.html`)과 분리해 운영합니다.
+
+```
+blog/
+├── index.html                 # 블로그 목록 (카테고리 필터: 전체 / 겨울 가전 / 데스크·IT)
+└── posts/
+    ├── electric-blanket-buying-guide.html   # 탄소열선 전기요 vs 일반 전기매트
+    ├── monitor-light-bar-desk-setup.html    # 모니터 라이트 바 고르는 5가지
+    └── bldc-hair-dryer-comparison.html      # BLDC 드라이기 vs 일반 드라이기
+about.html · privacy.html · contact.html     # 사이트 소개 · 개인정보처리방침 · 문의
+assets/blog.css · assets/blog.js             # 블로그·안내 페이지 전용 스타일/필터
+sitemap.xml · robots.txt                     # 검색엔진 등록용
+```
+
+- 블로그 글은 정보 제공 목적의 가이드이며 **제휴 링크를 넣지 않습니다.** 제휴 링크는 메인 큐레이션 페이지에만 둡니다.
+- 안내 페이지(소개·개인정보처리방침·문의)는 메인 푸터와 블로그 헤더·푸터에서 연결됩니다.
+- 글의 기준일·수정일은 본문 메타와 `sitemap.xml` 의 `<lastmod>` 를 함께 갱신합니다.
+- **`ads.txt` 안내**: 애드센스 가입·승인으로 게시자 ID(`pub-XXXXXXXXXXXXXXXX`)를 받으면 저장소 루트에 `ads.txt` 를 추가합니다.
+  내용은 `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` 한 줄입니다. 게시자 ID를 받기 전에는 만들지 않습니다.
+
 ## 운영 원칙
 
 - 제휴 고지 문구는 삭제하거나 약화하지 않습니다(수수료를 "받을 수 있다"는 식의 표현 금지).
