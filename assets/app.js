@@ -1,4 +1,4 @@
-/* 일상픽 랩 — 번호로 찾는 큐레이션
+/* 비교드 — 번호로 찾는 큐레이션
    data/affiliates.json 을 읽어 테마별 그리드를 그리고,
    짧은 번호(#1~#4 · 1-1~4-4) 검색과 상세 모달(드로어)을 붙입니다. */
 
@@ -897,7 +897,7 @@
     if (emptyState) emptyState.hidden = true;
     if (grid) grid.textContent = "";
     if (statusLine) statusLine.textContent = "목록을 불러오지 못했습니다";
-    if (window.console) console.error("[일상픽 랩] 데이터 로드 실패:", error);
+    if (window.console) console.error("[비교드] 데이터 로드 실패:", error);
   }
 
   bindTabs();

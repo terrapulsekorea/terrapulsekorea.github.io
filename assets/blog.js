@@ -1,4 +1,4 @@
-/* 일상픽 랩 블로그 — 카테고리 필터 */
+/* 비교드 블로그 — 카테고리 필터 */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-cat-filter]"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".post-card[data-cat]"));
