@@ -29,7 +29,7 @@
       {
         "id": "ali-picks",
         "label": "알리 가성비 픽",
-        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 10종"
+        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 11종"
       },
       {
         "id": "christmas-decor",
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 7건, 알리익스프레스 어필리에이트 10건, 쿠팡 파트너스 18건으로 모두 35건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 7건, 알리익스프레스 어필리에이트 11건, 쿠팡 파트너스 19건으로 모두 37건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1496,6 +1496,95 @@
       ],
       "no": "4-18",
       "section": "4"
+    },
+    {
+      "id": "coupang-sifficom-mini-heater-cif-fh04w",
+      "title": "시프이컴 PTC 미니 온풍기, CIF-FH04W, 우드",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "시프이컴 · PTC 미니 온풍기 CIF-FH04W",
+      "pick": "500W PTC · 17cm",
+      "badge": "61% 할인",
+      "badgeKind": "coupang",
+      "summary": "PTC 세라믹으로 바람을 데우는 500W 미니 온풍기. 상하 90도 각도조절, 과열 방지 자동 차단.",
+      "points": [
+        "39,900원 → 15,300원 (61% 할인) · 와우회원가",
+        "리뷰 1,752개 · 한 달간 700명 이상 구매",
+        "500W · PTC 세라믹 · 상하 90도 각도조절 · 0.5kg"
+      ],
+      "target": "책상·발밑 국소 난방",
+      "delivery": "내일(월) 12/21 도착 · 무료배송·무료반품",
+      "caution": "사용면적 2㎡로 방 전체가 아닌 책상·발밑용입니다. 소리는 선풍기 정도이고, 초기 사용 시 냄새가 날 수 있습니다.",
+      "price": 15300,
+      "listPrice": 39900,
+      "discountRate": 61,
+      "currency": "KRW",
+      "priceNote": "2026-12-20 쿠팡 와우회원가 · 정가 39,900원 (61% 할인)",
+      "image": "assets/img/coupang-sifficom-mini-heater-cif-fh04w.jpg",
+      "url": "https://link.coupang.com/a/jDx84Uwbv2",
+      "ctaLabel": "쿠팡에서 15,300원에 보기",
+      "sold": "리뷰 1,752",
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "미니온풍기",
+        "온풍기",
+        "PTC히터",
+        "보조난방",
+        "책상온풍기",
+        "겨울",
+        "시프이컴",
+        "CIF-FH04W",
+        "쿠팡"
+      ],
+      "no": "4-19",
+      "section": "4"
+    },
+    {
+      "id": "aliexpress-ugreen-160w-gan-charger",
+      "title": "UGREEN 160W GaN 멀티 충전기 (KR 플러그 · USB-C 3 · USB-A 1)",
+      "platform": "aliexpress",
+      "category": "ali-picks",
+      "label": "UGREEN · 160W GaN 충전기",
+      "pick": "160W · 3C1A · KR 플러그",
+      "badge": "18% 할인",
+      "badgeKind": "ali",
+      "summary": "USB-C 3개와 USB-A 1개를 160W GaN으로 충전하는 한국형 플러그 멀티 충전기. PD3.1·QC4.0 지원.",
+      "points": [
+        "US$54.83 → US$44.99 (18% 할인, 신규 사용자 1인 1개 한정)",
+        "평점 4.9 · 리뷰 369 · 누적 판매 3,000+",
+        "USB-C 3 + USB-A 1 · 최대 160W · PD3.1 · KC 인증 R-R-ugL-X763"
+      ],
+      "target": "노트북·폰 동시 충전",
+      "delivery": "무료배송 · 도착 예정 12/28~1/5",
+      "caution": "US$44.99는 신규 사용자 1인 1개 한정가입니다. 무게가 있다는 후기(11개)가 있고 배송에 약 8~16일 걸립니다.",
+      "price": 44.99,
+      "listPrice": 54.83,
+      "discountRate": 18,
+      "currency": "USD",
+      "priceNote": "2026-12-20 알리 USD 기준 · KR GaN 160W 옵션 US$44.99 (정가 US$54.83, 18% 할인, 신규 사용자 1인 1개 한정) · 환율과 배송 옵션에 따라 원화 결제액이 달라집니다",
+      "image": "assets/img/aliexpress-ugreen-160w-gan-charger.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c3Ac4tjn",
+      "ctaLabel": "알리에서 US$44.99에 보기",
+      "rating": 4.9,
+      "sold": "누적 판매 3,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "충전기",
+        "GaN",
+        "160W",
+        "멀티충전기",
+        "UGREEN",
+        "USB-C",
+        "PD3.1",
+        "노트북충전기",
+        "알리"
+      ],
+      "no": "3-11",
+      "section": "3"
     }
   ]
 }
