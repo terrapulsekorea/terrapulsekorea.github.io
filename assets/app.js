@@ -324,12 +324,6 @@
       was.removeAttribute("hidden");
     }
 
-    var pick = panel.querySelector("[data-modal-pick]");
-    if (item.pick) {
-      pick.textContent = "에디터 픽 · " + item.pick;
-      pick.removeAttribute("hidden");
-    }
-
     panel.querySelector("[data-modal-summary]").textContent = item.summary || "";
 
     var image = panel.querySelector("[data-modal-image]");
