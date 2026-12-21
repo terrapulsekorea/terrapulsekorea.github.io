@@ -3,7 +3,7 @@
     "schemaVersion": 5,
     "siteName": "비교드",
     "tagline": "실속 큐레이션",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
     "categories": [
       {
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 7건, 알리익스프레스 어필리에이트 11건, 쿠팡 파트너스 19건으로 모두 37건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 11건, 쿠팡 파트너스 20건으로 모두 39건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1585,6 +1585,92 @@
       ],
       "no": "3-11",
       "section": "3"
+    },
+    {
+      "id": "coupang-aibona-humidifier-ab-a70uh",
+      "title": "에어보나 초음파 가습기 4L, AB-A70UH, 화이트",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "에어보나 · 초음파 가습기 4L AB-A70UH",
+      "pick": "4L · 25W · 물부족 알림",
+      "badge": "70% 할인",
+      "badgeKind": "coupang",
+      "summary": "4L 물통에 25W 초음파 분무, 물부족 알림이 있는 가습기입니다.",
+      "points": [
+        "78,000원 → 22,940원 (70% 할인) · 와우할인가",
+        "리뷰 5,214개 · 한 달간 600명 이상 구매",
+        "4L · 25W · 물부족 알림 · 초음파식"
+      ],
+      "target": "겨울 실내 가습·책상·침실",
+      "delivery": "로켓배송 · 내일(화) 12/22 도착 · 무료배송·무료반품",
+      "caution": "가열식이 아닌 초음파식입니다. 뚜껑이 제대로 닫히지 않으면 입구에 물이 고일 수 있고, 물통 파손 문의가 최근 몇 건 있습니다.",
+      "price": 22940,
+      "listPrice": 78000,
+      "discountRate": 70,
+      "currency": "KRW",
+      "priceNote": "2026-12-21 쿠팡 와우할인가 · 정가 78,000원 (70% 할인)",
+      "image": "assets/img/coupang-aibona-humidifier-ab-a70uh.jpg",
+      "url": "https://link.coupang.com/a/jEpAsUCkmW",
+      "ctaLabel": "쿠팡에서 22,940원에 보기",
+      "sold": "리뷰 5,214",
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "가습기",
+        "초음파가습기",
+        "에어보나",
+        "AB-A70UH",
+        "4L",
+        "겨울",
+        "가전",
+        "쿠팡"
+      ],
+      "no": "4-20",
+      "section": "4"
+    },
+    {
+      "id": "toss-ems-smart-foot-massager",
+      "title": "EMS 스마트 발 마사지기, 리모컨불포함, 블랙, 1개",
+      "platform": "toss",
+      "category": "digital-appliances",
+      "label": "상상홀릭 · EMS 스마트 발 마사지기",
+      "pick": "8모드 · 19단계 · 15분 자동 종료",
+      "badge": "토스",
+      "badgeKind": "toss",
+      "summary": "발바닥에 올려 쓰는 EMS 발 마사지기. 8가지 모드, 19단계 강도, 15분 자동 종료.",
+      "points": [
+        "평점 4.3 · 리뷰 338개 · 30일 내 최저가",
+        "8가지 모드 · 19단계 강도 · 15분 자동 종료",
+        "30×32cm · USB 충전 · 내일 도착 예정"
+      ],
+      "target": "하루 종일 서 있는 직장인·발 피로",
+      "delivery": "내일 도착 예정 · 토스쇼핑 선착순특가",
+      "caution": "리모컨이 빠진 구성이라 본체 버튼으로 모드·강도를 조절합니다. EMS 자극 방식이라 심장박동기·임플란트·임신 중이면 사용 전 의사와 상담하세요. 가격은 토스쇼핑 앱·모바일에서 확인하세요.",
+      "price": null,
+      "listPrice": null,
+      "discountRate": null,
+      "currency": "KRW",
+      "priceNote": "가격은 토스쇼핑 앱·모바일에서 확인",
+      "image": "assets/img/toss-ems-smart-foot-massager.jpg",
+      "url": "https://toss.shopping/_m/NXttPLQC",
+      "ctaLabel": "토스에서 보기",
+      "rating": 4.3,
+      "sold": "리뷰 338개",
+      "disclosure": "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "발마사지기",
+        "EMS",
+        "안마기",
+        "발피로",
+        "마사지기",
+        "가전",
+        "토스"
+      ],
+      "no": "4-21",
+      "section": "4"
     }
   ]
 }
