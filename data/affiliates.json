@@ -29,7 +29,7 @@
       {
         "id": "ali-picks",
         "label": "알리 가성비 픽",
-        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 11종"
+        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 12종"
       },
       {
         "id": "christmas-decor",
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 11건, 쿠팡 파트너스 20건으로 모두 39건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 12건, 쿠팡 파트너스 21건으로 모두 41건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1587,6 +1587,50 @@
       "section": "3"
     },
     {
+      "id": "aliexpress-vention-10000mah-mini-power-bank",
+      "title": "Vention 10000mAh 미니 보조배터리 22.5W (내장 USB-C 케이블 · PD 3.0 · LED 표시)",
+      "platform": "aliexpress",
+      "category": "ali-picks",
+      "label": "Vention · 10000mAh 미니 보조배터리",
+      "pick": "10000mAh · 22.5W · 내장 C케이블",
+      "badge": "4.9★",
+      "badgeKind": "ali",
+      "summary": "10000mAh에 22.5W PD 3.0, 내장 USB-C 케이블과 LED 잔량 표시를 넣은 163g 미니 보조배터리.",
+      "points": [
+        "US$31.85 · 3개 이상 구매 시 5% 추가 할인",
+        "평점 4.9 · 리뷰 2,589 · 누적 판매 10,000+",
+        "10000mAh · 22.5W PD 3.0 · 내장 USB-C 케이블 · 163g"
+      ],
+      "target": "출퇴근·여행용 보조배터리",
+      "delivery": "무료배송 · 도착 예정 12/31~1/8",
+      "caution": "배송이 오래 걸린다는 후기(93개)가 있습니다. 정가 할인 표기 없이 US$31.85이고, 3개 이상 살 때만 5% 추가 할인됩니다.",
+      "price": 31.85,
+      "listPrice": null,
+      "discountRate": null,
+      "currency": "USD",
+      "priceNote": "2026-12-21 알리 USD 기준 · US$31.85 (정가 할인 표기 없음, 3개 이상 5% 추가 할인) · 환율과 배송 옵션에 따라 원화 결제액이 달라집니다",
+      "image": "assets/img/aliexpress-vention-10000mah-mini-power-bank.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c3rpEBe9",
+      "ctaLabel": "알리에서 US$31.85에 보기",
+      "rating": 4.9,
+      "sold": "누적 판매 10,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "보조배터리",
+        "미니보조배터리",
+        "Vention",
+        "10000mAh",
+        "22.5W",
+        "USB-C",
+        "PD3.0",
+        "알리"
+      ],
+      "no": "3-12",
+      "section": "3"
+    },
+    {
       "id": "coupang-aibona-humidifier-ab-a70uh",
       "title": "에어보나 초음파 가습기 4L, AB-A70UH, 화이트",
       "platform": "coupang",
@@ -1670,6 +1714,50 @@
         "토스"
       ],
       "no": "4-21",
+      "section": "4"
+    },
+    {
+      "id": "coupang-qcy-t31-melobuds-neo",
+      "title": "QCY T31 멜로버즈 네오 LED디스플레이 블루투스 이어폰, QCY-T31 MeloBuds Neo, 블랙",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "QCY · T31 멜로버즈 네오",
+      "pick": "LED 표시 · 24시간 · 4마이크 ENC",
+      "badge": "57% 할인",
+      "badgeKind": "coupang",
+      "summary": "10mm 드라이버와 4마이크 ENC 통화, LED 배터리 표시가 있는 QCY 커널형 블루투스 이어폰.",
+      "points": [
+        "59,000원 → 25,110원 (57% 할인) · 와우할인가",
+        "리뷰 865개 · 한 달간 400명 이상 구매",
+        "24시간 배터리(1회 7시간) · 10mm 드라이버 · 4마이크 ENC · IPX5"
+      ],
+      "target": "출퇴근·통화용 무선 이어폰",
+      "delivery": "로켓배송 · 내일(화) 12/22 새벽 7시 전 도착 · 무료배송·30일 무료반품",
+      "caution": "액티브 노이즈캔슬링(ANC)은 없고 통화용 4마이크 ENC만 지원합니다. 와우할인가 기준입니다.",
+      "price": 25110,
+      "listPrice": 59000,
+      "discountRate": 57,
+      "currency": "KRW",
+      "priceNote": "2026-12-21 쿠팡 와우할인가 · 정가 59,000원 (57% 할인)",
+      "image": "assets/img/coupang-qcy-t31-melobuds-neo.jpg",
+      "url": "https://link.coupang.com/a/jEZWbAfRE4",
+      "ctaLabel": "쿠팡에서 25,110원에 보기",
+      "sold": "리뷰 865",
+      "rating": null,
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "QCY",
+        "QCY T31",
+        "멜로버즈네오",
+        "블루투스이어폰",
+        "무선이어폰",
+        "LED디스플레이",
+        "이어폰",
+        "쿠팡"
+      ],
+      "no": "4-22",
       "section": "4"
     }
   ]
