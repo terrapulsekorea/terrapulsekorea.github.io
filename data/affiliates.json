@@ -29,7 +29,7 @@
       {
         "id": "ali-picks",
         "label": "알리 가성비 픽",
-        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 13종"
+        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 14종"
       },
       {
         "id": "christmas-decor",
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 13건, 쿠팡 파트너스 22건으로 모두 43건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 14건, 쿠팡 파트너스 23건으로 모두 45건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1849,6 +1849,96 @@
         "알리"
       ],
       "no": "3-13",
+      "section": "3"
+    },
+    {
+      "id": "coupang-vankyo-leisure-200",
+      "title": "VANKYO Leisure 200 빔프로젝터 초소형 미니빔 1080P 지원 품질보증 1년",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "VANKYO · Leisure 200 미니빔",
+      "pick": "초소형 · 1080P 지원 · 30,000시간 램프",
+      "badge": "10% 할인",
+      "badgeKind": "coupang",
+      "summary": "한 손에 들어오는 초소형 미니 빔프로젝터로 1080P 입력을 지원하고 30,000시간 램프 수명과 내장 스피커, HDMI·USB·AV 단자를 갖췄습니다.",
+      "points": [
+        "75,900원 → 68,310원 (10% 할인) · 무료배송",
+        "리뷰 1,491개 · 평점 4.6",
+        "1080P 지원 · 30,000시간 램프 · 내장 스피커 · HDMI/USB/AV · 키스톤 보정"
+      ],
+      "target": "크리스마스 홈파티·방 영화·캠핑용 미니빔",
+      "delivery": "로켓배송 · 무료배송 (2026-12-22 가격 추적 기준)",
+      "caution": "입력 1080P 지원·출력 720P의 초소형 입문 모델이라 어두운 실내에서 써야 선명합니다. 무선 미러링은 별도 케이블이 필요합니다.",
+      "price": 68310,
+      "listPrice": 75900,
+      "discountRate": 10,
+      "currency": "KRW",
+      "priceNote": "2026-12-22 쿠팡 판매가(가격 추적 기준) · 정가 75,900원 → 68,310원 (10% 할인)",
+      "image": "assets/img/coupang-vankyo-leisure-200.jpg",
+      "url": "https://link.coupang.com/a/jGJ8U8ynqS",
+      "ctaLabel": "쿠팡에서 68,310원에 보기",
+      "sold": "리뷰 1,491",
+      "rating": 4.6,
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "VANKYO",
+        "반쿄",
+        "Leisure 200",
+        "빔프로젝터",
+        "미니빔",
+        "홈시어터",
+        "홈파티",
+        "크리스마스",
+        "쿠팡"
+      ],
+      "no": "4-24",
+      "section": "4"
+    },
+    {
+      "id": "aliexpress-mornwell-d52-water-flosser",
+      "title": "Mornwell D52 무선 구강세정기 (6노즐 · 3모드 · IPX7 · 300ml)",
+      "platform": "aliexpress",
+      "category": "ali-picks",
+      "label": "Mornwell · D52 워터 플로서",
+      "pick": "6노즐 · 3모드 · IPX7 · 300ml",
+      "badge": "4.8★",
+      "badgeKind": "ali",
+      "summary": "300ml 물탱크와 3단계 모드, 노즐 6개가 들어 있는 USB 충전식 무선 구강세정기.",
+      "points": [
+        "US$12.16 (정가 US$52.20 → 77% 할인 · ~12/23 23:59)",
+        "평점 4.8 · 리뷰 584 · 누적 판매 3,000+",
+        "3모드(일반·소프트·펄스) · 40~90PSI · IPX7 방수 · 300ml · 1400mAh · 노즐 6개"
+      ],
+      "target": "칫솔·치실로 부족한 치간 세정",
+      "delivery": "무료배송 · 도착 예정 12/29~1/7",
+      "caution": "페이지 기본 선택 색상이 핑크라 구매 전 색상 옵션을 확인해야 합니다. KC 인증(R-R-PHTS-D52) 표기.",
+      "price": 12.16,
+      "listPrice": 52.2,
+      "discountRate": 77,
+      "currency": "USD",
+      "priceNote": "2026-12-22 알리 USD 기준 · US$12.16 (정가 US$52.20 · 77% 할인 · ~12/23 23:59) · 환율과 배송 옵션에 따라 원화 결제액이 달라집니다",
+      "image": "assets/img/aliexpress-mornwell-d52-water-flosser.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c3pImaNM",
+      "ctaLabel": "알리에서 US$12.16에 보기",
+      "rating": 4.8,
+      "sold": "누적 판매 3,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "구강세정기",
+        "워터플로서",
+        "물치실",
+        "Mornwell",
+        "D52",
+        "치간세정",
+        "구강케어",
+        "IPX7",
+        "알리"
+      ],
+      "no": "3-14",
       "section": "3"
     }
   ]
