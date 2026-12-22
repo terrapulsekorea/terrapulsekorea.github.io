@@ -3,7 +3,7 @@
     "schemaVersion": 5,
     "siteName": "비교드",
     "tagline": "실속 큐레이션",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
     "categories": [
       {
@@ -29,7 +29,7 @@
       {
         "id": "ali-picks",
         "label": "알리 가성비 픽",
-        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 12종"
+        "note": "알리익스프레스에서 리뷰·판매량으로 검증된 실속 잡화 13종"
       },
       {
         "id": "christmas-decor",
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 12건, 쿠팡 파트너스 21건으로 모두 41건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 13건, 쿠팡 파트너스 22건으로 모두 43건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1759,6 +1759,97 @@
       ],
       "no": "4-22",
       "section": "4"
+    },
+    {
+      "id": "coupang-xiaomi-smart-band-10-pro",
+      "title": "샤오미 스마트 미밴드 10 Pro, 미드나이트 블랙, 4.42cm, GPS + 블루투스",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "샤오미 · 스마트 미밴드 10 Pro",
+      "pick": "1.74인치 AMOLED · GPS · 최대 21일",
+      "badge": "46% 할인",
+      "badgeKind": "coupang",
+      "summary": "1.74인치 AMOLED에 GPS와 5ATM 방수, 최대 21일 배터리를 갖춘 샤오미 스마트밴드입니다.",
+      "points": [
+        "159,000원 → 85,120원 (46% 할인) · 와우할인가",
+        "리뷰 558개 · 한 달간 200명 이상 구매 · 만족도 91%",
+        "1.74인치 AMOLED 60Hz · 5ATM · 최대 21일 배터리 · GPS"
+      ],
+      "target": "새해 운동·수면·심박 관리",
+      "delivery": "무료배송 · 내일(수) 12/23 새벽 7시 전 도착 · 30일 무료반품",
+      "caution": "와우할인가 기준입니다. 제조사 공식 스펙 기준이며 실제 배터리 사용시간은 설정·사용 환경에 따라 달라집니다.",
+      "price": 85120,
+      "listPrice": 159000,
+      "discountRate": 46,
+      "currency": "KRW",
+      "priceNote": "2026-12-22 쿠팡 와우할인가 · 정가 159,000원 (46% 할인)",
+      "image": "assets/img/coupang-xiaomi-smart-band-10-pro.jpg",
+      "url": "https://link.coupang.com/a/jF40SkKRAi",
+      "ctaLabel": "쿠팡에서 85,120원에 보기",
+      "sold": "리뷰 558",
+      "rating": null,
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "샤오미",
+        "미밴드10프로",
+        "스마트밴드",
+        "스마트워치",
+        "GPS",
+        "AMOLED",
+        "5ATM",
+        "새해",
+        "쿠팡"
+      ],
+      "no": "4-23",
+      "section": "4"
+    },
+    {
+      "id": "aliexpress-ugreen-revodok-pro-210-10in1-hub",
+      "title": "UGREEN Revodok Pro 210 10-in-1 USB-C 허브 (듀얼 HDMI · RJ45 · PD 100W)",
+      "platform": "aliexpress",
+      "category": "ali-picks",
+      "label": "UGREEN · 10-in-1 USB-C 허브",
+      "pick": "4K@60Hz 듀얼 HDMI · LAN · 100W PD",
+      "badge": "4.8★",
+      "badgeKind": "ali",
+      "summary": "USB-C 포트 하나를 듀얼 HDMI, 기가비트 랜, SD/TF, USB 포트 4개, 100W PD 충전으로 늘리는 알루미늄 허브.",
+      "points": [
+        "US$34.77 (정가 US$62.65 → 44% 할인 · 2HDMI 10-in-1 8K 옵션)",
+        "평점 4.8 · 리뷰 640 · 누적 판매 5,000+",
+        "HDMI 4K@60Hz 2대 또는 8K@30Hz 1대 · 1000Mbps LAN · PD 100W · SD/TF 104MB/s"
+      ],
+      "target": "노트북 2모니터·데스크 확장",
+      "delivery": "무료배송 · 도착 예정 12/30~1/7",
+      "caution": "페이지 기본 옵션은 5-in-1(US$9.09)이라 구매 전 옵션에서 '2HDMI 10-in-1 8K'를 골라야 US$34.77입니다. HDMI 출력은 노트북 USB-C가 DP Alt Mode를 지원해야 하고, 맥에서는 두 모니터가 미러링됩니다. KC 인증 정보는 판매자 미제공입니다.",
+      "price": 34.77,
+      "listPrice": 62.65,
+      "discountRate": 44,
+      "currency": "USD",
+      "priceNote": "2026-12-22 알리 USD 기준 · 2HDMI 10-in-1 8K 옵션 US$34.77 (정가 US$62.65 · 44% 할인 · ~12/23 23:59) · 환율과 배송 옵션에 따라 원화 결제액이 달라집니다",
+      "image": "assets/img/aliexpress-ugreen-revodok-pro-210-10in1-hub.jpg",
+      "url": "https://s.click.aliexpress.com/e/_c3VlnedB",
+      "ctaLabel": "알리에서 US$34.77에 보기",
+      "rating": 4.8,
+      "sold": "누적 판매 5,000+",
+      "disclosure": "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "USB-C허브",
+        "USB허브",
+        "UGREEN",
+        "리보독",
+        "도킹스테이션",
+        "HDMI",
+        "RJ45",
+        "PD100W",
+        "데스크",
+        "알리"
+      ],
+      "no": "3-13",
+      "section": "3"
     }
   ]
 }
