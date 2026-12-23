@@ -3,7 +3,7 @@
     "schemaVersion": 5,
     "siteName": "비교드",
     "tagline": "실속 큐레이션",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "disclosure": "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
     "categories": [
       {
@@ -37,7 +37,7 @@
         "note": "트리·소품·디퓨저로 연말 분위기"
       }
     ],
-    "note": "토스쇼핑 쉐어링크 8건, 알리익스프레스 어필리에이트 14건, 쿠팡 파트너스 23건으로 모두 45건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
+    "note": "토스쇼핑 쉐어링크 9건, 알리익스프레스 어필리에이트 14건, 쿠팡 파트너스 24건으로 모두 47건입니다. 가격·배송은 상품별 확인 기준일 기준이며, 제휴 고지는 페이지 최상단과 푸터에만 둡니다.",
     "numbering": {
       "sections": {
         "1": "크리스마스 아이 선물",
@@ -1940,6 +1940,97 @@
       ],
       "no": "3-14",
       "section": "3"
+    },
+    {
+      "id": "coupang-heatkeeper-20m-window-gap-tape",
+      "title": "히트키퍼 프리미엄 신소재 20m 대용량 문풍지, 화이트, 1개",
+      "platform": "coupang",
+      "category": "digital-appliances",
+      "label": "히트키퍼 · 프리미엄 신소재 20m 문풍지",
+      "pick": "20m · 두께 3mm · 리뷰 5,457",
+      "badge": "로켓배송",
+      "badgeKind": "rocket",
+      "summary": "창틀·문틀 틈에 붙이는 두께 3mm 신소재 폼 문풍지 20m 한 롤입니다.",
+      "points": [
+        "19,900원 (20m 1롤) · 로켓배송 무료배송",
+        "평점 5.0 · 리뷰 5,457개 · 한 달간 400명 이상 구매",
+        "폭 30mm · 두께 3mm · 20m · 2~20mm 틈 커버"
+      ],
+      "target": "이번 주말 한파 대비 창틀·문틀 외풍 차단",
+      "delivery": "로켓배송 · 무료배송 (2026-12-23 가격 추적 기준)",
+      "caution": "쿠팡 상품 페이지가 차단되어 가격·평점·리뷰는 12/23 가격 추적 사이트 5곳(로우차트·바닥가·최저가·프라이스로그·살때) 일치값 기준입니다. 붙이기 전 창틀의 먼지·물기를 닦아야 하고, 문을 여닫을 때 간섭이 없는지 확인하세요.",
+      "price": 19900,
+      "listPrice": null,
+      "discountRate": null,
+      "currency": "KRW",
+      "priceNote": "2026-12-23 쿠팡 판매가(가격 추적 5곳 일치) · 19,900원 (20m 1롤) · 쿠폰·카드 할인에 따라 달라질 수 있습니다",
+      "image": "assets/img/coupang-heatkeeper-20m-window-gap-tape.jpg",
+      "url": "https://link.coupang.com/a/jHKc66yEsm",
+      "ctaLabel": "쿠팡에서 19,900원에 보기",
+      "rating": 5.0,
+      "sold": "리뷰 5,457",
+      "disclosure": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "문풍지",
+        "외풍차단",
+        "단열",
+        "한파",
+        "겨울",
+        "창틀",
+        "현관문",
+        "히트키퍼",
+        "로켓배송",
+        "쿠팡"
+      ],
+      "no": "4-25",
+      "section": "4"
+    },
+    {
+      "id": "toss-soheim-10cm-fleece-mattress-topper",
+      "title": "소하임 10cm 램스울 매트리스 토퍼, 소프트, 화이트, Q, 1개",
+      "platform": "toss",
+      "category": "digital-appliances",
+      "label": "소하임 · 10cm 램스울 매트리스 토퍼",
+      "pick": "10cm · Q 150×200 · 65% 할인",
+      "badge": "4.5★",
+      "badgeKind": "toss",
+      "summary": "두께 10cm 램스울 극세사 토퍼. Q(150×200cm) 화이트 소프트 타입입니다.",
+      "points": [
+        "지금 30일 내 최저가 · 정가 81,800원 대비 65% 할인 (12/23 추적 기준)",
+        "평점 4.5 · 리뷰 20개 · 솜·구스 토퍼 1위",
+        "Q 150×200cm · 두께 10cm · 소프트 · 화이트"
+      ],
+      "target": "한파 대비 침대 보온·겨울 침구",
+      "delivery": "내일 도착 예정 · 토스쇼핑 베스트",
+      "caution": "가격은 토스쇼핑 앱·모바일에서 확인하세요. 30일 내 최저가·할인율은 12/23 추적 사이트(랭킹박스) 기준이며, 사이즈는 오차가 있을 수 있습니다.",
+      "price": null,
+      "listPrice": null,
+      "discountRate": null,
+      "currency": "KRW",
+      "priceNote": "가격은 토스쇼핑 앱·모바일에서 확인",
+      "image": "assets/img/toss-soheim-fleece-mattress-topper.jpg",
+      "url": "https://toss.shopping/_m/liHJPZAh",
+      "ctaLabel": "토스에서 보기",
+      "rating": 4.5,
+      "sold": "리뷰 20개",
+      "disclosure": "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
+      "expiresAt": null,
+      "isSample": false,
+      "tags": [
+        "매트리스토퍼",
+        "토퍼",
+        "램스울",
+        "극세사",
+        "한파",
+        "겨울침구",
+        "보온",
+        "소하임",
+        "토스"
+      ],
+      "no": "4-26",
+      "section": "4"
     }
   ]
 }
