@@ -1,7 +1,9 @@
 /* 비교드 — 할인·리뷰 비교 실속 큐레이션
-   data/affiliates.json 을 읽어 "오늘의 추천 픽"과 테마별 그리드를 그리고,
-   정렬(최신순·할인율순·리뷰순) · 짧은 번호(#1~#4 · 1-1~4-26) 검색 · 딥링크 · 상세 모달(드로어)을 붙입니다.
-   2026-12-23 개편: 기본 최신순 정렬, archived(종료 기획전) 숨김, 빈 이미지 플레이스홀더, CTA 문구 강화. */
+   data/affiliates.json 을 읽어 "오늘의 추천 픽"과 5개 상시 카테고리 그리드를 그리고,
+   정렬(최신순·할인율순·리뷰순) · 플랫폼 필터 · 짧은 번호(#1~#4 · 1-1~4-26) 검색 · 딥링크 · 상세 모달(드로어)을 붙입니다.
+   2026-12-23 개편: 기본 최신순 정렬, archived(종료 기획전) 숨김, 빈 이미지 플레이스홀더, CTA 문구 강화.
+   2026-12-23 카테고리 재편: 상단 탭을 5개 상시 카테고리(digital-tech / seasonal-home / living-food /
+   beauty-health / kids-season)로 바꾸고, 기존 상품번호(1-1~4-26)와 섹션 앵커(#1~#4)는 호환용으로 유지합니다. */
 
 (function () {
   "use strict";
@@ -15,44 +17,41 @@
     coupang: { label: "쿠팡 파트너스", short: "쿠팡", shop: "쿠팡 파트너스" }
   };
 
-  /* 테마 번호 ↔ 뷰 */
-  var SECTION_VIEW = {
-    "1": "kids-christmas",
-    "2": "ai-glasses",
-    "3": "ali-picks",
-    "4": "others"
-  };
-  var VIEW_SECTION = {
-    "kids-christmas": "1",
-    "ai-glasses": "2",
-    "ali-picks": "3",
-    others: "4"
-  };
+  /* 5개 상시 카테고리 뷰 (2026-12-23 재편) — id는 data/affiliates.json 의 category 값과 같습니다. */
   var VIEW_HASH = {
     all: "",
-    "kids-christmas": "#1",
-    "ai-glasses": "#2",
-    "ali-picks": "#3",
-    others: "#4"
+    "digital-tech": "#digital-tech",
+    "seasonal-home": "#seasonal-home",
+    "living-food": "#living-food",
+    "beauty-health": "#beauty-health",
+    "kids-season": "#kids-season"
   };
-  /* 예전 앵커(#curation-*)도 같은 자리로 보냅니다 */
-  var HASH_VIEW = {
-    "1": "kids-christmas",
-    "2": "ai-glasses",
-    "3": "ali-picks",
-    "4": "others",
-    "#1": "kids-christmas",
-    "#2": "ai-glasses",
-    "#3": "ali-picks",
-    "#4": "others",
-    "curation-kids-christmas": "kids-christmas",
-    "curation-ai-glasses": "ai-glasses",
-    "curation-ali-picks": "ali-picks",
-    "curation-everyday": "others",
-    "#curation-kids-christmas": "kids-christmas",
-    "#curation-ai-glasses": "ai-glasses",
-    "#curation-ali-picks": "ali-picks",
-    "#curation-everyday": "others"
+  var CATEGORY_ORDER = ["digital-tech", "seasonal-home", "living-food", "beauty-health", "kids-season"];
+  /* 예전 섹션 번호(1~4) → 새 카테고리 뷰 (상품번호 앞자리·옛 앵커 호환용) */
+  var SECTION_VIEW = {
+    "1": "kids-season",
+    "2": "digital-tech",
+    "3": "all",
+    "4": "all"
+  };
+  /* 예전 앵커(#1~#4 · #curation-*)와 예전 카테고리 id 도 새 뷰로 자연스럽게 매핑합니다.
+     #3(알리 가성비 픽)은 전체 뷰 + 알리 플랫폼 필터로 연결합니다. */
+  var LEGACY_HASH = {
+    "1": { view: "kids-season" },
+    "2": { view: "digital-tech" },
+    "3": { view: "all", platform: "aliexpress" },
+    "4": { view: "all" },
+    "curation-kids-christmas": { view: "kids-season" },
+    "curation-ai-glasses": { view: "digital-tech" },
+    "curation-ali-picks": { view: "all", platform: "aliexpress" },
+    "curation-everyday": { view: "all" },
+    "kids-christmas": { view: "kids-season" },
+    "ai-glasses": { view: "digital-tech" },
+    "ali-picks": { view: "all", platform: "aliexpress" },
+    "others": { view: "all" },
+    "daily-deals": { view: "living-food" },
+    "digital-appliances": { view: "digital-tech" },
+    "christmas-decor": { view: "kids-season" }
   };
 
   var main = document.querySelector("main");
@@ -75,22 +74,18 @@
   var platformChips = Array.prototype.slice.call(
     document.querySelectorAll("[data-filter-platform]")
   );
-  var categoryChips = Array.prototype.slice.call(
-    document.querySelectorAll("[data-filter-category]")
-  ).filter(function (chip) {
-    return !chip.hasAttribute("data-theme");
-  });
-  var curationGrids = Array.prototype.slice.call(document.querySelectorAll("[data-grid]"));
-
-  /* 상단 큐레이션 섹션이 따로 그리는 카테고리 — 아래 목록에서는 뺍니다 */
-  var curationCategories = curationGrids.map(function (node) {
-    return node.getAttribute("data-grid");
-  });
-
   var todayGrid = document.getElementById("today-grid");
   var sortButtons = Array.prototype.slice.call(document.querySelectorAll("[data-sort]"));
   var archivedNote = document.getElementById("archived-note");
+  var collectionSection = document.getElementById("collection");
+  var collectionNo = document.getElementById("collection-no");
+  var collectionKicker = document.getElementById("collection-kicker");
+  var collectionTitle = document.getElementById("collection-title");
+  var collectionLead = document.getElementById("collection-lead");
+  var stepsToggle = document.getElementById("steps-toggle");
+  var stepsList = document.getElementById("steps-list");
   var stepsCount = document.querySelector("[data-steps-count]");
+  var tabCounts = Array.prototype.slice.call(document.querySelectorAll("[data-tab-count]"));
   var countAll = document.querySelector("[data-count-all]");
   var TODAY_COUNT = 10;
 
@@ -99,7 +94,6 @@
     byNo: {},
     categories: [],
     platform: "all",
-    category: "all",
     view: "all",
     sort: "latest",
     order: {}
@@ -218,10 +212,6 @@
   function categoryLabel(id) {
     var entry = categoryEntry(id);
     return entry ? entry.label : id || "카테고리";
-  }
-
-  function isCurationCategory(id) {
-    return curationCategories.indexOf(id) !== -1;
   }
 
   function formatDate(value) {
@@ -620,10 +610,40 @@
     setHashSilently(VIEW_HASH[state.view] || "");
   }
 
-  /* ---------- 테마 뷰 ---------- */
+  /* ---------- 카테고리 뷰 (전체 + 5개 상시 카테고리) ---------- */
 
   function scrollTop() {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  function scrollToCollection() {
+    var node = collectionSection || document.getElementById("collection");
+    if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
+  }
+
+  function categoryIndexLabel(id) {
+    var idx = CATEGORY_ORDER.indexOf(id);
+    if (idx === -1) {
+      for (var i = 0; i < state.categories.length; i += 1) {
+        if (state.categories[i].id === id) { idx = i; break; }
+      }
+    }
+    if (idx === -1) return "ALL";
+    return (idx < 9 ? "0" : "") + (idx + 1);
+  }
+
+  function renderCollectionHead() {
+    var isAll = state.view === "all";
+    var entry = isAll ? null : categoryEntry(state.view);
+    var total = activeItems().length;
+    if (collectionNo) collectionNo.textContent = isAll ? "ALL" : categoryIndexLabel(state.view);
+    if (collectionKicker) collectionKicker.textContent = isAll ? "ALL CATEGORIES" : String(state.view).toUpperCase();
+    if (collectionTitle) collectionTitle.textContent = isAll ? "전체 상품" : (entry ? entry.label : categoryLabel(state.view));
+    if (collectionLead) {
+      collectionLead.textContent = isAll
+        ? "5개 카테고리 " + total + "개 상품을 한 번에 봅니다. 상단 탭에서 카테고리별로 좁혀 보세요."
+        : (entry && entry.note ? entry.note : "이 카테고리의 상품을 모았습니다.");
+    }
   }
 
   function setView(view, options) {
@@ -631,13 +651,19 @@
     if (!VIEW_HASH.hasOwnProperty(view)) view = "all";
     state.view = view;
     main.setAttribute("data-view", view);
-    if (view !== "others") hideArchivedNotice();
+    hideArchivedNotice();
 
     tabs.forEach(function (tab) {
       var active = tab.getAttribute("data-theme") === view;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-pressed", active ? "true" : "false");
     });
+
+    if (stepsToggle) stepsToggle.open = false;
+    if (state.items.length) {
+      renderCollection();
+      renderCounts();
+    }
 
     if (options.updateHash !== false) setHashSilently(VIEW_HASH[view] || "");
     if (options.scroll !== false) scrollTop();
@@ -655,6 +681,7 @@
         if (state.view === "all") return;
         event.preventDefault();
         setView("all", { scroll: false, updateHash: false });
+        setHashSilently("#about");
         var about = document.getElementById("about");
         if (about) scrollToNode(about);
       });
@@ -667,14 +694,26 @@
     return String(raw || "").replace(/^#/, "").trim();
   }
 
-  function handleHash() {
-    var raw = normalizeHash(window.location.hash);
+  function setPlatform(value) {
+    state.platform = value;
+    setActive(platformChips, "data-filter-platform", state.platform);
+  }
+
+  function applyLegacyTarget(target) {
+    setPlatform(target.platform || "all");
+    setView(target.view, { updateHash: false, scroll: false });
+    if (state.items.length) renderCounts();
+    scrollToCollection();
+  }
+
+  function routeHash(raw) {
+    raw = normalizeHash(raw);
     if (!raw) {
       setView("all", { updateHash: false, scroll: false });
       return;
     }
 
-    /* 상품 번호 딥링크: #1-2 */
+    /* 상품 번호 딥링크: #4-25 → 해당 상품이 속한 새 카테고리 탭에서 카드 강조 + 모달 */
     if (/^[1-4]-\d+$/.test(raw)) {
       var item = state.byNo[raw];
       if (item) {
@@ -683,16 +722,28 @@
       }
     }
 
-    if (HASH_VIEW[raw]) {
-      var view = HASH_VIEW[raw];
-      setView(view, { updateHash: false, scroll: false });
-      var sectionNo = VIEW_SECTION[view];
-      var node = sectionNo ? document.getElementById(sectionNo) : null;
-      if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
+    /* 새 카테고리 뷰 해시: #digital-tech 등 — 해시로 들어오면 플랫폼 필터는 전체로 초기화 */
+    if (VIEW_HASH.hasOwnProperty(raw) && raw !== "all") {
+      setPlatform("all");
+      setView(raw, { updateHash: false, scroll: false });
+      if (state.items.length) renderCounts();
+      scrollToCollection();
       return;
     }
 
-    if (raw === "about" || raw === "ftc-disclosure") {
+    /* 예전 섹션 앵커(#1~#4 · #curation-*)와 예전 카테고리 id 호환 */
+    if (LEGACY_HASH[raw]) {
+      applyLegacyTarget(LEGACY_HASH[raw]);
+      return;
+    }
+
+    if (raw === "top") {
+      /* 맨 위로 — 현재 보고 있는 카테고리 뷰는 그대로 둡니다 */
+      window.setTimeout(scrollTop, 30);
+      return;
+    }
+
+    if (raw === "about" || raw === "ftc-disclosure" || raw === "today") {
       setView("all", { updateHash: false, scroll: false });
       var target = document.getElementById(raw);
       if (target) window.setTimeout(function () { scrollToNode(target); }, 30);
@@ -700,6 +751,10 @@
     }
 
     setView("all", { updateHash: false, scroll: false });
+  }
+
+  function handleHash() {
+    routeHash(window.location.hash);
   }
 
   /* ---------- 번호·이름 검색 ---------- */
@@ -738,7 +793,7 @@
       }
     }
 
-    /* 번호 질의: 1~4 테마, 1-2 상품 */
+    /* 번호 질의: 1~4 기존 섹션, 1-2 상품 */
     if (/^[1-4]$/.test(query)) {
       return {
         type: "section",
@@ -787,14 +842,14 @@
     }
 
     if (!result.items.length) {
-      findStatus.textContent = "‘" + result.query + "’에 맞는 번호나 상품이 없습니다. 예) 1-2, 01, 에어팟, 레고";
+      findStatus.textContent = "‘" + result.query + "’에 맞는 번호나 상품이 없습니다. 예) 4-25, 에어팟, 레고";
       setHidden(findHits, true);
       return;
     }
 
     if (result.type === "section") {
       findStatus.textContent =
-        "테마 " + result.section + " · 상품 " + result.items.length + "개 (" +
+        "번호 " + result.section + " · 상품 " + result.items.length + "개 (" +
         result.items[0].no + "~" + result.items[result.items.length - 1].no + ")";
     } else if (result.items.length === 1) {
       findStatus.textContent = result.items[0].no + " · " + result.items[0].title;
@@ -832,18 +887,25 @@
 
   function jumpToItem(item, openDetail) {
     if (!item) return;
-    var view = SECTION_VIEW[item.section] || "all";
-    setView(view, { updateHash: false, scroll: false });
     setHidden(findHits, true);
 
-    /* 종료 보관된 기획전 딥링크 — 해당 섹션으로 이동해 종료 안내를 보여줍니다 */
+    /* 종료 보관된 기획전 딥링크 — 전체 목록의 종료 안내를 보여줍니다 */
     if (item.archived) {
-      var sectionNode = document.getElementById(item.section);
+      setView("all", { updateHash: false, scroll: false });
       showArchivedNotice(item);
       setHashSilently("#" + item.no);
-      if (sectionNode) scrollToNode(sectionNode);
+      var noteNode = archivedNote || collectionSection;
+      if (noteNode) window.setTimeout(function () { scrollToNode(noteNode); }, 30);
       return;
     }
+
+    /* 상품이 속한 새 카테고리 뷰로 이동 */
+    var view = VIEW_HASH.hasOwnProperty(item.category) ? item.category : "all";
+    if (state.platform !== "all" && item.platform !== state.platform) {
+      setPlatform("all");
+    }
+    setView(view, { updateHash: false, scroll: false });
+    if (state.items.length) renderCounts();
 
     var node = document.getElementById(item.no);
     if (!node) return;
@@ -858,11 +920,9 @@
   }
 
   function jumpToSection(section) {
-    var view = SECTION_VIEW[section];
-    if (!view) return;
-    setView(view, { updateHash: false, scroll: false });
-    var node = document.getElementById(section);
-    if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
+    var target = LEGACY_HASH[String(section)];
+    if (!target) return;
+    applyLegacyTarget(target);
     setHashSilently("#" + section);
   }
 
@@ -907,42 +967,37 @@
       });
     });
 
+    /* 푸터 카테고리 바로가기 — 같은 해시여도 다시 그 뷰로 이동 */
     Array.prototype.slice.call(document.querySelectorAll('.footer__nav a[href^="#"]')).forEach(function (link) {
       link.addEventListener("click", function (event) {
         var value = normalizeHash(link.getAttribute("href"));
-        if (!SECTION_VIEW[value]) return;
-        event.preventDefault();
-        jumpToSection(value);
+        if (VIEW_HASH.hasOwnProperty(value) && value !== "all") {
+          event.preventDefault();
+          routeHash(value);
+          setHashSilently(VIEW_HASH[value]);
+        } else if (LEGACY_HASH[value]) {
+          event.preventDefault();
+          routeHash(value);
+          setHashSilently("#" + value);
+        }
       });
     });
   }
 
   /* ---------- 필터 · 정렬 ---------- */
 
-  function matches(item, key, value) {
-    if (value === "all") return true;
-    if (key === "platform") return item.platform === value;
-    return item.category === value;
+  function matchesPlatform(item) {
+    return state.platform === "all" || item.platform === state.platform;
   }
 
-  function mainItems() {
-    return state.items.filter(function (item) {
-      return isActive(item) && !isCurationCategory(item.category);
+  function activeInView(view) {
+    return activeItems().filter(function (item) {
+      return view === "all" || item.category === view;
     });
   }
 
   function visibleItems() {
-    return mainItems().filter(function (item) {
-      return matches(item, "platform", state.platform) && matches(item, "category", state.category);
-    });
-  }
-
-  function scopeFor(key) {
-    return mainItems().filter(function (item) {
-      return key === "platform"
-        ? matches(item, "category", state.category)
-        : matches(item, "platform", state.platform);
-    });
+    return activeInView(state.view).filter(matchesPlatform);
   }
 
   function setActive(chips, attribute, value) {
@@ -954,13 +1009,14 @@
   }
 
   function renderCounts() {
-    var platformScope = scopeFor("platform");
+    /* 플랫폼 칩 카운트 — 현재 카테고리 뷰 안에서 플랫폼별로 집계 */
+    var scope = activeInView(state.view);
     platformChips.forEach(function (chip) {
       var value = chip.getAttribute("data-filter-platform");
       var count =
         value === "all"
-          ? platformScope.length
-          : platformScope.filter(function (item) {
+          ? scope.length
+          : scope.filter(function (item) {
               return item.platform === value;
             }).length;
       var badge = chip.querySelector('[data-count-platform="' + value + '"]');
@@ -968,58 +1024,77 @@
       if (value !== "all") chip.disabled = count === 0 && state.platform !== value;
     });
 
-    var categoryScope = scopeFor("category");
-    categoryChips.forEach(function (chip) {
-      var value = chip.getAttribute("data-filter-category");
-      var count =
-        value === "all"
-          ? categoryScope.length
-          : categoryScope.filter(function (item) {
-              return item.category === value;
-            }).length;
-      var badge = chip.querySelector('[data-count-category="' + value + '"]');
-      if (badge) badge.textContent = String(count);
-      if (value !== "all") chip.disabled = count === 0 && state.category !== value;
+    /* 상단 탭 카운트 — 플랫폼 필터와 무관한 카테고리별 활성 상품 수 (합 = 전체 46) */
+    var total = activeItems().length;
+    if (countAll) countAll.textContent = String(total);
+    tabCounts.forEach(function (el) {
+      var id = el.getAttribute("data-tab-count");
+      var count = activeItems().filter(function (item) { return item.category === id; }).length;
+      el.textContent = String(count);
     });
   }
 
-  function renderOthers() {
+  function byNoOrder(a, b) {
+    var sa = String(a.no || "").split("-");
+    var sb = String(b.no || "").split("-");
+    var diff = Number(sa[0]) - Number(sb[0]);
+    if (diff !== 0) return diff;
+    return Number(sa[1]) - Number(sb[1]);
+  }
+
+  /* 번호로 바로 찾기 — 현재 뷰(전체 또는 카테고리)의 상품을 번호 순으로 자동 생성 */
+  function renderSteps() {
+    if (!stepsList) return;
+    var list = activeInView(state.view).slice().sort(byNoOrder);
+    stepsList.textContent = "";
+    var fragment = document.createDocumentFragment();
+    list.forEach(function (item) {
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "#" + item.no;
+      var no = document.createElement("b");
+      no.textContent = item.no;
+      var title = document.createElement("span");
+      title.textContent = item.title || "";
+      link.appendChild(no);
+      link.appendChild(title);
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        jumpToItem(item, true);
+      });
+      li.appendChild(link);
+      fragment.appendChild(li);
+    });
+    stepsList.appendChild(fragment);
+    if (stepsCount) stepsCount.textContent = list.length + "개";
+  }
+
+  function renderCollection() {
     if (!grid) return;
-    var items = visibleItems();
+    renderCollectionHead();
+
+    var list = visibleItems();
     var fragment = document.createDocumentFragment();
     grid.textContent = "";
-    sortItems(items).forEach(function (item) {
+    sortItems(list).forEach(function (item) {
       fragment.appendChild(buildCard(item));
     });
     grid.appendChild(fragment);
 
-    if (emptyState) emptyState.hidden = items.length > 0;
+    if (emptyState) emptyState.hidden = !(state.items.length > 0 && list.length === 0);
 
     var parts = [];
-    if (state.category !== "all") parts.push(categoryLabel(state.category));
+    if (state.view !== "all") parts.push(categoryLabel(state.view));
     if (state.platform !== "all") parts.push(platformLabel(state.platform));
-    if (statusLine) statusLine.textContent = parts.concat([items.length + "개"]).join(" · ");
+    if (statusLine) statusLine.textContent = parts.concat([list.length + "개"]).join(" · ");
+
+    renderSteps();
   }
 
-  function renderCuration() {
-    curationGrids.forEach(function (node) {
-      var key = node.getAttribute("data-grid");
-      var fragment = document.createDocumentFragment();
-      node.textContent = "";
-      var list = activeItems().filter(function (item) {
-        return item.category === key;
-      });
-      sortItems(list).forEach(function (item) {
-        fragment.appendChild(buildCard(item));
-      });
-      node.appendChild(fragment);
-    });
-  }
-
-  /* 오늘의 추천 픽 — 정렬 상태를 그대로 따르는 상단 미리보기 그리드 */
+  /* 오늘의 추천 픽 — 정렬·플랫폼 필터 상태를 그대로 따르는 상단 미리보기 그리드 */
   function renderToday() {
     if (!todayGrid) return;
-    var list = sortItems(activeItems()).slice(0, TODAY_COUNT);
+    var list = sortItems(activeItems().filter(matchesPlatform)).slice(0, TODAY_COUNT);
     var fragment = document.createDocumentFragment();
     todayGrid.textContent = "";
     list.forEach(function (item) {
@@ -1030,23 +1105,13 @@
 
   function renderAll() {
     renderToday();
-    renderCuration();
-    renderOthers();
+    renderCollection();
   }
 
   function renderTotals() {
     var total = activeItems().length;
     if (totalCount) totalCount.textContent = String(total);
     if (countAll) countAll.textContent = String(total);
-    if (stepsCount) {
-      var seqs = activeItems()
-        .filter(function (item) { return item.section === "4"; })
-        .map(function (item) { return Number(String(item.no || "").split("-")[1]); })
-        .filter(function (n) { return isFinite(n); });
-      if (seqs.length) {
-        stepsCount.textContent = "4-" + Math.min.apply(null, seqs) + " ~ 4-" + Math.max.apply(null, seqs);
-      }
-    }
   }
 
   function setSort(mode) {
@@ -1072,20 +1137,9 @@
     platformChips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         if (chip.disabled) return;
-        state.platform = chip.getAttribute("data-filter-platform");
-        setActive(platformChips, "data-filter-platform", state.platform);
-        renderCounts();
-        renderOthers();
-      });
-    });
-
-    categoryChips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        if (chip.disabled) return;
-        state.category = chip.getAttribute("data-filter-category");
-        setActive(categoryChips, "data-filter-category", state.category);
-        renderCounts();
-        renderOthers();
+        setPlatform(chip.getAttribute("data-filter-platform"));
+        if (state.items.length) renderCounts();
+        renderAll();
       });
     });
   }

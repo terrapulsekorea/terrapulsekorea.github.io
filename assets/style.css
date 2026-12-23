@@ -1675,16 +1675,37 @@ dd {
   letter-spacing: 0;
 }
 
-/* ---------- 테마 뷰 전환 (전체 / #1~#4) ---------- */
+/* ---------- 카테고리 뷰 전환 (전체 / 5개 상시 카테고리) ---------- */
 
-main[data-view="kids-christmas"] [data-view-section]:not([data-view-section="kids-christmas"]),
-main[data-view="ai-glasses"] [data-view-section]:not([data-view-section="ai-glasses"]),
-main[data-view="ali-picks"] [data-view-section]:not([data-view-section="ali-picks"]),
-main[data-view="others"] [data-view-section]:not([data-view-section="others"]) {
+main[data-view="digital-tech"] [data-view-section]:not([data-view-section="collection"]),
+main[data-view="seasonal-home"] [data-view-section]:not([data-view-section="collection"]),
+main[data-view="living-food"] [data-view-section]:not([data-view-section="collection"]),
+main[data-view="beauty-health"] [data-view-section]:not([data-view-section="collection"]),
+main[data-view="kids-season"] [data-view-section]:not([data-view-section="collection"]) {
   display: none;
 }
 
 /* ---------- 반응형 ---------- */
+
+@media (max-width: 899px) {
+  .theme-tab {
+    padding-inline: 9px;
+    font-size: 11.5px;
+  }
+
+  .theme-tab__long {
+    display: none;
+  }
+
+  .theme-tab__short {
+    display: inline;
+  }
+
+  .theme-tab.is-active::after {
+    left: 9px;
+    right: 9px;
+  }
+}
 
 @media (max-width: 719px) {
   :root {

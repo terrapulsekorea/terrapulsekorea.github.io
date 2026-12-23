@@ -6,7 +6,7 @@
  *  1) 최상단 제휴(광고) 고지가 확정적 문구로 들어가 있는지 ("받을 수 있음" 같은 불확실 표현 금지)
  *  2) 제휴 링크가 target="_blank" rel="sponsored nofollow noopener" 로 렌더링되는지
  *  3) data/affiliates.json 의 만료(expired) / 만료 임박(expiring) 항목
- *  4) 스타터 카테고리(생필품 특가 / 디지털·가전)가 데이터와 index.html 필터에 모두 있는지
+ *  4) 5개 상시 카테고리(디지털·테크 / 계절·홈가전 / 생활·주방·식품 / 뷰티·건강 / 키즈·시즌)가 데이터·index.html 탭에 모두 있는지
  *  5) 짧은 번호 체계(#1~#4 섹션 · 1-1~ 상품번호)와 번호/이름 검색창이 페이지에 있는지
  *  6) 제휴 고지가 상단 1회 + 푸터에만 있고, 섹션에는 확인 기준일만 적혔는지
  *  7) 카드·모달 CTA 문구에 판매처와 가격이 들어 있는지
@@ -53,8 +53,14 @@ const PLATFORM_DISCLOSURES = {
   aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
   coupang: "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 };
-/** 스타터 카테고리 — index.html 필터와 meta.categories 에 모두 있어야 함 */
-const REQUIRED_CATEGORIES = ["생필품 특가", "디지털·가전"];
+/** 5개 상시 카테고리 (2026-12-23 재편) — meta.categories 와 index.html 탭에 모두 있어야 함 */
+const REQUIRED_CATEGORIES = [
+  { id: "digital-tech", label: "디지털·테크" },
+  { id: "seasonal-home", label: "계절·홈가전" },
+  { id: "living-food", label: "생활·주방·식품" },
+  { id: "beauty-health", label: "뷰티·건강" },
+  { id: "kids-season", label: "키즈·시즌" },
+];
 const EXPIRY_WARN_DAYS = Number(process.env.CHECK_EXPIRY_DAYS || 7);
 /** 짧은 번호 체계 — 섹션 4개(#1~#4)와 상품번호 1-1~ */
 const REQUIRED_SECTIONS = ["1", "2", "3", "4"];
@@ -303,9 +309,9 @@ if (!categories.length) {
     }
   });
 
-  for (const label of REQUIRED_CATEGORIES) {
-    if (!categories.some((c) => c && c.label === label)) {
-      error("카테고리", `스타터 카테고리 "${label}" 가 meta.categories 에 없습니다.`);
+  for (const spec of REQUIRED_CATEGORIES) {
+    if (!categories.some((c) => c && c.id === spec.id && c.label === spec.label)) {
+      error("카테고리", `상시 카테고리 "${spec.label}"(${spec.id})가 meta.categories 에 없습니다.`);
     }
   }
 
@@ -317,6 +323,9 @@ if (!categories.length) {
     if (!category?.id) continue;
     if (!html.includes(`data-filter-category="${category.id}"`)) {
       error("카테고리", `index.html 에 카테고리 필터 버튼이 없습니다: ${category.id} (${category.label})`);
+    }
+    if (!html.includes(`data-theme="${category.id}"`)) {
+      error("카테고리", `index.html 에 카테고리 탭이 없습니다: ${category.id} (${category.label})`);
     }
   }
   const chipsUsePlatformAxis = /data-filter-platform="all"/.test(html);
@@ -431,13 +440,20 @@ if (items.length) {
     `만료 ${expiredCount}건, 만료 임박(${EXPIRY_WARN_DAYS}일 이내) ${expiringCount}건.`
   );
 
-  /* 각 카테고리에 항목이 있는지 (필터 버튼이 비어 보이지 않도록) */
+  /* 각 카테고리에 활성 항목이 있는지 (탭이 비어 보이지 않도록) + 카테고리별 건수 요약 */
+  const activeCounts = [];
+  let activeTotal = 0;
   for (const category of categories) {
     if (!category?.id) continue;
-    const count = items.filter((item) => item && item.category === category.id).length;
+    const count = items.filter((item) => item && !item.archived && item.category === category.id).length;
+    activeCounts.push(`${category.label}(${category.id}) ${count}`);
+    activeTotal += count;
     if (count === 0) {
-      warn("카테고리", `"${category.label}" (${category.id}) 카테고리에 항목이 없습니다.`);
+      warn("카테고리", `"${category.label}" (${category.id}) 카테고리에 활성 항목이 없습니다.`);
     }
+  }
+  if (activeCounts.length) {
+    pass("카테고리", `활성 ${activeTotal}건 카테고리 분포 — ${activeCounts.join(" / ")}`);
   }
 }
 
@@ -462,11 +478,16 @@ if (anchorErrors === 0) {
   pass("번호 체계", "섹션 앵커 #1~#4 와 예전 앵커(호환)가 모두 있습니다.");
 }
 
-const SECTION_CATEGORIES = {
-  1: ["kids-christmas"],
-  2: ["ai-glasses"],
-  3: ["ali-picks"],
-  4: ["daily-deals", "digital-appliances", "christmas-decor"],
+/* 번호 앞자리(1~4)는 기존 테마 번호를 고정한 호환용 그룹입니다(2026-12-23 카테고리 재편 이후에도 번호는 변경하지 않음).
+   - 1: 크리스마스 아이 선물 → 키즈·시즌 고정 (쿠팡)
+   - 2: AI 안경 → 디지털·테크 고정 (쿠팡)
+   - 3: 알리 가성비 픽 → 알리익스프레스 상품 전용 (카테고리는 5개 중 어느 것이든 가능)
+   - 4: 그 외 실속 픽 → 쿠팡·토스 신규 상품 (카테고리는 5개 중 어느 것이든 가능) */
+const SECTION_RULES = {
+  1: { categories: ["kids-season"], platforms: ["coupang", "toss"] },
+  2: { categories: ["digital-tech"], platforms: ["coupang", "toss"] },
+  3: { platforms: ["aliexpress"] },
+  4: { platforms: ["coupang", "toss"] },
 };
 const sectionSeq = { 1: [], 2: [], 3: [], 4: [] };
 const seenNos = new Set();
@@ -490,10 +511,16 @@ items.forEach((item, i) => {
   const seq = Number(no.split("-")[1]);
   sectionSeq[section].push(seq);
 
-  const allowed = SECTION_CATEGORIES[section] || [];
-  if (!allowed.includes(item.category)) {
-    numberErrors += 1;
-    error(where, `#${section} 섹션에 ${item.category} 카테고리를 넣을 수 없습니다.`);
+  const rule = SECTION_RULES[section];
+  if (rule) {
+    if (rule.categories && !rule.categories.includes(item.category)) {
+      numberErrors += 1;
+      error(where, `#${section} 섹션에는 ${rule.categories.join("/")} 카테고리만 넣을 수 있습니다. (현재: ${item.category})`);
+    }
+    if (rule.platforms && !rule.platforms.includes(item.platform)) {
+      numberErrors += 1;
+      error(where, `#${section} 섹션에는 ${rule.platforms.join("/")} 플랫폼만 넣을 수 있습니다. (현재: ${item.platform})`);
+    }
   }
   if (item.section !== String(section)) {
     numberErrors += 1;
@@ -516,7 +543,7 @@ for (const n of REQUIRED_SECTIONS.map(Number)) {
 }
 
 if (numberErrors === 0) {
-  pass("번호 체계", `상품번호 ${seenNos.size}개가 #1~#4 섹션에 1부터 연속으로 붙어 있습니다.`);
+  pass("번호 체계", `상품번호 ${seenNos.size}개가 기존 #1~#4 섹션 번호 규칙(1~4 연속·플랫폼/고정 카테고리)에 맞게 붙어 있습니다.`);
 }
 
 const appSource = existsSync(appJsPath) ? readFileSync(appJsPath, "utf8") : "";

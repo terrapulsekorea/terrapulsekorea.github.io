@@ -17,7 +17,7 @@
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css?v=20261223v1" />
+<link rel="stylesheet" href="assets/style.css?v=20261223v2" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNBG86R2Y6"></script>
 <script>
@@ -59,14 +59,15 @@
   </div>
 </header>
 
-<nav class="theme-tabs" aria-label="테마 전환과 정렬">
+<nav class="theme-tabs" aria-label="카테고리 전환과 정렬">
   <div class="theme-tabs__bar wrap">
-    <div class="theme-tabs__inner" role="group" aria-label="테마 전환">
+    <div class="theme-tabs__inner" role="group" aria-label="카테고리 전환">
       <button type="button" class="theme-tab is-active" data-theme="all" data-filter-category="all" aria-pressed="true">전체 <b class="theme-tab__count" data-count-all>46</b></button>
-      <button type="button" class="theme-tab" data-theme="kids-christmas" data-filter-category="kids-christmas" aria-pressed="false"><b class="theme-tab__no">1</b><span class="theme-tab__long">크리스마스 아이 선물</span><span class="theme-tab__short">아이 선물</span></button>
-      <button type="button" class="theme-tab" data-theme="ai-glasses" data-filter-category="ai-glasses" aria-pressed="false"><b class="theme-tab__no">2</b><span class="theme-tab__long">AI 안경</span><span class="theme-tab__short">AI 안경</span></button>
-      <button type="button" class="theme-tab" data-theme="ali-picks" data-filter-category="ali-picks" aria-pressed="false"><b class="theme-tab__no">3</b><span class="theme-tab__long">알리 가성비 픽</span><span class="theme-tab__short">알리 픽</span></button>
-      <button type="button" class="theme-tab" data-theme="others" aria-pressed="false"><b class="theme-tab__no">4</b><span class="theme-tab__long">그 외 실속 픽</span><span class="theme-tab__short">실속 픽</span></button>
+      <button type="button" class="theme-tab" data-theme="digital-tech" data-filter-category="digital-tech" aria-pressed="false"><span class="theme-tab__long">디지털·테크</span><span class="theme-tab__short">디지털</span> <b class="theme-tab__count" data-tab-count="digital-tech">17</b></button>
+      <button type="button" class="theme-tab" data-theme="seasonal-home" data-filter-category="seasonal-home" aria-pressed="false"><span class="theme-tab__long">계절·홈가전</span><span class="theme-tab__short">홈가전</span> <b class="theme-tab__count" data-tab-count="seasonal-home">8</b></button>
+      <button type="button" class="theme-tab" data-theme="living-food" data-filter-category="living-food" aria-pressed="false"><span class="theme-tab__long">생활·주방·식품</span><span class="theme-tab__short">생활</span> <b class="theme-tab__count" data-tab-count="living-food">10</b></button>
+      <button type="button" class="theme-tab" data-theme="beauty-health" data-filter-category="beauty-health" aria-pressed="false"><span class="theme-tab__long">뷰티·건강</span><span class="theme-tab__short">뷰티</span> <b class="theme-tab__count" data-tab-count="beauty-health">4</b></button>
+      <button type="button" class="theme-tab" data-theme="kids-season" data-filter-category="kids-season" aria-pressed="false"><span class="theme-tab__long">키즈·시즌</span><span class="theme-tab__short">키즈</span> <b class="theme-tab__count" data-tab-count="kids-season">7</b></button>
     </div>
     <div class="sort" role="group" aria-label="상품 정렬">
       <span class="sort__label">정렬</span>
@@ -97,7 +98,7 @@
       </div>
       <ul class="hero__stats">
         <li><strong id="total-count">46</strong><span>상품</span></li>
-        <li><strong>4</strong><span>테마</span></li>
+        <li><strong>5</strong><span>카테고리</span></li>
         <li><strong id="updated-at" datetime="2026-12-23">2026. 12. 23</strong><span>가격 확인</span></li>
       </ul>
     </div>
@@ -120,141 +121,46 @@
     </div>
   </section>
 
+  <!-- 기존 섹션 앵커(#1~#4) · 예전 앵커(#curation-*) 호환용 — 해시는 app.js 가 새 카테고리 뷰로 매핑합니다. -->
+  <span class="anchor-alias" id="1" aria-hidden="true"></span>
+  <span class="anchor-alias" id="2" aria-hidden="true"></span>
+  <span class="anchor-alias" id="3" aria-hidden="true"></span>
+  <span class="anchor-alias" id="4" aria-hidden="true"></span>
   <span class="anchor-alias" id="curation-kids-christmas" aria-hidden="true"></span>
-  <section class="showcase" id="1" data-view-section="kids-christmas" aria-labelledby="title-kids">
-    <div class="wrap">
-      <header class="showcase__head">
-        <p class="showcase__index"><span class="showcase__no">#1</span>KIDS</p>
-        <h2 class="showcase__title" id="title-kids">크리스마스 아이 선물</h2>
-      </header>
-
-      <ol class="steps" aria-label="상품 바로가기">
-        <li><a href="#1-1"><b>1-1</b><span>레고 듀플로 디럭스 85피스</span><em>56,680원</em></a></li>
-        <li><a href="#1-2"><b>1-2</b><span>캐치티니핑 마이스마트폰</span><em>23,690원</em></a></li>
-        <li><a href="#1-3"><b>1-3</b><span>도블 포켓몬</span><em>19,640원</em></a></li>
-        <li><a href="#1-4"><b>1-4</b><span>레고 마인크래프트 21274</span><em>22,400원</em></a></li>
-      </ol>
-
-      <div class="grid" data-grid="kids-christmas"></div>
-
-      <p class="showcase__note">가격·배송은 2026.12.15 확인 기준입니다.</p>
-    </div>
-  </section>
-
   <span class="anchor-alias" id="curation-ai-glasses" aria-hidden="true"></span>
-  <section class="showcase" id="2" data-view-section="ai-glasses" aria-labelledby="title-glasses">
-    <div class="wrap">
-      <header class="showcase__head">
-        <p class="showcase__index"><span class="showcase__no">#2</span>AI GLASSES</p>
-        <h2 class="showcase__title" id="title-glasses">AI 안경</h2>
-        <p class="showcase__lead">세 제품 모두 도수 렌즈는 기본 구성이 아닙니다.</p>
-      </header>
-
-      <ol class="steps" aria-label="상품 바로가기">
-        <li><a href="#2-1"><b>2-1</b><span>로키드 AI 글래스 스타일</span><em>569,050원</em></a></li>
-        <li><a href="#2-2"><b>2-2</b><span>레이밴 메타 젠 2 스카일러</span><em>636,870원</em></a></li>
-        <li><a href="#2-3"><b>2-3</b><span>엑스리얼 원 프로</span><em>848,000원</em></a></li>
-      </ol>
-
-      <div class="grid" data-grid="ai-glasses"></div>
-
-      <p class="showcase__note">가격·배송은 2026.12.15 확인 기준입니다.</p>
-    </div>
-  </section>
-
   <span class="anchor-alias" id="curation-ali-picks" aria-hidden="true"></span>
-  <section class="showcase" id="3" data-view-section="ali-picks" aria-labelledby="title-ali">
-    <div class="wrap">
-      <header class="showcase__head">
-        <p class="showcase__index"><span class="showcase__no">#3</span>ALI PICKS</p>
-        <h2 class="showcase__title" id="title-ali">알리 가성비 픽</h2>
-        <p class="showcase__lead">USD 판매가 기준이며, 원화 결제액은 환율·배송 옵션에 따라 달라집니다.</p>
-      </header>
-
-      <ol class="steps" aria-label="상품 바로가기">
-        <li><a href="#3-1"><b>3-1~3-3</b><span>벨크로 타이 · 니퍼 · 차량 충전기</span><em>US$1.09</em></a></li>
-        <li><a href="#3-4"><b>3-4</b><span>타입C 무선 핀 마이크</span><em>US$2.97</em></a></li>
-        <li><a href="#3-5"><b>3-5</b><span>R09 스마트 링</span><em>US$20.71</em></a></li>
-        <li><a href="#3-6"><b>3-6</b><span>21-Zone USB 발열조끼</span><em>US$12.21</em></a></li>
-        <li><a href="#3-7"><b>3-7</b><span>전기 온열 패드 블랭킷</span><em>US$8.36</em></a></li>
-        <li><a href="#3-8"><b>3-8</b><span>ARTMU Qi2 차량용 충전거치대</span><em>US$14.88</em></a></li>
-        <li><a href="#3-9"><b>3-9</b><span>Baseus Bowie MC2 AIR</span><em>US$33.49</em></a></li>
-        <li><a href="#3-10"><b>3-10</b><span>HOMEFISH 모니터 라이트 바</span><em>US$6.44</em></a></li>
-        <li><a href="#3-11"><b>3-11</b><span>UGREEN 160W GaN 멀티 충전기</span><em>US$44.99</em></a></li>
-        <li><a href="#3-12"><b>3-12</b><span>Vention 10000mAh 미니 보조배터리</span><em>US$31.85</em></a></li>
-        <li><a href="#3-13"><b>3-13</b><span>UGREEN 10-in-1 USB-C 허브</span><em>US$34.77</em></a></li>
-        <li><a href="#3-14"><b>3-14</b><span>Mornwell D52 구강세정기</span><em>US$12.16</em></a></li>
-      </ol>
-
-      <div class="grid" data-grid="ali-picks"></div>
-
-      <p class="showcase__note">가격·평점·판매량은 2026.12.22 확인 기준입니다.</p>
-    </div>
-  </section>
-
   <span class="anchor-alias" id="curation-everyday" aria-hidden="true"></span>
-  <section class="showcase" id="4" data-view-section="others" aria-labelledby="title-everyday">
+
+  <!-- 카테고리별 상품 — 상단 탭(5개 상시 카테고리)과 정렬·플랫폼 필터가 모두 이 그리드에 적용됩니다.
+       번호 바로가기(steps)는 data/affiliates.json 을 읽어 app.js 가 자동으로 그립니다. -->
+  <section class="showcase" id="collection" data-view-section="collection" aria-labelledby="collection-title">
     <div class="wrap">
       <header class="showcase__head showcase__head--row">
         <div class="showcase__headtext">
-          <p class="showcase__index"><span class="showcase__no">#4</span>EVERYDAY</p>
-          <h2 class="showcase__title" id="title-everyday">그 외 실속 픽</h2>
-          <p class="showcase__lead">토스쇼핑은 앱·모바일에서 실시간 가격을 확인합니다.</p>
+          <p class="showcase__index"><span class="showcase__no" id="collection-no">ALL</span><span id="collection-kicker">ALL CATEGORIES</span></p>
+          <h2 class="showcase__title" id="collection-title">전체 상품</h2>
+          <p class="showcase__lead" id="collection-lead">5개 카테고리 46개 상품을 한 번에 봅니다. 상단 탭에서 카테고리별로 좁혀 보세요.</p>
         </div>
       </header>
 
       <p class="archived-note" id="archived-note" role="status" hidden></p>
 
-      <!-- 바로가기 목록은 기본 접힘. 자동 발굴 루틴은 아래 steps 목록 끝에 li 를 추가하면 됩니다. -->
-      <details class="steps-toggle">
+      <details class="steps-toggle" id="steps-toggle">
         <summary class="steps-toggle__summary">번호로 바로 찾기 <span class="steps-toggle__count" data-steps-count></span></summary>
-        <ol class="steps" aria-label="상품 바로가기">
-        <li><a href="#4-1"><b>4-1~4-3</b><span>펩시 60캔 · 선착순 특가 · 뷰티 특가</span><em>토스에서</em></a></li>
-        <li><a href="#4-4"><b>4-4</b><span>에어팟 프로 3 USB-C</span><em>284,910원</em></a></li>
-        <li><a href="#4-5"><b>4-5</b><span>휘슬러 세라믹 팬 세트 2종</span><em>41,900원</em></a></li>
-        <li><a href="#4-7"><b>4-7</b><span>수뜰리에 고체 탈취제 310g 2개</span><em>토스에서</em></a></li>
-        <li><a href="#4-8"><b>4-8</b><span>이플린 도자기인형 5종 세트</span><em>15,820원</em></a></li>
-        <li><a href="#4-9"><b>4-9</b><span>150cm 트리 풀세트</span><em>18,330원</em></a></li>
-        <li><a href="#4-10"><b>4-10</b><span>코코도르 블랙체리 디퓨저 200ml 2개</span><em>10,590원</em></a></li>
-        <li><a href="#4-11"><b>4-11</b><span>스웰데이 팝업 미용티슈 210매 12개</span><em>9,950원</em></a></li>
-        <li><a href="#4-12"><b>4-12</b><span>숨 시그니처 물티슈 70매 10팩</span><em>토스에서</em></a></li>
-        <li><a href="#4-13"><b>4-13</b><span>아망떼 장모 극세사 침대패드</span><em>17,510원</em></a></li>
-        <li><a href="#4-14"><b>4-14</b><span>쉬슬러 초고농축 캡슐세제 100개입 2개</span><em>14,360원</em></a></li>
-        <li><a href="#4-15"><b>4-15</b><span>삼육김 들기름 광천김 도시락김 4g 32봉</span><em>토스에서</em></a></li>
-        <li><a href="#4-16"><b>4-16</b><span>브리츠 BZ-SP300X PC 사운드바</span><em>24,910원</em></a></li>
-        <li><a href="#4-17"><b>4-17</b><span>한일의료기 탄소열선 전기요 M</span><em>27,900원</em></a></li>
-        <li><a href="#4-18"><b>4-18</b><span>휴스톰 이오닉 플라즈마 BLDC 드라이기</span><em>토스에서</em></a></li>
-        <li><a href="#4-19"><b>4-19</b><span>시프이컴 PTC 미니 온풍기</span><em>15,300원</em></a></li>
-        <li><a href="#4-20"><b>4-20</b><span>에어보나 초음파 가습기 4L</span><em>22,940원</em></a></li>
-        <li><a href="#4-21"><b>4-21</b><span>EMS 스마트 발 마사지기</span><em>토스에서</em></a></li>
-        <li><a href="#4-22"><b>4-22</b><span>QCY T31 멜로버즈 네오 이어폰</span><em>25,110원</em></a></li>
-        <li><a href="#4-23"><b>4-23</b><span>샤오미 스마트 미밴드 10 Pro</span><em>85,120원</em></a></li>
-        <li><a href="#4-24"><b>4-24</b><span>VANKYO Leisure 200 미니빔</span><em>68,310원</em></a></li>
-        <li><a href="#4-25"><b>4-25</b><span>히트키퍼 20m 신소재 문풍지</span><em>19,900원</em></a></li>
-        <li><a href="#4-26"><b>4-26</b><span>소하임 10cm 램스울 매트리스 토퍼</span><em>토스에서</em></a></li>
-        </ol>
+        <ol class="steps" id="steps-list" aria-label="상품 바로가기"></ol>
       </details>
 
       <div class="filters" role="group" aria-label="상품 필터">
         <div class="filters__row">
           <span class="filters__label" id="platform-filter-label">플랫폼</span>
           <div class="chips" role="group" aria-labelledby="platform-filter-label">
-            <button type="button" class="chip is-active" data-filter-platform="all" aria-pressed="true">전체 <span class="chip__count" data-count-platform="all">0</span></button>
-            <button type="button" class="chip" data-filter-platform="toss" aria-pressed="false">토스 <span class="chip__count" data-count-platform="toss">0</span></button>
-            <button type="button" class="chip" data-filter-platform="coupang" aria-pressed="false">쿠팡 <span class="chip__count" data-count-platform="coupang">0</span></button>
-            <button type="button" class="chip" data-filter-platform="aliexpress" aria-pressed="false">알리 <span class="chip__count" data-count-platform="aliexpress">0</span></button>
+            <button type="button" class="chip is-active" data-filter-platform="all" aria-pressed="true">전체 <span class="chip__count" data-count-platform="all">46</span></button>
+            <button type="button" class="chip" data-filter-platform="toss" aria-pressed="false">토스 <span class="chip__count" data-count-platform="toss">9</span></button>
+            <button type="button" class="chip" data-filter-platform="coupang" aria-pressed="false">쿠팡 <span class="chip__count" data-count-platform="coupang">23</span></button>
+            <button type="button" class="chip" data-filter-platform="aliexpress" aria-pressed="false">알리 <span class="chip__count" data-count-platform="aliexpress">14</span></button>
           </div>
         </div>
-        <div class="filters__row">
-          <span class="filters__label" id="category-filter-label">카테고리</span>
-          <div class="chips" role="group" aria-labelledby="category-filter-label">
-            <button type="button" class="chip is-active" data-filter-category="all" aria-pressed="true">전체 <span class="chip__count" data-count-category="all">0</span></button>
-            <button type="button" class="chip" data-filter-category="daily-deals" aria-pressed="false">생필품 특가 <span class="chip__count" data-count-category="daily-deals">0</span></button>
-            <button type="button" class="chip" data-filter-category="digital-appliances" aria-pressed="false">디지털·가전 <span class="chip__count" data-count-category="digital-appliances">0</span></button>
-            <button type="button" class="chip" data-filter-category="christmas-decor" aria-pressed="false">크리스마스 홈데코 <span class="chip__count" data-count-category="christmas-decor">0</span></button>
-          </div>
-        </div>
-        <p class="filters__note" id="result-status" aria-live="polite">전체 4개</p>
+        <p class="filters__note" id="result-status" aria-live="polite">전체 46개</p>
       </div>
 
       <div class="grid" id="card-grid"></div>
@@ -289,11 +195,12 @@
         <p>할인·리뷰 비교 실속 큐레이션 46</p>
       </div>
     </div>
-    <nav class="footer__nav" aria-label="테마 바로가기">
-      <a href="#1">#1 아이 선물</a>
-      <a href="#2">#2 AI 안경</a>
-      <a href="#3">#3 알리</a>
-      <a href="#4">#4 실속</a>
+    <nav class="footer__nav" aria-label="카테고리 바로가기">
+      <a href="#digital-tech">디지털·테크</a>
+      <a href="#seasonal-home">계절·홈가전</a>
+      <a href="#living-food">생활·주방·식품</a>
+      <a href="#beauty-health">뷰티·건강</a>
+      <a href="#kids-season">키즈·시즌</a>
     </nav>
     <nav class="footer__nav" aria-label="사이트 안내">
       <a href="about.html">소개</a>
@@ -390,6 +297,6 @@
   <div class="wrap notice"><strong>상품 목록을 보려면 자바스크립트를 켜 주세요.</strong></div>
 </noscript>
 
-<script src="assets/app.js?v=20261223v1" defer></script>
+<script src="assets/app.js?v=20261223v2" defer></script>
 </body>
 </html>
