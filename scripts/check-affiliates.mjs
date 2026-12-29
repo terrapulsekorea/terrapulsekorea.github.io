@@ -23,9 +23,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX_PATH = path.join(ROOT, "index.html");
 const DATA_PATH = path.join(ROOT, "data", "affiliates.json");
 
-/** 금융위원회·공정위 가이드에 맞춘 확정적 제휴 고지 문구 */
+/** 공정위 가이드·쿠팡 파트너스 최종승인 권장 문구에 맞춘 확정적 제휴 고지 문장 (2026-12-29)
+ *  페이지 최상단 배너에서는 오른쪽 문장을 그대로 첫 문장으로 쓰고, 아래에 토스·알리 제휴 고지를 이어 붙입니다. */
 const REQUIRED_DISCLOSURE =
-  "이 페이지의 제휴 링크를 통해 구매가 이루어지면 토스쇼핑 쉐어링크, 쿠팡 파트너스 또는 알리익스프레스 어필리에이트 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.";
+  "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
 
 /** 불확실한 표현 — 고지 문구로는 사용할 수 없음 */
 const UNCERTAIN_PATTERNS = [
@@ -51,7 +52,7 @@ const VALID_PLATFORMS = ["toss", "aliexpress", "coupang"];
 const PLATFORM_DISCLOSURES = {
   toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
   aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
-  coupang: "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  coupang: "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
 };
 /** 5개 상시 카테고리 (2026-12-23 재편) — meta.categories 와 index.html 탭에 모두 있어야 함 */
 const REQUIRED_CATEGORIES = [
@@ -169,6 +170,14 @@ if (disclosureStart === -1) {
     pass("제휴 고지", "본문 앞 최상단에 고지 배너가 있습니다.");
   }
 
+  /* 2026-12-29 추가: 고지 배너는 헤더·탭보다 위, 페이지 맨 첫 영역에 있어야 합니다. */
+  const headerStart = html.indexOf("<header");
+  if (headerStart !== -1 && disclosureStart > headerStart) {
+    error("제휴 고지", "고지 배너가 헤더(<header>) 아래에 있습니다. 페이지 맨 처음에 노출해야 합니다.");
+  } else {
+    pass("제휴 고지", "고지 배너가 헤더보다 먼저, 페이지 맨 첫 영역에 있습니다.");
+  }
+
   const sectionEnd = html.indexOf("</section>", disclosureStart);
   const block = html.slice(disclosureStart, sectionEnd === -1 ? html.length : sectionEnd);
   const blockText = normalize(stripTags(block));
@@ -180,6 +189,12 @@ if (disclosureStart === -1) {
       "제휴 고지",
       `배너에 필수 고지 문구가 정확히 들어 있지 않습니다. 다음 문장을 그대로 넣으세요: "${REQUIRED_DISCLOSURE}"`
     );
+  }
+
+  if (/class="ftc__tag"[^>]*>\s*광고\s*</.test(block)) {
+    pass("제휴 고지", "배너 표시 배지에 '광고'가 적혀 있습니다.");
+  } else {
+    error("제휴 고지", "배너 표시 배지가 '광고'가 아닙니다.");
   }
 }
 
@@ -256,6 +271,12 @@ if (existsSync(appJsPath)) {
   }
   if (!/data\/affiliates\.json/.test(appJs)) {
     error("렌더링", "assets/app.js 가 data/affiliates.json 을 읽지 않습니다.");
+  }
+  /* 2026-12-29 추가: 카드·상세 모달에도 항목별 제휴(광고) 고지문을 그대로 렌더링 */
+  if (/data-disclosure/.test(html) && /data-modal-disclosure/.test(html) && /disclosureFor/.test(appJs)) {
+    pass("제휴 고지", "카드·상세 모달에 항목별 제휴(광고) 고지문을 렌더링합니다.");
+  } else {
+    error("제휴 고지", "카드(data-disclosure) 또는 모달(data-modal-disclosure) 고지문 렌더링이 빠졌습니다.");
   }
 }
 

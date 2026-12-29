@@ -451,55 +451,58 @@ dd {
   color: #fff;
 }
 
-/* ---------- 제휴(광고) 고지 (슬림) ---------- */
+/* ---------- 제휴(광고) 고지 — 페이지 최상단 고대비 배너 (2026-12-29 쿠팡 파트너스 최종승인 반려 반영) ---------- */
 
 .ftc {
-  background: #fafaf9;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: calc(var(--sticky-h) + 8px);
+  background: #18181b;
+  border-bottom: 3px solid #fde047;
+  scroll-margin-top: 0;
 }
 
 .ftc__inner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-block: 6px;
+  gap: 12px;
+  padding-block: 10px;
 }
 
 .ftc__tag {
   flex: none;
-  padding: 1px 4px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  display: inline-grid;
+  place-items: center;
+  padding: 4px 10px;
+  background: #fde047;
+  color: #111;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
 }
 
 .ftc__text {
   flex: 1;
   min-width: 0;
-  font-size: 10.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: var(--ink-3);
-  letter-spacing: 0;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
 .ftc__strong {
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #ffffff;
+  letter-spacing: -0.015em;
 }
 
-.ftc__top {
-  flex: none;
-  font-size: 10px;
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.ftc__top:hover {
-  color: var(--ink);
+.ftc__sub {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fde68a;
 }
 
 /* ---------- 히어로 (슬림 · 가치 제안) ---------- */
@@ -1214,6 +1217,21 @@ dd {
   height: 13px;
 }
 
+/* 카드별 제휴(광고) 고지 — 본문보다 크고 고대비 */
+
+.card__disclosure {
+  margin-top: 5px;
+  padding: 4px 6px;
+  background: #fff4d6;
+  border: 1px solid #e5c000;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #111;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
 /* 번호 검색으로 찾은 카드 */
 
 .card.is-hit {
@@ -1560,11 +1578,16 @@ dd {
 }
 
 .modal__cta-note {
-  font-size: 10px;
+  padding: 8px 10px;
+  background: #fff4d6;
+  border: 1px solid #e5c000;
+  font-size: 13.5px;
+  font-weight: 700;
   line-height: 1.5;
-  color: var(--muted);
-  letter-spacing: 0;
-  text-align: center;
+  color: #111;
+  letter-spacing: -0.01em;
+  text-align: left;
+  word-break: keep-all;
 }
 
 .btn {
@@ -1643,10 +1666,20 @@ dd {
 }
 
 .footer__disclosure {
-  font-size: 10.5px;
-  line-height: 1.7;
-  color: var(--ink-3);
-  letter-spacing: 0;
+  padding: 8px 10px;
+  background: #fff4d6;
+  border: 1px solid #e5c000;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #111;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.footer__disclosure strong {
+  font-weight: 800;
+  color: #111;
 }
 
 .footer__nav {
@@ -1776,8 +1809,23 @@ main[data-view="kids-season"] [data-view-section]:not([data-view-section="collec
     right: 7px;
   }
 
-  .ftc__text {
-    font-size: 10px;
+  .ftc__inner {
+    align-items: flex-start;
+    gap: 9px;
+    padding-block: 9px;
+  }
+
+  .ftc__tag {
+    padding: 3px 8px;
+    font-size: 13.5px;
+  }
+
+  .ftc__strong {
+    font-size: 14.5px;
+  }
+
+  .ftc__sub {
+    font-size: 13px;
   }
 
   .hero {

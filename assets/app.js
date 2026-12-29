@@ -119,6 +119,22 @@
     return PLATFORMS[platform] ? PLATFORMS[platform].shop || PLATFORMS[platform].short : "제휴";
   }
 
+  /* 제휴(광고) 고지문 — 항목별 disclosure, 없으면 플랫폼 표준 문구 (2026-12-29 쿠팡 파트너스 최종승인 반려 반영) */
+  var FALLBACK_DISCLOSURES = {
+    toss: "[광고] 토스쇼핑 쉐어링크 활동으로 일정액의 수수료를 제공받습니다.",
+    aliexpress: "[광고] 알리익스프레스 어필리에이트 활동으로 일정액의 수수료를 제공받습니다.",
+    coupang: "[광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  };
+
+  function disclosureFor(item) {
+    var own = item && item.disclosure ? String(item.disclosure).trim() : "";
+    return (
+      own ||
+      FALLBACK_DISCLOSURES[item && item.platform] ||
+      "[광고] 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받습니다."
+    );
+  }
+
   /* 종료 보관(archived) 항목은 목록·검색에서 뺍니다 */
   function isActive(item) {
     return !!(item && !item.archived);
@@ -395,6 +411,10 @@
       cardCta.remove();
     }
 
+    /* 카드별 제휴(광고) 고지 — 본문보다 큰 글자로 항상 노출 */
+    var cardDisclosure = node.querySelector("[data-disclosure]");
+    if (cardDisclosure) cardDisclosure.textContent = disclosureFor(item);
+
     node.querySelector("[data-open]").addEventListener("click", function () {
       openModal(item, node);
     });
@@ -512,6 +532,10 @@
       inert.textContent = "제휴 링크 준비 중";
       primary.replaceWith(inert);
     }
+
+    /* 모달 CTA 아래 제휴(광고) 고지 — 항목별 표준 문구 */
+    var modalNote = panel.querySelector("[data-modal-disclosure]");
+    if (modalNote) modalNote.textContent = disclosureFor(item);
   }
 
   function focusableIn(panel) {

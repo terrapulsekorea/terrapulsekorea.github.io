@@ -613,9 +613,10 @@ dd {
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--paper);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.7;
-  color: var(--ink-3);
+  color: var(--ink-2);
   letter-spacing: -0.005em;
 }
 
@@ -1611,10 +1612,11 @@ dd {
 }
 
 .footer__disclosure {
-  font-size: 11px;
-  line-height: 1.75;
-  color: var(--ink-3);
-  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--ink-2);
+  letter-spacing: -0.005em;
 }
 
 .footer__copy {
