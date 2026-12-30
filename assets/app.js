@@ -411,7 +411,7 @@
       cardCta.remove();
     }
 
-    /* 카드별 제휴(광고) 고지 — 본문보다 큰 글자로 항상 노출 */
+    /* 카드 최상단 제휴(광고) 고지 — 이미지·가격·링크보다 위에 항상 노출 (2026-12-30 2차 반려 반영) */
     var cardDisclosure = node.querySelector("[data-disclosure]");
     if (cardDisclosure) cardDisclosure.textContent = disclosureFor(item);
 
@@ -533,9 +533,9 @@
       primary.replaceWith(inert);
     }
 
-    /* 모달 CTA 아래 제휴(광고) 고지 — 항목별 표준 문구 */
+    /* 모달 최상단 제휴(광고) 고지 — [광고] 배지는 별도 태그(.ad-tag)로 두고 문구만 채웁니다 (2026-12-30 2차 반려 반영) */
     var modalNote = panel.querySelector("[data-modal-disclosure]");
-    if (modalNote) modalNote.textContent = disclosureFor(item);
+    if (modalNote) modalNote.textContent = disclosureFor(item).replace(/^\[광고\]\s*/, "");
   }
 
   function focusableIn(panel) {

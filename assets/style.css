@@ -1217,19 +1217,58 @@ dd {
   height: 13px;
 }
 
-/* 카드별 제휴(광고) 고지 — 본문보다 크고 고대비 */
+/* [광고] 태그 — 제목 맨 앞·고지 박스 앞에 붙는 고대비 빨강 배지 (2026-12-30 2차 반려 반영) */
+
+.ad-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  background: #d40000;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.ad-tag--card {
+  padding: 1px 4px;
+  font-size: 11px;
+}
+
+.ad-tag--modal {
+  flex: none;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+
+.ad-tag--modal-title {
+  padding: 1px 6px;
+  font-size: 14px;
+}
+
+/* 카드 최상단 제휴(광고) 고지 — 이미지·가격·CTA보다 먼저 노출 (2026-12-30 2차 반려 반영) */
 
 .card__disclosure {
-  margin-top: 5px;
-  padding: 4px 6px;
+  padding: 5px 7px;
   background: #fff4d6;
-  border: 1px solid #e5c000;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.42;
+  border-bottom: 2px solid #d40000;
+  border-left: 4px solid #d40000;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
   color: #111;
   letter-spacing: -0.01em;
   word-break: keep-all;
+}
+
+@media (max-width: 559px) {
+  .card__disclosure {
+    padding: 4px 6px;
+    font-size: 11.5px;
+    line-height: 1.38;
+  }
 }
 
 /* 번호 검색으로 찾은 카드 */
@@ -1577,17 +1616,45 @@ dd {
   margin-top: 4px;
 }
 
-.modal__cta-note {
-  padding: 8px 10px;
+/* 상세 모달 최상단 대가성 고지 — 헤더 바로 아래 전체 너비, 이미지·상품명·가격·버튼보다 위 (2026-12-30 2차 반려 반영) */
+
+.modal__ad {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 54px 10px 12px;
   background: #fff4d6;
-  border: 1px solid #e5c000;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #111;
+  border-bottom: 3px solid #d40000;
+  border-left: 6px solid #d40000;
+  font-size: 15px;
+  line-height: 1.45;
   letter-spacing: -0.01em;
-  text-align: left;
   word-break: keep-all;
+}
+
+.modal__ad-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111;
+}
+
+@media (max-width: 559px) {
+  .modal__ad {
+    padding: 9px 50px 9px 10px;
+  }
+
+  .modal__ad-text {
+    font-size: 14px;
+  }
+
+  .ad-tag--modal {
+    font-size: 13px;
+  }
 }
 
 .btn {

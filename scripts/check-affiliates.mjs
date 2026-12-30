@@ -584,13 +584,60 @@ if (/findMatches/.test(appSource) && /byNo/.test(appSource) && /SECTION_VIEW/.te
 /* ------------------------------------------------------------------ */
 
 const fullDisclosureCount = countOf(htmlText, REQUIRED_DISCLOSURE);
-if (fullDisclosureCount === 2) {
-  pass("고지 위치", "확정적 고지 전문은 최상단 배너와 푸터 두 곳에만 있습니다.");
+if (fullDisclosureCount === 4) {
+  pass("고지 위치", "확정적 고지 전문은 최상단 배너·푸터·카드 템플릿 최상단·상세 모달 최상단 4곳에 있습니다(2026-12-30 2차 반려 반영).");
 } else {
   error(
     "고지 위치",
-    `확정적 고지 전문이 ${fullDisclosureCount}곳에 있습니다. 최상단 배너 + 푸터 두 곳으로 줄이세요.`
+    `확정적 고지 전문이 ${fullDisclosureCount}곳에 있습니다. 최상단 배너 + 푸터 + 카드 템플릿 + 상세 모달 최상단 4곳이어야 합니다.`
   );
+}
+
+/* 2026-12-30 쿠팡 파트너스 2차 반려 반영: 제목 맨 앞 [광고] + 모달·카드 최상단 고지 위치 검증 */
+if (/<title>\s*\[광고\]/.test(html)) {
+  pass("고지 위치", "페이지 <title> 맨 앞에 [광고] 표기가 있습니다.");
+} else {
+  error("고지 위치", "페이지 <title> 맨 앞에 [광고] 표기가 없습니다.");
+}
+
+const cardTplStart = html.indexOf('<template id="card-template">');
+const cardTplEnd = cardTplStart === -1 ? -1 : html.indexOf("</template>", cardTplStart);
+const cardTpl = cardTplStart !== -1 && cardTplEnd !== -1 ? html.slice(cardTplStart, cardTplEnd) : "";
+const modalTplStart = html.indexOf('<template id="modal-template">');
+const modalTplEnd = modalTplStart === -1 ? -1 : html.indexOf("</template>", modalTplStart);
+const modalTpl = modalTplStart !== -1 && modalTplEnd !== -1 ? html.slice(modalTplStart, modalTplEnd) : "";
+
+const cardDiscPos = cardTpl.indexOf('class="card__disclosure"');
+const cardMediaPos = cardTpl.indexOf('class="card__media"');
+const cardCtaPos = cardTpl.indexOf("data-cta-card");
+if (cardDiscPos !== -1 && cardMediaPos !== -1 && cardDiscPos < cardMediaPos && cardDiscPos < cardCtaPos) {
+  pass("고지 위치", "카드 템플릿의 대가성 문구가 카드 최상단(이미지·가격·CTA보다 위)에 있습니다.");
+} else {
+  error("고지 위치", "카드 템플릿에서 대가성 문구가 이미지·가격·CTA보다 위에 있지 않습니다.");
+}
+if (/class="card__title"[^>]*>[\s\S]*?class="ad-tag[^>]*>\s*\[광고\]/.test(cardTpl)) {
+  pass("고지 위치", "상품 카드 제목 맨 앞에 [광고] 태그가 있습니다.");
+} else {
+  error("고지 위치", "상품 카드 제목 맨 앞에 [광고] 태그가 없습니다.");
+}
+
+const modalAdPos = modalTpl.indexOf('class="modal__ad"');
+const modalLayoutPos = modalTpl.indexOf('class="modal__layout"');
+const modalTitlePos = modalTpl.indexOf('id="modal-title"');
+if (modalAdPos !== -1 && modalLayoutPos !== -1 && modalTitlePos !== -1 && modalAdPos < modalLayoutPos && modalAdPos < modalTitlePos) {
+  pass("고지 위치", "상세 모달의 대가성 문구가 모달 헤더 바로 아래(이미지·상품명·가격·버튼보다 위)에 있습니다.");
+} else {
+  error("고지 위치", "상세 모달에서 대가성 문구가 최상단(이미지·상품명·가격보다 위)에 있지 않습니다.");
+}
+if (/id="modal-title"[^>]*>\s*<span class="ad-tag[^>]*>\s*\[광고\]/.test(modalTpl)) {
+  pass("고지 위치", "상세 모달 제목 맨 앞에 [광고] 태그가 있습니다.");
+} else {
+  error("고지 위치", "상세 모달 제목 맨 앞에 [광고] 태그가 없습니다.");
+}
+if (countOf(modalTpl, 'data-modal-disclosure') === 1) {
+  pass("고지 위치", "상세 모달 CTA 아래에 중복 대가성 문구가 없습니다(상단 고지만 유지).");
+} else {
+  error("고지 위치", "상세 모달 CTA 아래에 대가성 문구가 중복으로 남아 있습니다.");
 }
 
 const showcaseNotes = [...html.matchAll(/<p class="showcase__note">([\s\S]*?)<\/p>/g)].map((m) =>
