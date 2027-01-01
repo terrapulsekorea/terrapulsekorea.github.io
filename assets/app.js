@@ -26,7 +26,6 @@
     "beauty-health": "#beauty-health",
     "kids-season": "#kids-season"
   };
-  var CATEGORY_ORDER = ["digital-tech", "seasonal-home", "living-food", "beauty-health", "kids-season"];
   /* 예전 섹션 번호(1~4) → 새 카테고리 뷰 (상품번호 앞자리·옛 앵커 호환용) */
   var SECTION_VIEW = {
     "1": "kids-season",
@@ -78,8 +77,6 @@
   var sortButtons = Array.prototype.slice.call(document.querySelectorAll("[data-sort]"));
   var archivedNote = document.getElementById("archived-note");
   var collectionSection = document.getElementById("collection");
-  var collectionNo = document.getElementById("collection-no");
-  var collectionKicker = document.getElementById("collection-kicker");
   var collectionTitle = document.getElementById("collection-title");
   var collectionLead = document.getElementById("collection-lead");
   var stepsToggle = document.getElementById("steps-toggle");
@@ -234,7 +231,7 @@
     if (!value) return "";
     var parsed = new Date(value);
     if (isNaN(parsed.getTime())) return String(value);
-    return parsed.getFullYear() + ". " + (parsed.getMonth() + 1) + ". " + parsed.getDate() + ".";
+    return parsed.getFullYear() + ". " + (parsed.getMonth() + 1) + ". " + parsed.getDate();
   }
 
   function formatPrice(item) {
@@ -619,7 +616,7 @@
       if (node.parentNode) node.parentNode.removeChild(node);
     };
     if (immediate || reduceMotion) remove();
-    else window.setTimeout(remove, 180);
+    else window.setTimeout(remove, 200);
 
     if (modalTrigger && document.contains(modalTrigger)) {
       var target = modalTrigger.querySelector("[data-open]") || modalTrigger;
@@ -645,23 +642,10 @@
     if (node) window.setTimeout(function () { scrollToNode(node); }, 30);
   }
 
-  function categoryIndexLabel(id) {
-    var idx = CATEGORY_ORDER.indexOf(id);
-    if (idx === -1) {
-      for (var i = 0; i < state.categories.length; i += 1) {
-        if (state.categories[i].id === id) { idx = i; break; }
-      }
-    }
-    if (idx === -1) return "ALL";
-    return (idx < 9 ? "0" : "") + (idx + 1);
-  }
-
   function renderCollectionHead() {
     var isAll = state.view === "all";
     var entry = isAll ? null : categoryEntry(state.view);
     var total = activeItems().length;
-    if (collectionNo) collectionNo.textContent = isAll ? "ALL" : categoryIndexLabel(state.view);
-    if (collectionKicker) collectionKicker.textContent = isAll ? "ALL CATEGORIES" : String(state.view).toUpperCase();
     if (collectionTitle) collectionTitle.textContent = isAll ? "전체 상품" : (entry ? entry.label : categoryLabel(state.view));
     if (collectionLead) {
       collectionLead.textContent = isAll
@@ -1048,7 +1032,7 @@
       if (value !== "all") chip.disabled = count === 0 && state.platform !== value;
     });
 
-    /* 상단 탭 카운트 — 플랫폼 필터와 무관한 카테고리별 활성 상품 수 (합 = 전체 46) */
+    /* 상단 탭 카운트 — 플랫폼 필터와 무관한 카테고리별 활성 상품 수 (합 = 전체) */
     var total = activeItems().length;
     if (countAll) countAll.textContent = String(total);
     tabCounts.forEach(function (el) {
@@ -1173,10 +1157,15 @@
   function renderMeta(meta) {
     state.categories = Array.isArray(meta.categories) ? meta.categories : [];
     if (meta.updatedAt) {
+      var dateText = formatDate(meta.updatedAt);
       if (updatedAt) {
-        updatedAt.textContent = formatDate(meta.updatedAt);
+        updatedAt.textContent = dateText;
         updatedAt.setAttribute("datetime", meta.updatedAt);
       }
+      /* 섹션 하단 확인 기준일도 meta.updatedAt 을 따라가 날짜가 어긋나지 않게 합니다 */
+      Array.prototype.slice.call(document.querySelectorAll("[data-checked-date]")).forEach(function (node) {
+        node.textContent = dateText;
+      });
     }
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
   }
