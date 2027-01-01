@@ -82,7 +82,9 @@
         "쿠팡"
       ],
       "no": "1-1",
-      "section": "1"
+      "section": "1",
+      "displayTitle": "레고 10914 듀플로 디럭스 브릭 박스 (85피스)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-tiniping-mysmartphone",
@@ -120,7 +122,9 @@
         "쿠팡"
       ],
       "no": "1-2",
-      "section": "1"
+      "section": "1",
+      "displayTitle": "애들랜드 캐치티니핑 마이스마트폰 (핑크)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-dobble-pokemon",
@@ -159,7 +163,9 @@
         "쿠팡"
       ],
       "no": "1-3",
-      "section": "1"
+      "section": "1",
+      "displayTitle": "도블 포켓몬 보드게임 (만 6세+·2~8명)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-lego-21274-minecraft",
@@ -198,7 +204,9 @@
         "쿠팡"
       ],
       "no": "1-4",
-      "section": "1"
+      "section": "1",
+      "displayTitle": "레고 마인크래프트 21274 워든과의 조우 (238피스)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-rokid-ai-glasses",
@@ -238,7 +246,9 @@
         "쿠팡"
       ],
       "no": "2-1",
-      "section": "2"
+      "section": "2",
+      "displayTitle": "로키드 AI 글래스 스타일 (블랙+그레이 편광렌즈)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-rayban-meta-gen2-skyler",
@@ -278,7 +288,9 @@
         "쿠팡"
       ],
       "no": "2-2",
-      "section": "2"
+      "section": "2",
+      "displayTitle": "레이밴 메타 젠 2 스카일러 스마트 안경 (RW4014)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-xreal-one-pro",
@@ -318,7 +330,9 @@
         "쿠팡"
       ],
       "no": "2-3",
-      "section": "2"
+      "section": "2",
+      "displayTitle": "엑스리얼 원 프로 AR글래스 L",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-velcro-cable-ties",
@@ -359,7 +373,9 @@
         "알리익스프레스"
       ],
       "no": "3-1",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "벨크로 케이블 정리 테이프 (1m·5m)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-mini-pliers",
@@ -399,7 +415,9 @@
         "알리익스프레스"
       ],
       "no": "3-2",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "Bomurphy 정밀 니퍼 MODEL-170 (카본 스틸)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-car-charger-6in1",
@@ -439,7 +457,9 @@
         "알리익스프레스"
       ],
       "no": "3-3",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "6-in-1 차량용 충전 어댑터 (USB-A 4·USB-C 2)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-type-c-wireless-mic",
@@ -479,7 +499,9 @@
         "알리익스프레스"
       ],
       "no": "3-4",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "타입C 무선 핀 마이크 (스마트폰·PC)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-r09-smart-ring",
@@ -519,7 +541,9 @@
         "알리익스프레스"
       ],
       "no": "3-5",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "R09 스마트링 (5ATM·충전 케이스 포함)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-heated-vest-21zone",
@@ -562,7 +586,9 @@
       "rating": 4.6,
       "sold": "누적 판매 10,000+",
       "no": "3-6",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "21구역 USB 발열조끼 (4스위치·3단 온도)",
+      "imageFit": "cut"
     },
     {
       "id": "toss-pepsi-zero-sugar-lime-210ml-60",
@@ -601,7 +627,9 @@
         "최저가보상"
       ],
       "no": "4-1",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "펩시 제로슈거 라임향 210ml×60개",
+      "imageFit": "cut"
     },
     {
       "id": "toss-deals-today",
@@ -639,7 +667,8 @@
         "60일 최저가"
       ],
       "no": "4-2",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "토스쇼핑 선착순 특가"
     },
     {
       "id": "toss-beauty-deals",
@@ -675,7 +704,8 @@
         "매일 특가"
       ],
       "no": "4-3",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "토스쇼핑 뷰티 특가"
     },
     {
       "id": "coupang-airpods-pro-3-usbc",
@@ -716,7 +746,9 @@
         "쿠팡"
       ],
       "no": "4-4",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "애플 에어팟 프로 3 USB-C (화이트)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-wistler-ceramic-pan-set",
@@ -757,7 +789,9 @@
         "쿠팡"
       ],
       "no": "4-5",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "휘슬러 인덕션 세라믹 팬 세트 2종 (24·28cm)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-heating-pad-blanket",
@@ -800,7 +834,9 @@
       "rating": 4.9,
       "sold": "누적 판매 10,000+",
       "no": "3-7",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "전기 온열 패드 블랭킷 30×60cm (9단 온도)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-artmu-qi2-qc110",
@@ -843,7 +879,9 @@
       "rating": 4.9,
       "sold": "누적 판매 2,000+",
       "no": "3-8",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "ARTMU Qi2 25W 차량용 무선충전거치대 QC110",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-winter-household-sale",
@@ -885,7 +923,8 @@
         "기획전"
       ],
       "no": "4-6",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "생활용품 겨울맞이 생필품 대전 (쿠팡 기획전)"
     },
     {
       "id": "toss-sutelier-deodorizer-310g-2",
@@ -927,7 +966,9 @@
         "토스"
       ],
       "no": "4-7",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "수뜰리에 퍼퓸 고체 탈취제 310g×2 (데이지향)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-christmas-figurines-5",
@@ -969,7 +1010,9 @@
       ],
       "sold": "리뷰 196개",
       "no": "4-8",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "이플린 크리스마스 도자기인형 5종 세트",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-christmas-tree-set-150cm",
@@ -1011,7 +1054,9 @@
       ],
       "sold": "리뷰 1,832개",
       "no": "4-9",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "크리스마스 트리 풀세트 150cm (오너먼트·별토퍼·스커트)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-cocodor-diffuser-blackcherry",
@@ -1053,7 +1098,9 @@
       ],
       "sold": "리뷰 9,999+",
       "no": "4-10",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "코코도르 시그니처 디퓨저 블랙체리 200ml×2",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-sweldai-tissue-210-12",
@@ -1095,7 +1142,9 @@
       ],
       "sold": "리뷰 3,500여 개",
       "no": "4-11",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "스웰데이 팝업 미용티슈 210매×12개",
+      "imageFit": "cut"
     },
     {
       "id": "toss-soom-signature-wipes-70-10",
@@ -1138,7 +1187,9 @@
         "토스"
       ],
       "no": "4-12",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "숨 시그니처 물티슈 63gsm 70매×10팩",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-amante-soulmate-fleece-bedpad",
@@ -1180,7 +1231,9 @@
       ],
       "sold": "리뷰 4,104개",
       "no": "4-13",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "아망떼 소울메이트 장모 극세사 침대패드 (다크그레이)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-baseus-bowie-mc2-air",
@@ -1224,7 +1277,9 @@
       "rating": 4.8,
       "sold": "누적 판매 10,000+",
       "no": "3-9",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "Baseus Bowie MC2 AIR 클립온 오픈형 이어폰",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-shesler-capsule-detergent-100-2",
@@ -1267,7 +1322,9 @@
       ],
       "sold": "리뷰 9,999+",
       "no": "4-14",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "쉬슬러 초고농축 캡슐세제 100개입×2 (릴리향)",
+      "imageFit": "cut"
     },
     {
       "id": "toss-samyuk-kim-lunchbox-4g-32",
@@ -1310,7 +1367,9 @@
         "토스"
       ],
       "no": "4-15",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "삼육김 들기름 광천김 도시락김 4g×32봉",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-britz-soundbar-bz-sp300x",
@@ -1356,7 +1415,9 @@
       ],
       "sold": "리뷰 2,330+",
       "no": "4-16",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "브리츠 BZ-SP300X PC 사운드바 (RGB)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-homefish-monitor-light-bar",
@@ -1401,7 +1462,9 @@
       "rating": 4.9,
       "sold": "누적 판매 5,000+",
       "no": "3-10",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "HOMEFISH 50cm 모니터 라이트 바",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-hanilmedical-electric-blanket-hld205",
@@ -1447,7 +1510,9 @@
       ],
       "sold": "리뷰 81,287",
       "no": "4-17",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "한일의료기 탄소열선 고급 전기요 HL-D205 (북극곰·M)",
+      "imageFit": "cover"
     },
     {
       "id": "toss-hustorm-ionic-plasma-dryer-bldc-sb",
@@ -1493,7 +1558,9 @@
         "토스"
       ],
       "no": "4-18",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "휴스톰 이오닉 플라즈마 드라이기 BLDC-SB (베이지)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-sifficom-mini-heater-cif-fh04w",
@@ -1537,7 +1604,9 @@
         "쿠팡"
       ],
       "no": "4-19",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "시프이컴 PTC 미니 온풍기 CIF-FH04W (우드)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-ugreen-160w-gan-charger",
@@ -1582,7 +1651,9 @@
         "알리"
       ],
       "no": "3-11",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "UGREEN 160W GaN 멀티 충전기 (3C1A·KR 플러그)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-vention-10000mah-mini-power-bank",
@@ -1626,7 +1697,9 @@
         "알리"
       ],
       "no": "3-12",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "Vention 10000mAh 미니 보조배터리 22.5W",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-aibona-humidifier-ab-a70uh",
@@ -1669,7 +1742,9 @@
         "쿠팡"
       ],
       "no": "4-20",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "에어보나 초음파 가습기 4L AB-A70UH (화이트)",
+      "imageFit": "cut"
     },
     {
       "id": "toss-ems-smart-foot-massager",
@@ -1712,7 +1787,9 @@
         "토스"
       ],
       "no": "4-21",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "EMS 스마트 발 마사지기 (블랙)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-qcy-t31-melobuds-neo",
@@ -1756,7 +1833,9 @@
         "쿠팡"
       ],
       "no": "4-22",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "QCY T31 멜로버즈 네오 블루투스 이어폰 (블랙)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-xiaomi-smart-band-10-pro",
@@ -1801,7 +1880,9 @@
         "쿠팡"
       ],
       "no": "4-23",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "샤오미 스마트 미밴드 10 Pro (미드나이트 블랙)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-ugreen-revodok-pro-210-10in1-hub",
@@ -1847,7 +1928,9 @@
         "알리"
       ],
       "no": "3-13",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "UGREEN Revodok Pro 210 10-in-1 USB-C 허브",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-vankyo-leisure-200",
@@ -1892,7 +1975,9 @@
         "쿠팡"
       ],
       "no": "4-24",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "VANKYO Leisure 200 초소형 미니 빔프로젝터 (1080P 지원)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-mornwell-d52-water-flosser",
@@ -1937,7 +2022,9 @@
         "알리"
       ],
       "no": "3-14",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "Mornwell D52 무선 구강세정기 (6노즐·IPX7)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-heatkeeper-20m-window-gap-tape",
@@ -1983,7 +2070,9 @@
         "쿠팡"
       ],
       "no": "4-25",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "히트키퍼 프리미엄 폼 문풍지 20m (화이트)",
+      "imageFit": "cover"
     },
     {
       "id": "toss-soheim-10cm-fleece-mattress-topper",
@@ -2028,7 +2117,9 @@
         "토스"
       ],
       "no": "4-26",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "소하임 10cm 램스울 매트리스 토퍼 (Q·화이트)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-beginning-18month-desk-calendar",
@@ -2074,7 +2165,9 @@
         "쿠팡"
       ],
       "no": "4-27",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "비기닝 18개월 위클리 탁상 캘린더",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-fifine-am8-usb-xlr-microphone",
@@ -2120,7 +2213,9 @@
         "알리"
       ],
       "no": "3-15",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "FIFINE AmpliGame-AM8 다이내믹 마이크 (USB·XLR)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-adidas-climawarm-soft-thermal-underwear",
@@ -2164,7 +2259,9 @@
         "쿠팡"
       ],
       "no": "4-28",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "아디다스 클라이마웜 소프트 기모 내의 세트 (남성)",
+      "imageFit": "cover"
     },
     {
       "id": "toss-lansen-ultrasonic-lens-cleaner",
@@ -2208,7 +2305,9 @@
         "토스"
       ],
       "no": "4-29",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "란센 초음파 렌즈세척기 BPL-04 (화이트)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-nicesun-steam-cleaner-stm200",
@@ -2254,7 +2353,9 @@
         "쿠팡"
       ],
       "no": "4-30",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "NICESUN 고온 스팀청소기 STM200 (1300W·7in1)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-mijia-car-vacuum-cleaner-21kpa",
@@ -2300,7 +2401,9 @@
         "알리"
       ],
       "no": "3-16",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "샤오미 MIJIA 차량용 무선 진공청소기 21kPa",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-xiaomi-redmi-watch-6",
@@ -2347,7 +2450,9 @@
         "쿠팡"
       ],
       "no": "4-31",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "샤오미 레드미 스마트워치 6 (실버 그레이)",
+      "imageFit": "cut"
     },
     {
       "id": "toss-gyro-ball-wrist-strengthener",
@@ -2391,7 +2496,9 @@
         "토스"
       ],
       "no": "4-32",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "무소음 자이로볼 (악력·손목 강화)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-milkrin-thermal-underwear-2set",
@@ -2434,7 +2541,9 @@
         "쿠팡"
       ],
       "no": "4-33",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "밀크린 남성 발열내의 1+1 세트",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-doco-high-speed-hair-dryer",
@@ -2479,7 +2588,9 @@
         "알리"
       ],
       "no": "3-17",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "DOCO 고속 헤어드라이어 110,000rpm",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-ymthe-heated-vest-26zone",
@@ -2524,7 +2635,9 @@
         "쿠팡"
       ],
       "no": "4-34",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "YMTHE 26구역 발열조끼 (배터리 포함)",
+      "imageFit": "cover"
     },
     {
       "id": "toss-phone-tablet-stand-holder",
@@ -2568,7 +2681,9 @@
         "토스"
       ],
       "no": "4-35",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "더스마티 스마트폰·태블릿 스탠드 거치대 (블랙)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-titanwork-winter-face-mask",
@@ -2615,7 +2730,9 @@
         "쿠팡"
       ],
       "no": "4-36",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "타이탄워크 에어홀 안면 방한마스크",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-mini-ptc-heater-450w",
@@ -2663,7 +2780,9 @@
         "알리"
       ],
       "no": "3-18",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "450W 미니 PTC 온풍기 (국내 배송)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-hanilife-windproof-vinyl",
@@ -2711,7 +2830,9 @@
         "쿠팡"
       ],
       "no": "4-37",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "한일라이프 자석양문형 방풍비닐 (크림베이지)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-relaxerly-hand-massager",
@@ -2759,7 +2880,9 @@
         "알리"
       ],
       "no": "3-19",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "Relaxerly 온열 손 안마기 (국내 배송)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-oa-fogming-l-heated-blanket",
@@ -2808,7 +2931,9 @@
         "쿠팡"
       ],
       "no": "4-38",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "오아 포그밍L 전기 무릎 온열 담요 (180×130cm)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-heated-socks-6000mah",
@@ -2855,7 +2980,9 @@
         "알리"
       ],
       "no": "3-20",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "6000mAh 충전식 발열 양말 (3단 온도)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-cinnamoroll-yeti-kids-boots",
@@ -2903,7 +3030,9 @@
         "쿠팡"
       ],
       "no": "4-39",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "시나모롤 예티 아동 방한부츠",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-mens-winter-snow-boots",
@@ -2951,7 +3080,9 @@
         "알리"
       ],
       "no": "3-21",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "남성 방한 스노우부츠 (방수·기모 안감)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-stanley-quencher-h2-flowstate-tumbler",
@@ -2999,7 +3130,9 @@
         "쿠팡"
       ],
       "no": "4-40",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "스탠리 퀜처 H2.0 플로우스테이트 텀블러 1.18L (크림)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-fur-boston-clogs",
@@ -3046,7 +3179,9 @@
         "알리"
       ],
       "no": "3-22",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "여성 겨울 털 클로그 (아치 서포트)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-romons-allergy-care-bedding-set",
@@ -3094,7 +3229,9 @@
         "쿠팡"
       ],
       "no": "4-41",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "르몽스 먼지없는 알러지케어 차렵이불 세트",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-molancano-magnetic-hand-warmer",
@@ -3142,7 +3279,9 @@
         "알리"
       ],
       "no": "3-23",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "모란카노 마그네틱 손난로 (6000mAh)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-kids-ski-padding-pants",
@@ -3190,7 +3329,9 @@
         "쿠팡"
       ],
       "no": "4-42",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "키즈 주니어 겨울 기모 스키 패딩바지",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-htmck-magnetic-windshield-snow-cover",
@@ -3237,7 +3378,9 @@
         "알리"
       ],
       "no": "3-24",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "자동차 앞유리 자석 눈·성에 덮개",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-reunite-partition-foot-warmer",
@@ -3285,7 +3428,9 @@
         "쿠팡"
       ],
       "no": "4-43",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "Reunite 3단 접이식 5면 파티션 발난로 (그레이)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-heated-mouse-pad-80x33",
@@ -3333,7 +3478,9 @@
         "알리"
       ],
       "no": "3-25",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "온열 마우스패드 80×33cm (디지털 표시)",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-bullsone-jump-starter-12v",
@@ -3381,7 +3528,9 @@
         "쿠팡"
       ],
       "no": "4-44",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "불스원 차량용 QUICK 점프스타터 12V (10,000mAh)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-yannice-12v-heated-car-seat-cushion",
@@ -3428,7 +3577,9 @@
         "알리"
       ],
       "no": "3-26",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "12V 차량용 온열 시트 쿠션",
+      "imageFit": "cover"
     },
     {
       "id": "coupang-philips-massage-gun-ppm7317",
@@ -3476,7 +3627,9 @@
         "쿠팡"
       ],
       "no": "4-45",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "필립스 초경량 4종 헤드 마사지건 PPM7317 (다크 그레이)",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-smart-body-fat-scale-bluetooth",
@@ -3522,7 +3675,9 @@
         "알리"
       ],
       "no": "3-27",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "스마트 체지방 체중계 (블루투스 앱)",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-jespa-heating-pad-shp6751",
@@ -3570,7 +3725,9 @@
         "쿠팡"
       ],
       "no": "4-46",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "제스파 국내제조 전기 온열 찜질기 SHP6751 (60×35cm)",
+      "imageFit": "cover"
     },
     {
       "id": "aliexpress-neck-shoulder-kneading-massager",
@@ -3617,7 +3774,9 @@
         "알리"
       ],
       "no": "3-28",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "목·어깨 온열 주무름 안마베개",
+      "imageFit": "cut"
     },
     {
       "id": "coupang-ipree-ishoe-shoe-dryer-fx-101",
@@ -3666,7 +3825,9 @@
         "쿠팡"
       ],
       "no": "4-47",
-      "section": "4"
+      "section": "4",
+      "displayTitle": "아이프리 아이슈 신발 건조기 FX-101",
+      "imageFit": "cut"
     },
     {
       "id": "aliexpress-silicone-waterproof-shoe-cover",
@@ -3714,7 +3875,9 @@
         "알리"
       ],
       "no": "3-29",
-      "section": "3"
+      "section": "3",
+      "displayTitle": "실리콘 방수 신발 커버",
+      "imageFit": "cover"
     }
   ]
 }

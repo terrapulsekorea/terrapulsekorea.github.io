@@ -3,7 +3,9 @@
    정렬(최신순·할인율순·리뷰순) · 플랫폼 필터 · 짧은 번호(#1~#4 · 1-1~4-26) 검색 · 딥링크 · 상세 모달(드로어)을 붙입니다.
    2026-12-23 개편: 기본 최신순 정렬, archived(종료 기획전) 숨김, 빈 이미지 플레이스홀더, CTA 문구 강화.
    2026-12-23 카테고리 재편: 상단 탭을 5개 상시 카테고리(digital-tech / seasonal-home / living-food /
-   beauty-health / kids-season)로 바꾸고, 기존 상품번호(1-1~4-26)와 섹션 앵커(#1~#4)는 호환용으로 유지합니다. */
+   beauty-health / kids-season)로 바꾸고, 기존 상품번호(1-1~4-26)와 섹션 앵커(#1~#4)는 호환용으로 유지합니다.
+   2027-01-01 3번 시안(토스·카드뉴스형) 리디자인: 카드에 '왜 골랐는지' 큰 이유·한 줄 설명·메타 칩을 채우고,
+   화면 제목은 data/affiliates.json 의 한글 큐레이션명(displayTitle)을 우선 사용합니다. */
 
 (function () {
   "use strict";
@@ -84,7 +86,7 @@
   var stepsCount = document.querySelector("[data-steps-count]");
   var tabCounts = Array.prototype.slice.call(document.querySelectorAll("[data-tab-count]"));
   var countAll = document.querySelector("[data-count-all]");
-  var TODAY_COUNT = 10;
+  var TODAY_COUNT = 6;
 
   var state = {
     items: [],
@@ -200,7 +202,7 @@
     var kicker = root.querySelector("[" + prefix + "-kicker]");
     var title = root.querySelector("[" + prefix + "-title]");
     if (kicker) kicker.textContent = platformShop(item.platform);
-    if (title) title.textContent = String(item.pick || item.title || categoryLabel(item.category) || "").trim();
+    if (title) title.textContent = String(item.pick || displayTitle(item) || categoryLabel(item.category) || "").trim();
   }
 
   function showCardPlaceholder(node, item) {
@@ -288,6 +290,167 @@
     node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
+  /* ---------- 표시용 큐레이션 이름 · 카드 카피 ---------- */
+
+  /* 화면에 보이는 대표 제목 — data/affiliates.json 의 displayTitle(한글 큐레이션명)을 우선 사용 */
+  function displayTitle(item) {
+    if (!item) return "";
+    var curated = item.displayTitle && String(item.displayTitle).trim();
+    return curated || String(item.title || "");
+  }
+
+  /* 카드 한 줄 설명 — summary 첫 문장 */
+  function descFor(item) {
+    var text = String(item.summary || "").trim();
+    if (!text) return String(item.target || "").trim();
+    var match = text.match(/^([\s\S]*?(?:다\.|요\.|[.!?](?=\s|$)))/);
+    var first = (match ? match[1] : text).trim();
+    if (first.length > 64) first = first.slice(0, 63).trim() + "…";
+    return first;
+  }
+
+  /* '왜 골랐는지' 큰 한 줄 — pick 에서 가격·배송 문구를 덜어내고 특징·할인만 남깁니다 */
+  function whyTokens(item) {
+    var raw = String(item.pick || "").trim();
+    var tokens = raw.split(/\s+·\s+/).filter(Boolean);
+    var keep = [];
+    var sawDiscount = false;
+    tokens.forEach(function (tok) {
+      var t = tok.trim();
+      if (!t) return;
+      if (/(\d+)\s*%/.test(t)) {
+        sawDiscount = true;
+        return;
+      }
+      if (/(US\$|\$|₩|\d[\d,]*\s*원)/.test(t)) return;
+      if (/(로켓배송|로켓 새벽|로켓직구|무료배송|국내\s?발송|국내 배송|도착|배송|수수료|^골드박스$)/.test(t)) return;
+      keep.push(t.replace(/^상품평\s+/, "리뷰 "));
+    });
+    if (!keep.length && sawDiscount && typeof item.discountRate === "number" && item.discountRate > 0) {
+      keep.unshift(item.discountRate + "% 할인");
+    }
+    keep = keep.filter(function (value, index) {
+      return keep.indexOf(value) === index;
+    });
+    var out = [];
+    var length = 0;
+    for (var i = 0; i < keep.length && i < 3; i += 1) {
+      var added = (out.length ? 3 : 0) + keep[i].length;
+      if (out.length && length + added > 26) break;
+      out.push(keep[i]);
+      length += added;
+    }
+    if (!out.length && typeof item.discountRate === "number" && item.discountRate > 0) {
+      out.push(item.discountRate + "% 할인");
+    }
+    return out;
+  }
+
+  function fillWhy(node, item) {
+    if (!node) return;
+    node.textContent = "";
+    var tokens = whyTokens(item);
+    tokens.forEach(function (token, index) {
+      if (index > 0) node.appendChild(document.createTextNode(" · "));
+      var span = document.createElement("span");
+      if (index === 0) {
+        span.className = /(할인|최저가)/.test(token) ? "why__hl why__hl--red" : "why__hl";
+      }
+      span.textContent = token;
+      node.appendChild(span);
+    });
+    setHidden(node, tokens.length === 0);
+  }
+
+  /* 배송 메타 칩 — delivery 문구에서 짧은 배송 라벨만 */
+  function shipChip(item) {
+    var delivery = String(item.delivery || "");
+    var platform = item.platform;
+    if (platform === "coupang") {
+      if (/로켓\s*새벽|새벽/.test(delivery)) return "로켓 새벽";
+      if (/로켓직구/.test(delivery)) return "로켓직구";
+      if (/로켓배송|로켓/.test(delivery)) return "로켓배송";
+      if (/무료배송/.test(delivery)) return "쿠팡 · 무료배송";
+      return "쿠팡";
+    }
+    if (platform === "toss") {
+      if (/품목별/.test(delivery)) return "토스쇼핑";
+      if (/오늘출발/.test(delivery)) return "토스 · 오늘출발";
+      if (/내일|오늘|도착/.test(delivery)) return "토스 · 도착 예정";
+      if (/무료배송/.test(delivery)) return "토스 · 무료배송";
+      return "토스쇼핑";
+    }
+    if (platform === "aliexpress") {
+      if (/국내\s?발송|한국 발송|Ship from Korea/i.test(delivery)) return "알리 · 국내발송";
+      if (/무료배송/.test(delivery)) return "알리 · 무료배송";
+      if (/해외/.test(delivery)) return "알리 · 해외배송";
+      return "알리익스프레스";
+    }
+    return platformShort(platform);
+  }
+
+  /* 평점·리뷰 메타 칩 — sold 문구에서 평점·리뷰 수만 짧게 */
+  function shortProof(item) {
+    var sold = String(item.sold || "");
+    var rating =
+      typeof item.rating === "number" && isFinite(item.rating) ? item.rating.toFixed(1) : "";
+    if (!rating) {
+      var score = sold.match(/평점\s*([0-9]\.[0-9])/) || sold.match(/([0-9]\.[0-9])★/);
+      if (score) rating = score[1];
+    }
+    var parts = [];
+    if (rating) parts.push("★ " + rating);
+    var review = sold.match(/(?:리뷰|상품평)\s*([0-9]+(?:,[0-9]{3})*\+?(?:~[0-9,]+)?)/);
+    if (review) {
+      parts.push("리뷰 " + review[1]);
+    } else {
+      var sales = sold.match(/([0-9]+(?:,[0-9]{3})*K?\+?)\s*판매/);
+      if (sales) parts.push(sales[1] + " 판매");
+    }
+    if (!parts.length && sold) {
+      var quoted = sold.match(/'([^']+)'\s*(검색\s*\d+위)/);
+      var gold = sold.match(/(골드박스\s*\d+(?:~\d+)?위)/);
+      var best = sold.match(/(베스트\s*\d+위)/);
+      var low = sold.match(/^(.*?최저가)/);
+      if (quoted) parts.push(quoted[1] + " " + quoted[2].replace(/\s+/g, " "));
+      else if (gold) parts.push(gold[1].replace(/\s+/g, " "));
+      else if (best) parts.push(best[1].replace(/\s+/g, " "));
+      else if (low) parts.push(low[1].replace(/\s+/g, " "));
+    }
+    return parts.join(" · ");
+  }
+
+  /* 특징 메타 칩 — 배지가 플랫폼·배송 표기·중복 수치면 뺍니다 */
+  function badgeChip(item) {
+    var text = badgeTextFor(item);
+    var fallback = PLATFORMS[item.platform] ? PLATFORMS[item.platform].short : "";
+    if (!text || text === fallback) return "";
+    if (/^(로켓|국내발송|알리|토스|쿠팡)/.test(text)) return "";
+    if (/리뷰\s*[0-9,]/.test(text)) return "";
+    return text;
+  }
+
+  /* 사진 타일 위 배지 — 배송 라벨(로켓 내일/새벽/직구, 국내발송)만 남깁니다 */
+  function shippingBadge(item) {
+    var text = badgeTextFor(item);
+    if (!text) return "";
+    if (/^(로켓|국내발송)/.test(text)) return text;
+    return "";
+  }
+
+  /* 카드 최상단 대가성 고지 — [광고] 태그를 굵게 강조해 한 줄 스트립으로 */
+  function fillDisclosure(node, text) {
+    if (!node) return;
+    var full = String(text || "").trim();
+    var rest = full.replace(/^\[광고\]\s*/, "");
+    node.textContent = "";
+    var tag = document.createElement("b");
+    tag.className = "card__disclosure-tag";
+    tag.textContent = "[광고]";
+    node.appendChild(tag);
+    node.appendChild(document.createTextNode(" " + rest));
+  }
+
   /* ---------- 카드 ---------- */
 
   function buildCard(item, options) {
@@ -306,9 +469,11 @@
 
     var image = node.querySelector(".card__image");
     var placeholder = node.querySelector(".card__ph");
+    var media = node.querySelector("[data-media]");
+    if (media) media.setAttribute("data-fit", item.imageFit === "cut" ? "cut" : "cover");
     if (typeof item.image === "string" && item.image.trim()) {
       image.src = item.image.trim();
-      image.alt = item.title ? item.title + " 상품 이미지" : "";
+      image.alt = displayTitle(item) ? displayTitle(item) + " 상품 이미지" : "";
       setHidden(image, false);
       setHidden(placeholder, true);
       image.addEventListener(
@@ -325,7 +490,7 @@
     node.querySelector("[data-no]").textContent = no;
 
     var badge = node.querySelector("[data-badge]");
-    var badgeText = badgeTextFor(item);
+    var badgeText = shippingBadge(item);
     if (badgeText) {
       badge.textContent = badgeText;
       var badgeKind = item.badgeKind || platform;
@@ -334,13 +499,13 @@
       setHidden(badge, false);
     }
 
-    node.querySelector("[data-label]").textContent = item.label || categoryLabel(item.category);
+    var heading = displayTitle(item);
 
     var title = node.querySelector("[data-title]");
-    title.textContent = item.title || "제목 없음";
+    title.textContent = heading || "제목 없음";
     node.querySelector("[data-open]").setAttribute(
       "aria-label",
-      no + "번 " + (item.title || "상품") + " 상세 보기"
+      no + "번 " + (heading || "상품") + " 상세 보기"
     );
 
     var priceNode = node.querySelector("[data-price]");
@@ -365,44 +530,44 @@
       setHidden(was, false);
     }
 
-    var pick = node.querySelector("[data-pick]");
-    if (item.pick && String(item.pick).trim()) {
-      pick.textContent = String(item.pick).trim();
-      setHidden(pick, false);
+    fillWhy(node.querySelector("[data-why]"), item);
+
+    var descNode = node.querySelector("[data-desc]");
+    if (descNode) descNode.textContent = descFor(item);
+
+    var shipNode = node.querySelector("[data-chip-ship]");
+    var shipText = shipChip(item);
+    if (shipNode && shipText) {
+      var shipTextNode = node.querySelector("[data-chip-ship-text]");
+      if (shipTextNode) shipTextNode.textContent = shipText;
+      setHidden(shipNode, false);
     }
 
     var proof = node.querySelector("[data-proof]");
-    var proofParts = [];
-    if (typeof item.rating === "number" && isFinite(item.rating)) {
-      proofParts.push("★ " + item.rating.toFixed(1));
-    }
-    if (typeof item.sold === "string" && item.sold.trim()) {
-      proofParts.push(item.sold.trim());
-    }
-    if (proofParts.length) {
-      proof.textContent = proofParts.join("  ·  ");
+    var proofText = shortProof(item);
+    if (proof && proofText) {
+      proof.textContent = proofText;
       setHidden(proof, false);
+    }
+
+    var badgeChipNode = node.querySelector("[data-chip-badge]");
+    var featureText = badgeChip(item);
+    if (badgeChipNode && featureText) {
+      badgeChipNode.textContent = featureText;
+      setHidden(badgeChipNode, false);
     }
 
     if (item.isSample) setHidden(node.querySelector("[data-sample]"), false);
 
-    /* 카드 안 CTA — "최저가 보기" / 가격 미확인은 "실시간 가격 보기" */
+    /* 카드 안 CTA — "쿠팡에서 38,610원에 보기" 한 줄 파란 버튼 */
     var cardCta = node.querySelector("[data-cta-card]");
     if (isAffiliateUrl(item.url)) {
-      var priceLabel = ctaPrice(item);
       cardCta.href = item.url.trim();
-      var ctaHead = node.querySelector("[data-cta-card-head]");
-      var ctaBody = node.querySelector("[data-cta-card-label]");
-      if (priceLabel) {
-        ctaHead.textContent = platformShort(item.platform) + " · " + priceLabel;
-        ctaBody.textContent = "최저가 보기";
-      } else {
-        ctaHead.textContent = platformShop(item.platform);
-        ctaBody.textContent = "실시간 가격 보기";
-      }
+      var ctaLabelNode = node.querySelector("[data-cta-card-label]");
+      if (ctaLabelNode) ctaLabelNode.textContent = ctaText(item);
       cardCta.setAttribute(
         "aria-label",
-        no + "번 " + (item.title || "상품") + " — " + ctaHeadline(item) + " (새 창)"
+        no + "번 " + (heading || "상품") + " — " + ctaHeadline(item) + " (새 창)"
       );
     } else {
       cardCta.remove();
@@ -410,7 +575,7 @@
 
     /* 카드 최상단 제휴(광고) 고지 — 이미지·가격·링크보다 위에 항상 노출 (2026-12-30 2차 반려 반영) */
     var cardDisclosure = node.querySelector("[data-disclosure]");
-    if (cardDisclosure) cardDisclosure.textContent = disclosureFor(item);
+    if (cardDisclosure) fillDisclosure(cardDisclosure, disclosureFor(item));
 
     node.querySelector("[data-open]").addEventListener("click", function () {
       openModal(item, node);
@@ -428,7 +593,7 @@
     panel.querySelector("[data-modal-label]").textContent =
       item.label || categoryLabel(item.category);
     panel.querySelector("[data-modal-title]").textContent =
-      (item.no ? item.no + " · " : "") + (item.title || "상품");
+      (item.no ? item.no + " · " : "") + (displayTitle(item) || "상품");
 
     var now = panel.querySelector("[data-modal-now]");
     now.textContent = priceText || "실시간 특가 확인";
@@ -451,6 +616,7 @@
 
     var media = panel.querySelector(".modal__media");
     media.setAttribute("data-platform", item.platform || "other");
+    media.setAttribute("data-fit", item.imageFit === "cut" ? "cut" : "cover");
     var image = panel.querySelector("[data-modal-image]");
     var ph = panel.querySelector("[data-modal-ph]");
     var showModalPh = function () {
@@ -462,7 +628,7 @@
     };
     if (typeof item.image === "string" && item.image.trim()) {
       image.src = item.image.trim();
-      image.alt = item.title ? item.title + " 상품 이미지" : "";
+      image.alt = displayTitle(item) ? displayTitle(item) + " 상품 이미지" : "";
       image.removeAttribute("hidden");
       image.addEventListener("error", showModalPh, { once: true });
     } else {
@@ -518,7 +684,7 @@
       primary.setAttribute(
         "aria-label",
         (item.no ? item.no + "번 " : "") +
-          (item.title || "상품") +
+          (displayTitle(item) || "상품") +
           " — " +
           ctaHeadline(item) +
           " (새 창)"
@@ -770,6 +936,7 @@
   function itemHaystack(item) {
     var parts = [
       item.no,
+      displayTitle(item),
       item.title,
       item.label,
       item.pick,
@@ -844,7 +1011,7 @@
     if (result.type === "archived") {
       var archivedItem = result.items[0];
       findStatus.textContent =
-        "‘" + result.query + "’ " + archivedItem.title + " — 종료된 기획전이라 목록에 없습니다.";
+        "‘" + result.query + "’ " + displayTitle(archivedItem) + " — 종료된 기획전이라 목록에 없습니다.";
       setHidden(findHits, true);
       return;
     }
@@ -860,7 +1027,7 @@
         "번호 " + result.section + " · 상품 " + result.items.length + "개 (" +
         result.items[0].no + "~" + result.items[result.items.length - 1].no + ")";
     } else if (result.items.length === 1) {
-      findStatus.textContent = result.items[0].no + " · " + result.items[0].title;
+      findStatus.textContent = result.items[0].no + " · " + displayTitle(result.items[0]);
     } else {
       findStatus.textContent =
         result.items.length + "개 찾음 — " +
@@ -877,7 +1044,7 @@
       var no = document.createElement("b");
       no.textContent = item.no;
       var title = document.createElement("span");
-      title.textContent = item.title;
+      title.textContent = displayTitle(item);
       var price = document.createElement("em");
       price.textContent = ctaPrice(item) || platformShort(item.platform);
 
@@ -1063,7 +1230,7 @@
       var no = document.createElement("b");
       no.textContent = item.no;
       var title = document.createElement("span");
-      title.textContent = item.title || "";
+      title.textContent = displayTitle(item) || "";
       link.appendChild(no);
       link.appendChild(title);
       link.addEventListener("click", function (event) {
@@ -1120,6 +1287,9 @@
     var total = activeItems().length;
     if (totalCount) totalCount.textContent = String(total);
     if (countAll) countAll.textContent = String(total);
+    Array.prototype.slice.call(document.querySelectorAll("[data-hero-count]")).forEach(function (node) {
+      node.textContent = String(total);
+    });
   }
 
   function setSort(mode) {
@@ -1173,7 +1343,7 @@
   function showArchivedNotice(item) {
     if (!archivedNote) return;
     archivedNote.textContent =
-      (item.no || "") + "번 \"" + (item.title || "기획전") + "\"은 종료되어 목록에서 내렸습니다. 다른 실속 픽을 확인해 보세요.";
+      (item.no || "") + "번 \"" + (displayTitle(item) || "기획전") + "\"은 종료되어 목록에서 내렸습니다. 다른 실속 픽을 확인해 보세요.";
     archivedNote.hidden = false;
   }
 
