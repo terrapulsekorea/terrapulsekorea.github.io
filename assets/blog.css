@@ -140,15 +140,19 @@ dd {
 .brand__mark {
   display: inline-grid;
   place-items: center;
-  width: 24px;
+  width: 34px;
   height: 24px;
+  padding: 0 3px;
   border-radius: 7px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0;
+  background: #f7f6f2;
+  box-shadow: inset 0 0 0 1px rgba(31, 27, 24, 0.1), 0 1px 2px rgba(70, 45, 20, 0.06);
   flex: none;
+}
+
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand__name {

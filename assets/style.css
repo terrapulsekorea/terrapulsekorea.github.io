@@ -1,5 +1,6 @@
 /* 비교드 — 할인·리뷰 비교 실속 큐레이션
    2027-01-01 3번 시안(토스·카드뉴스형 큐레이션) 전면 리디자인
+   2027-01-02 브랜드 심볼 교체: 기울어진 저울 + 파란 점(인라인 SVG, assets/img/bigyod-mark.svg) · #f7f6f2 라운드 타일
    · 캔버스 #f2f4f6 · 라운드 화이트 카드(20px) · 토스 블루 #3182f6 포인트 · Pretendard Variable · tabular-nums
    · 데스크톱 2열 큰 카드(좌측 텍스트 / 우측 둥근 사진 타일) · 태블릿 1열 · 모바일 1열 풀폭 카드
    · 카드 최상단·모달 최상단·최상단 배너·푸터 4곳 대가성 고지 유지 (쿠팡 파트너스 승인 보호)
@@ -218,16 +219,19 @@ dd {
 .brand__mark {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  box-shadow: 0 2px 6px rgba(49, 130, 246, 0.28);
+  width: 46px;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #f7f6f2;
+  box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.08), 0 1px 2px rgba(25, 31, 40, 0.06);
   flex: none;
+}
+
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand__name {
@@ -1882,10 +1886,10 @@ dd {
 }
 
 .footer__brand .brand__mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  font-size: 14px;
+  width: 40px;
+  height: 28px;
+  padding: 0 3px;
+  border-radius: 8px;
 }
 
 .footer__brand strong {
@@ -2194,10 +2198,9 @@ main[data-view="kids-season"] [data-view-section]:not([data-view-section="collec
   }
 
   .brand__mark {
-    width: 30px;
+    width: 42px;
     height: 30px;
-    border-radius: 10px;
-    font-size: 14px;
+    border-radius: 9px;
   }
 
   .brand__name {
