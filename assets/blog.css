@@ -1757,3 +1757,281 @@ dd {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 제휴(광고) 고지 배너 · 구매 버튼 (2027-01-02 전환형 글) ---------- */
+
+.ftc {
+  padding: 12px 0 0;
+  background: var(--bg);
+}
+
+.ftc__inner {
+  padding-inline: 16px;
+}
+
+.ftc__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 9px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(70, 45, 20, 0.05);
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  letter-spacing: -0.005em;
+}
+
+.ftc__tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--pass-soft);
+  color: #c81e1e;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.ftc__tag::before {
+  content: "[";
+}
+
+.ftc__tag::after {
+  content: "]";
+}
+
+.ftc__strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.ftc__sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.affiliate-box {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--head-h) + 14px);
+}
+
+.affiliate-box__ad {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--pass-soft);
+  color: #8f2a20 !important;
+  font-size: 12px !important;
+  font-weight: 800;
+  line-height: 1.55 !important;
+  letter-spacing: -0.005em;
+}
+
+.affiliate-box__ad--ali {
+  background: #fff1dc;
+  color: #7c4304 !important;
+}
+
+.affiliate-box__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.affiliate-box__img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.affiliate-box__badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.affiliate-box__badge--ali {
+  background: #fff0db;
+  color: #8a4b05;
+}
+
+.affiliate-box__info h3 {
+  margin: 7px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+.affiliate-box__price {
+  margin: 6px 0 0 !important;
+  font-size: 20px !important;
+  font-weight: 800;
+  color: var(--ink) !important;
+  line-height: 1.3 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.affiliate-box__price span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.affiliate-box__desc {
+  margin: 8px 0 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.72 !important;
+  color: var(--ink-2) !important;
+}
+
+.affiliate-box__list {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.affiliate-box__list li::marker {
+  color: var(--accent);
+}
+
+.affiliate-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+.buy-btn:hover {
+  background: var(--accent-ink);
+}
+
+.buy-btn--ali {
+  background: #c2410c;
+}
+
+.buy-btn--ali:hover {
+  background: #9a3412;
+}
+
+.buy-btn--ghost {
+  background: var(--surface);
+  border: 1.5px solid var(--line-2);
+  color: var(--ink) !important;
+}
+
+.buy-btn--ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink) !important;
+}
+
+.affiliate-box__note {
+  margin: 10px 0 0 !important;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line-2);
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: var(--ink-3) !important;
+  letter-spacing: 0;
+}
+
+@media (max-width: 599px) {
+  .ftc {
+    padding-top: 8px;
+  }
+
+  .ftc__text {
+    display: block;
+    padding: 10px 13px;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .ftc__tag {
+    margin-right: 3px;
+    vertical-align: 1px;
+  }
+
+  .ftc__strong {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .ftc__sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+@media (min-width: 600px) {
+  .affiliate-box {
+    padding: 20px;
+  }
+
+  .affiliate-box__body {
+    grid-template-columns: 200px 1fr;
+    gap: 18px;
+  }
+
+  .affiliate-box__img {
+    max-width: none;
+  }
+}
